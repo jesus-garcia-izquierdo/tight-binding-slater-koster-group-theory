@@ -1,0 +1,5 @@
+numpy>=2.0
+scipy>=1.10
+matplotlib>=3.7
+# optional: test runner (the suite also runs with `python -m unittest`)
+pytest>=7

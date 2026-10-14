@@ -1,0 +1,1919 @@
+% ============================================================================
+%  Apuntes (español) -- compilar con:  xelatex (2 pasadas)
+%  Jesús García Izquierdo
+%  https://github.com/jesus-garcia-izquierdo/tight-binding-slater-koster-group-theory
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{booktabs,longtable,array,graphicx,xcolor,enumitem,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{float}
+
+% --- textos fijos en español (sin babel) -------------------------------------
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Bibliografía}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\partname}{Parte}
+\renewcommand{\appendixname}{Apéndice}
+\hyphenpenalty=6000 \tolerance=2000 \emergencystretch=3em
+\setlength{\parskip}{0.35em}
+
+% --- notación ----------------------------------------------------------------
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bbv}{\mathbf{b}}
+\newcommand{\bd}{\mathbf{d}}
+\newcommand{\bdelta}{\boldsymbol{\delta}}
+\newcommand{\btau}{\boldsymbol{\tau}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\braket}[2]{\left\langle#1\middle|#2\right\rangle}
+\newcommand{\mel}[3]{\left\langle#1\middle|#2\middle|#3\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\repo}{\texttt{tight-binding-slater-koster-group-theory}}
+
+% --- cajas de los apuntes ------------------------------------------------------
+\definecolor{azul}{HTML}{2a78d6}
+\definecolor{naranja}{HTML}{eb6834}
+\definecolor{verde}{HTML}{1baf7a}
+\definecolor{violeta}{HTML}{6250d6}
+\newtcolorbox{idea}[1][Idea clave]{colback=azul!5,colframe=azul!75,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,breakable}
+\newtcolorbox{codigo}[1][En el código]{colback=naranja!5,colframe=naranja!85,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,breakable}
+\newtcolorbox{pensar}[1][Para pensar]{colback=verde!5,colframe=verde!80,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,breakable}
+\newtcolorbox{grupos}[1][Teoría de grupos]{colback=violeta!5,colframe=violeta!80,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,breakable}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Tight-binding, Slater--Koster y teoría de grupos}
+\rhead{\small J. García Izquierdo}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Jesús García Izquierdo - https://github.com/jesus-garcia-izquierdo/tight-binding-slater-koster-group-theory}\\[1em]
+\Large Apuntes de estructura electrónica:\\ bandas de materiales sencillos con tight-binding,
+Slater--Koster y teoría de grupos\\[0.4em]
+\normalsize De un curso introductorio de mecánica cuántica a las bandas del grafeno, el silicio y las perovskitas}
+\author{Jesús García Izquierdo\\ \small Físico e investigador (M.Sc. student in Condensed Matter Physics)}
+\date{Octubre de 2026 \quad---\quad versión 2.0}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Estos apuntes explican cómo se calculan y, sobre todo, cómo se \emph{leen} las bandas electrónicas de
+materiales sencillos: cadenas de hidrógeno y poliacetileno, la red cuadrada, el grafeno y el nitruro de boro
+hexagonal, los metales cúbicos, el diamante, el silicio y el germanio, y las perovskitas SrTiO$_3$ y SrVO$_3$. El único
+requisito es un curso introductorio de mecánica cuántica (estados, operadores, el sistema de dos niveles). Cada idea
+se construye primero con una imagen intuitiva, después con las ecuaciones mínimas y finalmente con un script del
+repositorio \repo{} que la comprueba numéricamente. La teoría de grupos se introduce poco a poco, como una herramienta
+para \emph{predecir} degeneraciones y etiquetar estados antes de diagonalizar nada. La terminología sigue la de los
+apuntes de \emph{Solid State Physics for Adults} (J.~J.~Palacios), \emph{Mecánica Estadística} y
+\emph{Termodinámica y Física Estadística II} (P.~García González) y los temas de Mecánica Cuántica y de teoría de
+grupos usados en el curso. La última parte es una guía de trabajo: bases de datos para comparar materiales, un
+protocolo de comparación, ejercicios y una bibliografía comentada.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section*{Cómo leer estos apuntes}
+\addcontentsline{toc}{section}{Cómo leer estos apuntes}
+% ============================================================================
+La pregunta que guía todo el texto es sencilla: \emph{¿por qué unos sólidos conducen la electricidad y otros no, y por
+qué tienen el color, el brillo o la dureza que tienen?} La respuesta pasa por la \textbf{estructura de bandas}: el
+conjunto de energías permitidas para un electrón dentro de un cristal. Para llegar a ella solo necesitamos tres ideas,
+que se repiten en cada capítulo:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item \textbf{Los electrones saltan de átomo en átomo} (\emph{tight-binding}). Un electrón ligado a un átomo puede
+``túnelear'' a un átomo vecino; cuantos más vecinos y más fuerte el salto, más ancha la banda.
+\item \textbf{La geometría del enlace decide el salto} (Slater--Koster). El valor del salto depende de la forma de los
+orbitales ($s$, $p$, $d$) y de cómo están orientados respecto al enlace.
+\item \textbf{La simetría decide qué estados van juntos} (teoría de grupos). Si un cristal es simétrico, sus estados
+también lo son; eso fija degeneraciones y etiquetas sin necesidad de calcular.
+\end{enumerate}
+A estas tres ideas se suma una cuarta, de mecánica estadística: \textbf{los electrones son fermiones} y llenan los
+estados de menor energía de dos en dos (espín); dónde queda el último electrón ---el nivel de Fermi--- decide si el
+material es metal, semiconductor o aislante.
+
+\paragraph{Las cajas.} Para que la lectura sea ligera, el texto usa cuatro tipos de recuadro:
+\begin{idea}[Idea clave]
+Resumen intuitivo, en una o dos frases, de lo que hay que llevarse de una sección.
+\end{idea}
+\begin{grupos}[Teoría de grupos]
+El mismo resultado visto con las herramientas de simetría: etiquetas, degeneraciones, reglas de selección.
+\end{grupos}
+\begin{codigo}[En el código]
+Qué script o función del repositorio calcula o comprueba lo que se acaba de explicar.
+\end{codigo}
+\begin{pensar}[Para pensar]
+Preguntas cortas para comprobar que se ha entendido (las respuestas están en el propio texto o se obtienen
+modificando un parámetro en el script).
+\end{pensar}
+
+\paragraph{Mapa del texto.}
+\begin{itemize}[nosep]
+\item \textbf{Parte I} (\S\ref{sec:dos-estados}--\ref{sec:simetria-k}): mecánica cuántica mínima. Del sistema de dos
+estados a la cadena de $N$ átomos, y la primera aparición de la simetría (las traslaciones dan el número cuántico $\bk$).
+\item \textbf{Parte II} (\S\ref{sec:cristales}--\ref{sec:llenado}): cristales, red recíproca, teorema de Bloch y cómo
+se cuentan los electrones.
+\item \textbf{Parte III} (\S\ref{sec:receta}--\ref{sec:noortogonal}): el método tight-binding como receta y las
+integrales de Slater--Koster.
+\item \textbf{Parte IV} (\S\ref{sec:grupos}--\ref{sec:grupo-k}): teoría de grupos sin miedo.
+\item \textbf{Parte V} (\S\ref{sec:cadenas}--\ref{sec:proyectores}): catálogo de materiales, cada uno con su
+estructura, su modelo, sus bandas, su interpretación y su análisis de simetría.
+\item \textbf{Parte VI} (\S\ref{sec:estadistica}): mecánica estadística de los electrones en bandas.
+\item \textbf{Parte VII} (\S\ref{sec:recursos}--\ref{sec:lecturas}): dónde comparar con materiales reales, ejercicios y
+lecturas.
+\item \textbf{Apéndices}: las demostraciones formales que en el cuerpo del texto solo se motivan.
+\end{itemize}
+
+{\small\begin{longtable}{p{3.9cm}p{4.4cm}p{6.3cm}}
+\caption{Scripts del repositorio y sección de estos apuntes en la que se explican.}\label{tab:scripts}\\
+\toprule
+\textbf{Script} & \textbf{Material / concepto} & \textbf{Qué se aprende}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Script} & \textbf{Material / concepto} & \textbf{Qué se aprende}\\
+\midrule\endhead
+\texttt{00\_concept\_figures} & Redes, zonas de Brillouin, enlaces $\sigma$/$\pi$ & Vocabulario visual (\S\ref{sec:cristales}, \S\ref{sec:sk})\\
+\texttt{01\_chains\_\ldots} & Cadena de H, poliacetileno & De la molécula a la banda; metal frente a aislante; Peierls (\S\ref{sec:cadenas})\\
+\texttt{02\_square\_lattice\ldots} & Red cuadrada $s+p$ & Slater--Koster paso a paso; primeras etiquetas de simetría (\S\ref{sec:cuadrada})\\
+\texttt{03\_graphene\_dirac\ldots} & Grafeno & Conos de Dirac protegidos por simetría (\S\ref{sec:grafeno})\\
+\texttt{04\_hbn\_vs\_graphene} & h-BN & Romper una simetría abre un gap (\S\ref{sec:hbn})\\
+\texttt{05\_graphene\_nonorth\ldots} & Grafeno con solapamiento & Asimetría electrón-hueco (\S\ref{sec:grafeno-avanzado})\\
+\texttt{06\_graphene\_sigma\_pi} & Grafeno $s+p$ & Bandas $\sigma$ y $\pi$ separadas por un espejo (\S\ref{sec:grafeno-avanzado})\\
+\texttt{07\_cubic\_s\_band\ldots} & Po, Na, Cu (banda $s$) & Masa efectiva, anchura de banda, van Hove (\S\ref{sec:metales})\\
+\texttt{08\_tetrahedral\ldots} & C, Si, Ge & Enlace $sp^3$ y gap; tendencia en el grupo IV (\S\ref{sec:semiconductores})\\
+\texttt{09\_perovskites\ldots} & SrTiO$_3$, SrVO$_3$ & Campo cristalino $t_{2g}$/$e_g$ calculado con caracteres (\S\ref{sec:perovskitas})\\
+\texttt{10\_dos\_fermi\_dirac\ldots} & Metal 2D, grafeno & DOS, Fermi--Dirac, Sommerfeld (\S\ref{sec:estadistica})\\
+\texttt{11\_group\_theory\ldots} & Todos & Predecir irreps y diagonalizar por bloques (\S\ref{sec:proyectores})\\
+\bottomrule
+\end{longtable}}
+
+\begin{codigo}[Reproducibilidad]
+\texttt{python run\_all.py} regenera todas las figuras e imprime las comprobaciones numéricas citadas en el texto;
+\texttt{python -m unittest -v} ejecuta los 24 tests que verifican cada fórmula analítica de estos apuntes. El
+paquete \texttt{tbsk/} contiene la geometría (\texttt{lattice.py}, \texttt{kspace.py}), el hamiltoniano
+(\texttt{hamiltonian.py}, \texttt{slater\_koster.py}), la simetría (\texttt{point\_groups.py}, \texttt{symmetry.py}),
+los modelos de materiales (\texttt{models.py}) y la estadística (\texttt{statistics.py}).
+\end{codigo}
+
+\paragraph{Convenciones.} Energías en eV, longitudes en \AA{} y vectores de onda en \AA$^{-1}$. Las operaciones de
+simetría se escriben $E$ (identidad), $C_n$ (rotación de $2\pi/n$), $M$ o $\sigma$ (espejo; $M_h$ o $\sigma_h$ si el plano
+es horizontal, $M_v$, $\sigma_v$, $\sigma_d$ si es vertical), $P$ o $i$ (inversión o paridad) y $S_n$ (rotación
+seguida de espejo horizontal). Las operaciones actúan de forma activa: mueven el sistema, $\br\to R\br$, y sobre una
+función $(O_Rf)(\br)=f(R^{-1}\br)$.
+
+% ============================================================================
+\part{Lo que necesitamos de la mecánica cuántica}
+% ============================================================================
+
+\section{Dos átomos: el sistema de dos estados}\label{sec:dos-estados}
+
+\subsection{La imagen}
+Pensemos en dos protones separados una distancia $d$ y un único electrón (el ion H$_2^+$). Si los protones están muy
+lejos, el electrón se sienta en uno de los dos átomos, en el orbital $1s$, con energía $\varepsilon_0$. Hay dos estados
+igual de buenos: $\ket1$ (electrón en el átomo 1) y $\ket2$ (electrón en el átomo 2). Al acercar los átomos, el
+electrón puede pasar por efecto túnel de uno a otro. Ese ``salto'' es todo lo que necesitamos para entender el enlace
+químico y, después, las bandas.
+
+\subsection{Las ecuaciones mínimas}
+En la base $\{\ket1,\ket2\}$ (de momento la suponemos ortonormal) el hamiltoniano es una matriz $2\times2$:
+\begin{equation}
+H=\begin{pmatrix}\varepsilon_0 & t\\ t & \varepsilon_0\end{pmatrix},\qquad
+\varepsilon_0=\mel{1}{\hat H}{1},\qquad t=\mel{1}{\hat H}{2}.
+\label{eq:dosestados}
+\end{equation}
+$\varepsilon_0$ es la \textbf{energía de sitio} (\emph{on-site}) y $t$ la \textbf{integral de salto} o
+\emph{hopping}. Para orbitales $s$, $t<0$: el potencial atractivo de los núcleos hace que la zona de solapamiento sea
+favorable. Diagonalizando,
+\begin{equation}
+\varepsilon_\pm=\varepsilon_0\pm t,\qquad \ket{\pm}=\frac{1}{\sqrt2}\big(\ket1\pm\ket2\big).
+\end{equation}
+Con $t<0$ el estado simétrico $\ket+$ (\textbf{enlazante}) baja a $\varepsilon_0-|t|$ y el antisimétrico $\ket-$
+(\textbf{antienlazante}) sube a $\varepsilon_0+|t|$. El desdoblamiento es $2|t|$.
+
+\begin{idea}
+Acoplar dos niveles iguales los separa en un par enlazante/antienlazante, separados $2|t|$. El estado enlazante tiene
+la función de onda ``en fase'' entre los dos átomos (densidad electrónica acumulada en el enlace); el antienlazante tiene
+un nodo en medio. \textbf{Toda la estructura de bandas es esta idea repetida muchas veces.}
+\end{idea}
+
+Dos detalles que reaparecerán:
+\begin{itemize}
+\item \textbf{Niveles distintos.} Si los dos átomos son diferentes ($\varepsilon_1\neq\varepsilon_2$, como en la
+molécula BN),
+\begin{equation}
+\varepsilon_\pm=\frac{\varepsilon_1+\varepsilon_2}{2}\pm\sqrt{\Big(\frac{\varepsilon_1-\varepsilon_2}{2}\Big)^2+t^2}.
+\label{eq:dosniveles}
+\end{equation}
+El desdoblamiento nunca es menor que $|\varepsilon_1-\varepsilon_2|$, y el estado enlazante vive sobre todo en el átomo
+de menor energía (el más electronegativo). Esta fórmula es exactamente la del gap del h-BN (\S\ref{sec:hbn}).
+\item \textbf{Solapamiento.} Los orbitales atómicos reales no son ortogonales: $s=\braket12\neq0$. Entonces hay que
+resolver $HC=\varepsilon SC$ con $S=\begin{pmatrix}1&s\\s&1\end{pmatrix}$, y
+\begin{equation}
+\varepsilon_\pm=\frac{\varepsilon_0\pm t}{1\pm s}.
+\label{eq:h2plus}
+\end{equation}
+El antienlazante sube \emph{más} de lo que baja el enlazante: por eso dos átomos de He (cuatro electrones, enlazante y
+antienlazante llenos) se repelen. Lo veremos en el grafeno (\S\ref{sec:grafeno-avanzado}).
+\end{itemize}
+
+\begin{pensar}
+¿Por qué la molécula H$_2$ (dos electrones) es estable y He$_2$ (cuatro electrones) no? Pista: cuenta cuántos
+electrones caben en $\ket+$ y en $\ket-$ teniendo en cuenta el espín, y usa la Ec.~\eqref{eq:h2plus}.
+\end{pensar}
+
+\section{De la molécula a la cadena: nace una banda}\label{sec:cadena}
+
+\subsection{$N$ átomos en fila}
+Pongamos ahora $N$ átomos iguales en fila, cada uno con un orbital $s$, y permitamos saltos solo entre vecinos
+inmediatos. El hamiltoniano es una matriz $N\times N$ tridiagonal:
+\begin{equation}
+H=\begin{pmatrix}
+\varepsilon_0 & t & & & \\
+t & \varepsilon_0 & t & & \\
+ & t & \ddots & \ddots & \\
+ & & \ddots & \varepsilon_0 & t\\
+ & & & t & \varepsilon_0
+\end{pmatrix}.
+\end{equation}
+Sus autovalores se conocen exactamente (Fig.~\ref{fig:cadenas}a):
+\begin{equation}
+\varepsilon_m=\varepsilon_0+2t\cos\frac{m\pi}{N+1},\qquad m=1,\dots,N.
+\label{eq:cadena-abierta}
+\end{equation}
+Para $N=2$ recuperamos $\varepsilon_0\pm t$ (la molécula). Al crecer $N$, los niveles se apelotonan dentro de un
+intervalo de anchura $4|t|$ que \emph{no crece} con $N$: un sólido macroscópico ($N\sim10^{23}$) tiene un continuo de
+niveles en ese intervalo, una \textbf{banda}.
+
+\subsection{El anillo: el truco de las condiciones periódicas}
+Los extremos de la cadena son una molestia: un átomo del borde tiene un vecino, uno del interior tiene dos. La
+solución estándar (condiciones de \textbf{Born--von Kármán}) es cerrar la cadena en un anillo: el átomo $N$ es vecino
+del átomo 1. Ahora todos los átomos son equivalentes, y eso tiene una consecuencia inmediata que merece la pena
+analizar despacio, porque es el primer encuentro con la teoría de grupos.
+
+Sea $\hat T$ el operador que traslada todo el anillo un átomo: $\hat T\ket n=\ket{n+1}$. Como todos los átomos son
+iguales, trasladar no cambia la física: $[\hat H,\hat T]=0$. Por un resultado básico de mecánica cuántica,
+\emph{dos operadores que conmutan tienen autoestados comunes}. Los autoestados de $\hat T$ son fáciles: como
+$\hat T^N=\mathbb 1$, sus autovalores son raíces $N$-ésimas de la unidad, $e^{-ika}$, con
+\begin{equation}
+k=\frac{2\pi}{Na}\,m,\qquad m=0,1,\dots,N-1,
+\end{equation}
+y los autoestados son \textbf{ondas} sobre la red:
+\begin{equation}
+\ket k=\frac{1}{\sqrt N}\sum_{n=1}^Ne^{ikna}\ket n.
+\label{eq:onda-anillo}
+\end{equation}
+Basta aplicar $\hat H$ para obtener la energía sin diagonalizar nada:
+\begin{equation}
+\hat H\ket k=\big(\varepsilon_0+te^{ika}+te^{-ika}\big)\ket k\quad\Rightarrow\quad
+\boxed{\varepsilon(k)=\varepsilon_0+2t\cos ka.}
+\label{eq:banda-cadena}
+\end{equation}
+Esta es la \textbf{relación de dispersión} de la banda: la energía en función del \textbf{vector de onda} $k$. Los
+valores de $k$ distintos caben en un intervalo de longitud $2\pi/a$, que tomamos simétrico:
+$-\pi/a<k\le\pi/a$. Ese intervalo es la \textbf{primera zona de Brillouin} (ZB) de la cadena.
+
+\begin{idea}
+La simetría de traslación obliga a que los estados sean ondas $e^{ikna}$, y la energía de cada onda se obtiene sumando
+los saltos a los vecinos multiplicados por la fase que ``ve'' cada vecino. En $k=0$ todos los átomos están en fase (es
+el estado más enlazante, energía $\varepsilon_0+2t$, el fondo de la banda si $t<0$); en $k=\pi/a$ los vecinos tienen
+signos opuestos (el más antienlazante, $\varepsilon_0-2t$).
+\end{idea}
+
+\begin{grupos}[Primer contacto con la teoría de grupos]
+Las traslaciones $\{\hat T^0,\hat T^1,\dots,\hat T^{N-1}\}$ forman un \emph{grupo} (el grupo cíclico de orden $N$). Sus
+``representaciones irreducibles'' son simples números, $e^{-ikna}$, uno por cada $k$. Decir ``el estado tiene vector
+de onda $k$'' es exactamente decir ``el estado se transforma según la representación $k$ del grupo de traslaciones''.
+En la Parte~IV haremos lo mismo con rotaciones y espejos, cuyas representaciones pueden ser matrices: eso da
+degeneraciones.
+\end{grupos}
+
+\section{Simetría y números cuánticos}\label{sec:simetria-k}
+La lección de la sección anterior es general y conviene escribirla explícitamente, porque estructura todo el texto:
+\begin{enumerate}
+\item Encontrar las operaciones que dejan el sistema igual (que conmutan con $\hat H$).
+\item Clasificar los estados según cómo se transforman bajo esas operaciones (etiquetas = números cuánticos).
+\item El hamiltoniano no mezcla estados con etiquetas distintas: en lugar de diagonalizar una matriz enorme, se
+diagonalizan bloques pequeños, uno por etiqueta.
+\end{enumerate}
+En un cristal real, el paso 3 con las traslaciones convierte un problema de $10^{23}\times10^{23}$ en uno de tamaño
+(número de orbitales por celda) para cada $\bk$. Las rotaciones y espejos reducen aún más esos bloques y, además,
+explican por qué ciertas bandas se tocan.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/01_chains_hydrogen_polyacetylene.png}
+\caption{Script 01. (a) Niveles de una cadena abierta de $N$ átomos (Ec.~\ref{eq:cadena-abierta}): llenan
+progresivamente una banda de anchura $4|t|$. (b) Cadena infinita de hidrógeno: la banda está medio llena, el nivel de
+Fermi cae en mitad de la banda y el sistema es un metal. (c) Poliacetileno: enlaces alternos $t_1\neq t_2$ abren un gap
+$2|t_1-t_2|$ en el borde de zona (línea discontinua: cadena uniforme descrita con celda doble). (d) Energía que ganan los
+electrones al dimerizarse (inestabilidad de Peierls).}
+\label{fig:cadenas}
+\end{figure}
+
+% ============================================================================
+\part{Cristales y teorema de Bloch}
+% ============================================================================
+
+\section{Cristales, red recíproca y zona de Brillouin}\label{sec:cristales}
+
+\subsection{Red de Bravais y motivo}
+Un cristal es un patrón que se repite. Se describe con dos ingredientes:
+\begin{itemize}
+\item La \textbf{red de Bravais}: los puntos $\bR=n_1\ba_1+n_2\ba_2+n_3\ba_3$ ($n_i$ enteros) que indican
+\emph{dónde} se repite el patrón. Los vectores $\ba_i$ son los \textbf{vectores primitivos}, y el paralelepípedo que
+generan es la \textbf{celda unidad primitiva} (PUC).
+\item El \textbf{motivo}: los átomos dentro de cada celda, en posiciones $\bt_i$. Un átomo de la red está en
+$\bR+\bt_i$.
+\end{itemize}
+En la red cuadrada hay un átomo por celda; en el grafeno, dos (los átomos A y B de la Fig.~\ref{fig:redes}b), aunque
+todos sean de carbono: A y B no se pueden superponer con una traslación de la red, porque sus vecinos apuntan en
+direcciones opuestas. Esa diferencia es la que hace especial al grafeno.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{../figures/00_lattices_and_brillouin_zones.png}
+\caption{Script 00. Arriba: red cuadrada y red de panal de abeja (grafeno) con sus vectores primitivos y la celda
+unidad primitiva sombreada; en el panal hay dos átomos por celda (negro = A, naranja = B). Abajo: sus zonas de
+Brillouin, con los vectores de la red recíproca y los puntos de alta simetría $\Gamma$, $X$, $M$, $K$, $K'$.}
+\label{fig:redes}
+\end{figure}
+
+\subsection{Red recíproca: el ``espacio de las ondas''}
+En la cadena vimos que $k$ y $k+2\pi/a$ describen el mismo estado (las fases $e^{ikna}$ coinciden en todos los átomos).
+En 2D y 3D ocurre lo mismo con los vectores $\bG$ que cumplen $e^{i\bG\cdot\bR}=1$ para todo $\bR$: forman la
+\textbf{red recíproca}, generada por los $\bbv_j$ definidos por
+\begin{equation}
+\ba_i\cdot\bbv_j=2\pi\,\delta_{ij}.
+\end{equation}
+En 3D, $\bbv_1=2\pi\,\ba_2\times\ba_3/[\ba_1\cdot(\ba_2\times\ba_3)]$ y cíclicamente. Dos vectores de onda que
+difieren en un $\bG$ son físicamente equivalentes, así que basta estudiar una celda de la red recíproca. La elegida
+por convenio es la \textbf{primera zona de Brillouin}: los $\bk$ más cercanos a $\bk=0$ que a cualquier otro $\bG$ (la
+celda de Wigner--Seitz de la red recíproca, Fig.~\ref{fig:redes}c,d).
+
+\subsection{Puntos de alta simetría}
+Las bandas se dibujan a lo largo de segmentos que unen puntos especiales de la ZB con nombres estándar:
+$\Gamma$ es siempre el centro ($\bk=0$); en la red cuadrada $X$ es el centro de una arista y $M$ la esquina; en la
+hexagonal $M$ es el centro de una arista y $K$, $K'$ las esquinas; en las redes cúbicas aparecen $X$, $M$, $R$ (cúbica
+simple), $H$, $N$, $P$ (cúbica centrada en el cuerpo) y $X$, $L$, $W$, $K$ (cúbica centrada en las caras). ¿Por qué
+esos puntos? Porque en ellos el cristal ``se ve'' más simétrico desde el punto de vista de la onda: hay más
+operaciones que dejan $\bk$ igual. Ahí es donde la teoría de grupos predice degeneraciones (\S\ref{sec:grupo-k}).
+
+\begin{codigo}
+\texttt{tbsk/lattice.py} define \texttt{Crystal} (vectores $\ba_i$ y motivo) y las redes usadas en los apuntes:
+\texttt{chain\_1d}, \texttt{square\_lattice}, \texttt{honeycomb}, \texttt{diamond} y \texttt{cubic("sc"|"bcc"|"fcc")}.
+\texttt{Crystal.reciprocal\_vectors()} calcula los $\bbv_j$; \texttt{tbsk/kspace.py} contiene los puntos de alta
+simetría y construye los caminos $\Gamma$--$X$--$M$--\ldots{} y las mallas uniformes de la ZB.
+\end{codigo}
+
+\section{Teorema de Bloch}\label{sec:bloch}
+
+\subsection{Enunciado e intuición}
+El argumento del anillo (\S\ref{sec:cadena}) se generaliza tal cual: en un cristal, el hamiltoniano conmuta con todas
+las traslaciones de la red. Por tanto los autoestados pueden elegirse como autoestados de las traslaciones, lo que
+significa que al trasladar un vector de red solo ganan una fase:
+\begin{equation}
+\psi_{n\bk}(\br+\bR)=e^{i\bk\cdot\bR}\,\psi_{n\bk}(\br)
+\quad\Longleftrightarrow\quad
+\psi_{n\bk}(\br)=e^{i\bk\cdot\br}u_{n\bk}(\br),\quad u_{n\bk}(\br+\bR)=u_{n\bk}(\br).
+\label{eq:bloch}
+\end{equation}
+Es el \textbf{teorema de Bloch}: un electrón en un cristal es una onda plana $e^{i\bk\cdot\br}$ modulada por una función
+con la periodicidad de la red. El índice $n$ (\textbf{índice de banda}) aparece porque, para cada $\bk$, hay varias
+soluciones (tantas como orbitales por celda en el modelo tight-binding).
+
+\begin{idea}
+$\bk$ no es exactamente el momento del electrón (no se conserva frente a cualquier fuerza), sino un \textbf{momento
+cristalino}: la etiqueta que dice cómo cambia la fase de la función de onda de una celda a la siguiente. Como en la
+cadena, $\bk$ y $\bk+\bG$ son la misma etiqueta.
+\end{idea}
+
+\subsection{Cuántos estados hay en una banda}
+Con condiciones periódicas en un cristal de $N=N_1N_2N_3$ celdas, los $\bk$ permitidos forman una malla de exactamente
+$N$ puntos dentro de la ZB. Cada banda tiene, por tanto, $N$ estados orbitales y, con el espín, \textbf{capacidad para
+$2N$ electrones}: dos electrones por celda y por banda. Este recuento sencillo es el origen de la clasificación metal
+/ aislante (\S\ref{sec:llenado}).
+
+\subsection{Sumas de Bloch: la base de los cálculos}
+Si cada átomo $i$ de la celda tiene orbitales $\varphi_\alpha$ ($\alpha=s,p_x,\dots$), construimos con ellos ondas que
+ya cumplen el teorema de Bloch, las \textbf{sumas de Bloch}:
+\begin{equation}
+\chi_{i\alpha\bk}(\br)=\frac{1}{\sqrt N}\sum_{\bR}e^{i\bk\cdot\bR}\,\varphi_\alpha(\br-\bR-\bt_i).
+\label{eq:suma-bloch}
+\end{equation}
+Es la misma construcción que la onda del anillo, Ec.~\eqref{eq:onda-anillo}, pero con varios orbitales por celda. El
+estado de Bloch es una combinación de ellas, $\psi_{n\bk}=\sum_{i\alpha}C^n_{i\alpha}(\bk)\,\chi_{i\alpha\bk}$, y los
+coeficientes salen de un problema de autovalores pequeño (Parte~III).
+
+\section{Llenar las bandas: metales, semiconductores y aislantes}\label{sec:llenado}
+Los electrones son fermiones: a temperatura cero ocupan los estados de menor energía, dos por estado orbital (espín
+$\uparrow\downarrow$), hasta agotar los electrones disponibles. La energía del último estado ocupado es la
+\textbf{energía de Fermi} $\varepsilon_F$.
+\begin{itemize}
+\item Si $\varepsilon_F$ cae \textbf{dentro} de una banda, hay estados vacíos inmediatamente por encima de los
+ocupados: un campo eléctrico pequeño puede acelerar a los electrones. \textbf{Metal}.
+\item Si las bandas ocupadas están \textbf{completamente llenas} y hay un intervalo prohibido (\textbf{gap}) hasta la
+siguiente, hace falta una energía finita para excitar un electrón. \textbf{Aislante} o, si el gap es pequeño
+($\lesssim3$~eV), \textbf{semiconductor}. La banda llena más alta es la \textbf{banda de valencia} y la vacía más baja
+la \textbf{banda de conducción}.
+\end{itemize}
+Como cada banda acepta 2 electrones por celda, \emph{un número impar de electrones por celda implica un metal}
+(a nivel de electrones independientes). Con un número par se puede ser aislante, pero no se está obligado: depende de
+si las bandas se solapan en energía.
+
+\begin{idea}
+Contar electrones por celda y compararlo con 2 por banda es el primer diagnóstico de cualquier material. Hidrógeno en
+cadena: 1 electrón por celda $\Rightarrow$ metal. Silicio: 8 electrones por celda (2 átomos $\times$ 4) y 4 bandas de
+valencia llenas $\Rightarrow$ semiconductor. Grafeno: 2 electrones $p_z$ por celda llenan exactamente una banda, pero
+esa banda toca a la siguiente en $K$ $\Rightarrow$ semimetal.
+\end{idea}
+
+\paragraph{Densidad de estados.} Muchas propiedades no dependen del detalle de $\varepsilon_n(\bk)$ sino de cuántos
+estados hay a cada energía: la \textbf{densidad de estados} (DOS) $\rho(\varepsilon)$, número de estados por unidad
+de energía y por celda. Se calcula contando autovalores en una malla fina de puntos $\bk$:
+\begin{equation}
+\rho(\varepsilon)=\frac{g_s}{N_k}\sum_{n}\sum_{\bk}\delta\big(\varepsilon-\varepsilon_n(\bk)\big),\qquad g_s=2,
+\label{eq:dos}
+\end{equation}
+con la delta sustituida en la práctica por una gaussiana estrecha. Donde la banda es plana
+($\nabla_{\bk}\varepsilon=0$) se acumulan estados: son las \textbf{singularidades de van Hove}, que aparecen como
+picos en la DOS. La \S\ref{sec:estadistica} conecta la DOS con la termodinámica.
+
+\begin{codigo}
+\texttt{tbsk/statistics.py}: \texttt{dos\_gaussian} implementa la Ec.~\eqref{eq:dos} (con pesos opcionales para la
+DOS proyectada sobre un grupo de orbitales), \texttt{chemical\_potential} encuentra $\varepsilon_F$ o $\mu(T)$
+imponiendo el número de electrones.
+\end{codigo}
+
+% ============================================================================
+\part{El método tight-binding y las integrales de Slater--Koster}
+% ============================================================================
+
+\section{Tight-binding como receta}\label{sec:receta}
+
+\subsection{La idea física}
+El método \textbf{tight-binding} (``enlace fuerte'', o LCAO: combinación lineal de orbitales atómicos) parte de los
+orbitales de los átomos aislados y supone que en el sólido siguen siendo una buena base: los electrones están
+``fuertemente ligados'' a sus átomos y solo saltan a los vecinos cercanos. Es la imagen opuesta al electrón casi
+libre, y funciona especialmente bien para bandas formadas por orbitales localizados ($p$ del carbono, $d$ de los metales
+de transición) o por enlaces covalentes.
+
+\subsection{Los cuatro pasos}
+\begin{enumerate}[label=\textbf{Paso \arabic*.}, leftmargin=*]
+\item \textbf{Geometría.} Vectores primitivos $\ba_i$ y posiciones del motivo $\bt_i$.
+\item \textbf{Base.} Qué orbitales pone cada átomo ($s$; $s,p_x,p_y,p_z$; los cinco $d$\ldots). Si hay $N_{\rm orb}$
+orbitales por celda, las matrices serán $N_{\rm orb}\times N_{\rm orb}$.
+\item \textbf{Parámetros.} Energías de sitio $\varepsilon_\alpha$ y saltos entre orbitales de átomos vecinos, que
+agrupamos en matrices $H(\bR)$: el bloque $H(\bR)_{i\alpha,j\beta}$ es el salto del orbital $\beta$ del átomo $j$ en la
+celda $\bR$ al orbital $\alpha$ del átomo $i$ en la celda $\mathbf 0$. Los saltos se calculan con las reglas de
+Slater--Koster (\S\ref{sec:sk}).
+\item \textbf{Diagonalizar en cada $\bk$.} Usando las sumas de Bloch \eqref{eq:suma-bloch}, el hamiltoniano entre
+ondas con el mismo $\bk$ es una serie de Fourier,
+\begin{equation}
+\boxed{H(\bk)=\sum_{\bR}H(\bR)\,e^{i\bk\cdot\bR}},\qquad H(\bk)\,C^n(\bk)=\varepsilon_n(\bk)\,C^n(\bk),
+\label{eq:hk}
+\end{equation}
+y sus $N_{\rm orb}$ autovalores son las bandas en ese $\bk$.
+\end{enumerate}
+Que $\hat H$ sea hermítico se traduce en $H(-\bR)=H(\bR)^\dagger$: el salto de vuelta es el conjugado del de ida.
+Como solo unos pocos $\bR$ (los vecinos) contribuyen, la suma \eqref{eq:hk} tiene pocos términos.
+
+\begin{idea}
+Cada término de $H(\bk)$ es ``salto $\times$ fase''. La fase $e^{i\bk\cdot\bR}$ dice si, para la onda $\bk$, el
+vecino en $\bR$ está en fase con el átomo de origen (contribución enlazante si $t<0$) o en contrafase
+(antienlazante). Toda la dependencia en $\bk$ de las bandas viene de esas fases.
+\end{idea}
+
+\subsection{Ejemplo resuelto: dos átomos por celda}
+Para ver la receta en funcionamiento, tomemos la cadena con dos átomos por celda (celda de longitud $2a$) y saltos
+alternos $t_1$ (dentro de la celda) y $t_2$ (entre celdas). Es el modelo del poliacetileno. Con un orbital por átomo,
+$H(\bk)$ es $2\times2$: el átomo A de la celda $\mathbf0$ salta al B de la misma celda con $t_1$ y al B de la celda
+anterior ($\bR=-2a$) con $t_2$:
+\begin{equation}
+H(k)=\begin{pmatrix}0 & t_1+t_2e^{-2ika}\\ t_1+t_2e^{2ika} & 0\end{pmatrix}
+\quad\Rightarrow\quad
+\varepsilon_\pm(k)=\pm\big|t_1+t_2e^{2ika}\big|.
+\end{equation}
+En el borde de zona, $k=\pi/2a$, la fase vale $-1$ y $\varepsilon_\pm=\pm|t_1-t_2|$: hay un \textbf{gap}
+$\Delta=2|t_1-t_2|$. Si $t_1=t_2$ el gap se cierra y recuperamos la cadena uniforme, descrita ahora con una celda doble:
+la banda $2t\cos ka$ aparece ``plegada'' sobre una ZB de la mitad de tamaño (\textbf{plegado de bandas}, línea
+discontinua de la Fig.~\ref{fig:cadenas}c).
+
+\begin{codigo}
+\texttt{tbsk/hamiltonian.py}: \texttt{TightBindingModel} guarda las matrices $H(\bR)$ en un diccionario
+\texttt{\{(n1,n2,n3): matriz\}}, añade automáticamente el salto hermítico conjugado, construye $H(\bk)$ con la
+Ec.~\eqref{eq:hk} (\texttt{h\_k}) y diagonaliza miles de $\bk$ a la vez (\texttt{bands}). \texttt{models.py} contiene
+todos los materiales de la Parte~V ya montados.
+\end{codigo}
+
+\paragraph{Una sutileza: dos convenios de fase.} En la Ec.~\eqref{eq:suma-bloch} la fase depende solo de la celda,
+$e^{i\bk\cdot\bR}$ (\emph{gauge de red}). Otra elección habitual usa la posición real del átomo,
+$e^{i\bk\cdot(\bR+\bt_i)}$ (\emph{gauge atómico}). Las bandas son idénticas; solo cambian las fases de los
+autovectores. El Apéndice~\ref{ap:gauge} explica cuándo importa.
+
+\section{Integrales de Slater--Koster}\label{sec:sk}
+
+\subsection{El problema: demasiados parámetros}
+Con orbitales $s$ y $p$ en un átomo con 12 vecinos hay $4\times4\times12=192$ saltos. Necesitamos una regla que los
+reduzca a unos pocos números con significado físico. Slater y Koster~\cite{SlaterKoster1954} la encontraron con una
+hipótesis razonable (la \textbf{aproximación a dos centros}): el salto entre dos orbitales depende solo de los dos átomos
+implicados, como si el resto del cristal no estuviera. Entonces el salto depende únicamente del vector de enlace
+$\bd=d\,(l,m,n)$, con $(l,m,n)$ los \textbf{cosenos directores}.
+
+\subsection{Enlaces $\sigma$, $\pi$ y $\delta$}
+Si colocamos el enlace a lo largo del eje $z$, el sistema de dos átomos tiene simetría de rotación alrededor de ese eje.
+Por lo tanto la componente $m$ del momento angular a lo largo del enlace se conserva, y solo se acoplan orbitales con el
+mismo $|m|$. Igual que en moléculas, se llaman
+\begin{itemize}[nosep]
+\item $\sigma$ ($m=0$): los orbitales apuntan a lo largo del enlace, ``de frente'';
+\item $\pi$ ($|m|=1$): los orbitales son perpendiculares al enlace, ``de lado'';
+\item $\delta$ ($|m|=2$): solo entre orbitales $d$, ``de cara''.
+\end{itemize}
+Así surgen los \textbf{parámetros de Slater--Koster}: $V_{ss\sigma}$, $V_{sp\sigma}$, $V_{pp\sigma}$, $V_{pp\pi}$,
+$V_{sd\sigma}$, $V_{pd\sigma}$, $V_{pd\pi}$, $V_{dd\sigma}$, $V_{dd\pi}$, $V_{dd\delta}$. Diez números describen
+todos los saltos entre orbitales $s$, $p$ y $d$ a una distancia dada (Fig.~\ref{fig:enlaces}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/00_slater_koster_bonds.png}
+\caption{Script 00. Los enlaces básicos de Slater--Koster (azul: lóbulo positivo; naranja: negativo). Del primero al
+cuarto: $ss\sigma$, $sp\sigma$, $pp\sigma$ y $pp\pi$ con sus signos físicos. Quinto: un orbital $s$ y un $p$
+perpendicular al enlace no se acoplan, porque el espejo que contiene el enlace deja $s$ igual y cambia el signo de
+$p_\perp$ (las contribuciones de los dos lóbulos se cancelan). Sexto: un orbital $p$ inclinado se descompone en una
+parte $\sigma$ y una parte $\pi$.}
+\label{fig:enlaces}
+\end{figure}
+
+\paragraph{Los signos.} Con nuestro convenio (todos los orbitales $p$ apuntando hacia $+x$, $+y$, $+z$, y $\bd$ del
+primer átomo al segundo) los signos físicos son $V_{ss\sigma}<0$, $V_{sp\sigma}>0$, $V_{pp\sigma}>0$, $V_{pp\pi}<0$:
+cuando lóbulos del mismo signo se solapan el salto es negativo (enlazante). En $pp\sigma$ el lóbulo positivo del primer
+$p_z$ mira al lóbulo negativo del segundo, de ahí $V_{pp\sigma}>0$. Además $|V_{pp\sigma}|>|V_{pp\pi}|$: el
+solapamiento ``de frente'' es mayor que ``de lado''.
+
+\subsection{Las fórmulas para orbitales $s$ y $p$}
+Un orbital $p_x$ es un vector que apunta según $\hat x$. Respecto a un enlace en la dirección
+$\hat\bd=(l,m,n)$ se descompone en una componente paralela (de tamaño $l$, tipo $\sigma$) y una perpendicular (de
+tamaño $\sqrt{1-l^2}$, tipo $\pi$). Con esta idea geométrica se obtienen todas las reglas~\cite{SlaterKoster1954}:
+\begin{equation}
+\begin{aligned}
+E_{s,s}&=V_{ss\sigma}, & E_{s,x}&=l\,V_{sp\sigma},\\
+E_{x,x}&=l^2V_{pp\sigma}+(1-l^2)V_{pp\pi}, & E_{x,y}&=lm\,(V_{pp\sigma}-V_{pp\pi}),
+\end{aligned}
+\label{eq:sksp}
+\end{equation}
+y las demás permutando $x,y,z$ y $l,m,n$. Si se intercambia el orden de los orbitales el enlace se invierte:
+$E_{\beta\alpha}(l,m,n)=E_{\alpha\beta}(-l,-m,-n)$; por ejemplo $E_{x,s}=-l\,V_{sp\sigma}$.
+
+\begin{pensar}
+Comprueba con la Ec.~\eqref{eq:sksp} que $E_{s,x}=0$ si el enlace es perpendicular a $x$ ($l=0$): es el quinto panel de
+la Fig.~\ref{fig:enlaces}. ¿Qué operación de simetría lo explica?
+\end{pensar}
+
+\subsection{Cómo lo hace el código: rotar orbitales}
+En lugar de programar las tablas de Slater--Koster (largas para orbitales $d$), el código usa la idea que hay detrás:
+\emph{en el sistema de referencia del enlace} los saltos son una matriz diagonal en $|m|$ con los $V$ como entradas;
+para obtenerlos en el sistema del cristal basta rotar los orbitales. Si $Q$ es una rotación que lleva $\hat z$ a
+$\hat\bd$ y $D(Q)$ la matriz que dice cómo se transforman los orbitales bajo $Q$,
+\begin{equation}
+E(\bd)=D_a(Q)\,E_{\rm enlace}\,D_b(Q)^T.
+\label{eq:skrot}
+\end{equation}
+Para orbitales $p$, $D(Q)=Q$ (los $p$ se transforman como un vector). Para los $d$, $D(Q)$ se obtiene evaluando los
+polinomios $xy$, $yz$, \ldots{} en puntos rotados. Esta misma matriz $D(R)$ es la que usa la teoría de grupos para
+clasificar los estados (\S\ref{sec:representaciones}): \emph{una sola idea, cómo rotan los orbitales, sirve para
+construir el hamiltoniano y para analizar su simetría}. La derivación completa está en el Apéndice~\ref{ap:skrot}.
+
+\begin{codigo}
+\texttt{tbsk/slater\_koster.py}: \texttt{orbital\_representation(orbitales, R)} construye $D(R)$ y \texttt{sk\_block}
+aplica la Ec.~\eqref{eq:skrot}. Los tests comparan el resultado con las tablas analíticas para direcciones aleatorias
+(incluidos orbitales $d$) con error $<10^{-14}$. En un modelo basta con
+\texttt{model.add\_slater\_koster(distancia, parámetros)}: el código busca todos los vecinos a esa distancia y rellena
+los $H(\bR)$.
+\end{codigo}
+
+\paragraph{Dependencia con la distancia.} Los $V$ decrecen al alejar los átomos. Una regla útil, la de
+Harrison~\cite{Harrison1980}, es $V_{ll'm}=\eta_{ll'm}\,\hbar^2/(m_ed^2)$ con coeficientes $\eta$ universales; explica
+por qué el gap disminuye al bajar en una columna de la tabla periódica (C$\to$Si$\to$Ge, \S\ref{sec:semiconductores}).
+
+\section{Cuando los orbitales solapan: base no ortogonal}\label{sec:noortogonal}
+Los orbitales de átomos vecinos no son ortogonales. En lugar de un problema de autovalores ordinario hay que resolver
+el \textbf{problema generalizado}
+\begin{equation}
+H(\bk)\,C=\varepsilon\,S(\bk)\,C,\qquad S(\bk)=\sum_{\bR}S(\bR)e^{i\bk\cdot\bR},
+\end{equation}
+donde la matriz de solapamiento $S$ se parametriza exactamente igual que los saltos (con integrales
+$S_{ss\sigma}$, $S_{pp\pi}$, \ldots). La forma más intuitiva de resolverlo es \textbf{ortogonalizar}: con $X=S^{-1/2}$
+(ortogonalización simétrica de Löwdin) el problema se convierte en uno ordinario para $H'=XHX$. El efecto físico es el
+del ion H$_2^+$ con solapamiento, Ec.~\eqref{eq:h2plus}: los estados antienlazantes suben más de lo que bajan los
+enlazantes, y las bandas pierden la simetría arriba/abajo (\S\ref{sec:grafeno-avanzado}).
+
+\begin{codigo}
+Si un modelo tiene solapamientos, \texttt{TightBindingModel} resuelve automáticamente el problema generalizado
+(factorización de Cholesky $S=LL^\dagger$, equivalente a Löwdin para las energías).
+\end{codigo}
+
+% ============================================================================
+\part{Teoría de grupos sin miedo}
+% ============================================================================
+La teoría de grupos tiene fama de abstracta, pero en física del estado sólido se usa para algo muy concreto:
+\textbf{predecir qué estados tienen la misma energía y qué orbitales pueden mezclarse, sin diagonalizar}. Esta parte
+introduce solo lo necesario, siempre con un ejemplo físico delante. Las demostraciones están en los
+Apéndices~\ref{ap:ortogonalidad}--\ref{ap:tablas}.
+
+\section{Operaciones de simetría y grupos}\label{sec:grupos}
+
+\subsection{Un ejemplo: el cuadrado}
+Tomemos un átomo de la red cuadrada y miremos su entorno: cuatro vecinos en $\pm\hat x$, $\pm\hat y$. ¿Qué
+movimientos rígidos dejan este entorno igual (manteniendo fijo el átomo central)? Hay ocho:
+\begin{itemize}[nosep]
+\item la identidad $E$;
+\item rotaciones de $90^\circ$, $180^\circ$ y $270^\circ$ alrededor de $z$: $C_4$, $C_2=C_4^2$, $C_4^3$;
+\item dos espejos que contienen los ejes, $\sigma_v$: $x\to-x$ y $y\to-y$;
+\item dos espejos diagonales, $\sigma_d$: $x\leftrightarrow y$ y $x\leftrightarrow-y$.
+\end{itemize}
+Si además el cristal es plano, el espejo horizontal $\sigma_h$ ($z\to-z$) también es una simetría, y combinándolo con
+las ocho anteriores se obtienen 16 operaciones.
+
+\subsection{Qué es un grupo (y por qué importa que lo sea)}
+El conjunto de operaciones de simetría de un objeto tiene una estructura muy concreta:
+\begin{enumerate}[nosep]
+\item hacer una operación y después otra es otra operación de simetría (\emph{cierre});
+\item ``no hacer nada'' ($E$) es una simetría (\emph{elemento neutro});
+\item toda operación se puede deshacer (\emph{inverso});
+\item $(AB)C=A(BC)$ (\emph{asociatividad}).
+\end{enumerate}
+Un conjunto con estas propiedades es un \textbf{grupo}, y el número de elementos es su \textbf{orden} $h$. Las ocho
+operaciones del cuadrado forman el grupo $C_{4v}$ ($h=8$); con $\sigma_h$, el grupo $D_{4h}$ ($h=16$). Los grupos de
+operaciones que dejan un punto fijo se llaman \textbf{grupos puntuales}. En cristales solo hay 32 posibles (las
+rotaciones compatibles con una red son de orden 1, 2, 3, 4 y 6).
+
+\subsection{Clases: operaciones ``del mismo tipo''}
+En el cuadrado, $C_4$ y $C_4^3$ son esencialmente la misma operación vista desde otro lado (girar $90^\circ$ a la
+izquierda o a la derecha); lo mismo pasa con los dos $\sigma_v$, o con los dos $\sigma_d$. Pero un $\sigma_v$ y un
+$\sigma_d$ no son equivalentes: uno pasa por los átomos vecinos y el otro entre ellos. Formalmente, $A$ y $B$ están en la
+misma \textbf{clase} si existe una operación $X$ del grupo con $B=XAX^{-1}$ (``$B$ es $A$ vista tras aplicar
+$X$''). $C_{4v}$ tiene cinco clases: $\{E\}$, $\{C_4,C_4^3\}$, $\{C_2\}$, $\{2\sigma_v\}$, $\{2\sigma_d\}$. Las clases
+importan porque, como veremos, todo lo útil de la teoría (los caracteres) es igual para todas las operaciones de una
+misma clase.
+
+\subsection{Grupos producto: el origen de las etiquetas $g/u$ y $'/''$}\label{sec:producto}
+Muchos grupos se construyen ``multiplicando'' uno pequeño por un espejo o por la inversión:
+\begin{itemize}
+\item \textbf{Cristales planos}: $D_{nh}\cong C_{nv}\otimes\{E,\sigma_h\}$. Cada estado es par o impar bajo
+$\sigma_h$; la etiqueta lo indica con $'$ (par) y $''$ (impar), o, si el grupo contiene la inversión, con $g$
+(\emph{gerade}, par bajo inversión) y $u$ (\emph{ungerade}, impar).
+\item \textbf{Cristales cúbicos}: $O_h=O\otimes\{E,i\}$, con $O$ las 24 rotaciones del cubo e $i$ la inversión.
+\end{itemize}
+El código construye así $D_{2h}$, $D_{3h}$, $D_{4h}$, $D_{6h}$, $C_{3h}$ y $O_h$ y traduce los nombres a la
+notación estándar (Apéndice~\ref{ap:productos}). La regla intuitiva: \emph{un orbital $p_z$ en un cristal plano es
+impar bajo $\sigma_h$; un orbital $p$ es impar bajo inversión ($u$) y uno $d$ es par ($g$)}.
+
+\section{Representaciones: cómo se transforman los orbitales}\label{sec:representaciones}
+
+\subsection{Matrices de transformación}
+Apliquemos una operación $R$ a un conjunto de orbitales. Cada orbital transformado es una combinación de los
+originales:
+\begin{equation}
+O_R\,\varphi_\mu=\sum_\alpha\varphi_\alpha\,D_{\alpha\mu}(R).
+\end{equation}
+Las matrices $D(R)$ forman una \textbf{representación} del grupo: reproducen su tabla de multiplicar,
+$D(R_1R_2)=D(R_1)D(R_2)$. Ejemplos con $C_4$ (giro de $90^\circ$ alrededor de $z$):
+\begin{itemize}
+\item un orbital $s$ (esférico) no cambia: $D(C_4)=(1)$;
+\item un $p_z$ tampoco: $D(C_4)=(1)$;
+\item $p_x$ se convierte en $p_y$ y $p_y$ en $-p_x$:
+$D(C_4)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ en la base $(p_x,p_y)$. En general, los tres $p$ se transforman como las
+coordenadas $(x,y,z)$: $D^{(p)}(R)=R$.
+\end{itemize}
+
+\subsection{Reducibles e irreducibles}
+La representación de $(s,p_x,p_y,p_z)$ está formada por matrices $4\times4$, pero nunca mezcla $s$ con $p_x$, ni
+$p_z$ con $p_x$: es diagonal por bloques $1+1+2$. Se dice que es \textbf{reducible}: se descompone en piezas que no se
+mezclan entre sí. ¿Se puede partir más el bloque $(p_x,p_y)$? No: no existe ninguna combinación $ap_x+bp_y$ que
+$C_4$ transforme en un múltiplo de sí misma con coeficientes reales y que a la vez respete los espejos. Un bloque que no
+se puede partir más es una \textbf{representación irreducible} (``irrep''). Las irreps son los ``átomos'' de la
+simetría: cualquier conjunto de funciones se descompone en ellas.
+
+\begin{idea}
+Una irrep de dimensión $\ell$ es un grupo de $\ell$ funciones que la simetría mezcla inevitablemente entre sí. Si el
+hamiltoniano tiene esa simetría, \textbf{esas $\ell$ funciones tienen la misma energía}: $\ell$ es una degeneración
+obligatoria.
+\end{idea}
+
+\subsection{Caracteres: la huella dactilar}
+Trabajar con matrices es incómodo (dependen de la base elegida). Su traza no:
+$\chi(R)=\Tr D(R)$, el \textbf{carácter}. No cambia al cambiar de base y es el mismo para todas las operaciones de una
+clase. Truco práctico: \emph{la traza solo recibe contribuciones de las funciones que la operación deja en su sitio} (con
+signo $+1$ si quedan iguales y $-1$ si cambian de signo); las que se mueven a otro sitio contribuyen con 0.
+
+Toda la información de las irreps de un grupo cabe en su \textbf{tabla de caracteres}. La de $C_{4v}$ es:
+\begin{center}
+\begin{tabular}{l|rrrrr|l}
+\toprule
+$C_{4v}$ & $E$ & $2C_4$ & $C_2$ & $2\sigma_v$ & $2\sigma_d$ & funciones base\\
+\midrule
+$A_1$ & 1 & 1 & 1 & 1 & 1 & $s$, $z$, $x^2+y^2$\\
+$A_2$ & 1 & 1 & 1 & $-1$ & $-1$ & $R_z$ (giro en el plano)\\
+$B_1$ & 1 & $-1$ & 1 & 1 & $-1$ & $x^2-y^2$\\
+$B_2$ & 1 & $-1$ & 1 & $-1$ & 1 & $xy$\\
+$E$ & 2 & 0 & $-2$ & 0 & 0 & $(x,y)$, $(p_x,p_y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cómo leerla: la primera columna ($E$) es la dimensión de cada irrep (la degeneración). Cada fila es la ``huella'' de
+cómo responde una función a cada clase: $+1$ si queda igual, $-1$ si cambia de signo. Por ejemplo $d_{x^2-y^2}$ no
+cambia bajo $\sigma_v$ ($x\to-x$) pero cambia de signo bajo $\sigma_d$ ($x\leftrightarrow y$): es $B_1$. La última
+columna, que dan todas las tablas, dice qué orbitales pertenecen a cada irrep, y es la más útil en la práctica.
+
+\paragraph{Notación de Mulliken.} $A$ y $B$ son irreps de dimensión 1 (simétricas o antisimétricas bajo la rotación
+principal), $E$ de dimensión 2 (no confundir con la identidad) y $T$ de dimensión 3. Los subíndices $1,2$ y los
+superíndices $g/u$, $'/''$ distinguen el comportamiento bajo las demás operaciones (\S\ref{sec:producto}). En física del
+sólido también se usa la notación de Bouckaert, Smoluchowski y Wigner~\cite{BSW1936} ($\Gamma_1$, $\Gamma_{15}$,
+$\Gamma_{25'}$, \ldots), que aparece en los artículos clásicos sobre semiconductores.
+
+\subsection{Descomponer una representación: la fórmula de reducción}
+Las filas de la tabla de caracteres son ortogonales entre sí (Apéndice~\ref{ap:ortogonalidad}). Gracias a ello, el
+número de veces $N_\mu$ que aparece la irrep $\mu$ en una representación de caracteres $\chi$ se obtiene con un
+producto escalar:
+\begin{equation}
+\boxed{N_\mu=\frac1h\sum_{\text{clases }C}n_C\,\chi_\mu(C)^*\,\chi(C)}
+\label{eq:descomposicion}
+\end{equation}
+($n_C$ es el número de operaciones de la clase). Es como obtener las componentes de un vector proyectando sobre una
+base ortonormal.
+
+\paragraph{Ejemplo resuelto: $(s,p_x,p_y,p_z)$ en $C_{4v}$.} Con el truco de la traza:
+\begin{center}
+\begin{tabular}{l|rrrrr}
+\toprule
+ & $E$ & $C_4$ & $C_2$ & $\sigma_v$ & $\sigma_d$\\\midrule
+$s$ & 1 & 1 & 1 & 1 & 1\\
+$p_z$ & 1 & 1 & 1 & 1 & 1\\
+$(p_x,p_y)$ & 2 & 0 & $-2$ & 0 & 0\\\midrule
+$\chi$ total & 4 & 2 & 0 & 2 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+(bajo $C_4$, $p_x\to p_y$ y $p_y\to-p_x$: ninguno queda en su sitio, contribución 0; bajo $C_2$ ambos cambian de signo,
+$-2$; bajo $\sigma_v$: $x\to-x$, $p_x\to-p_x$ y $p_y\to p_y$, suma 0). Aplicando la Ec.~\eqref{eq:descomposicion}:
+$N_{A_1}=\frac18[4+2\cdot2+0+2\cdot2+2\cdot2]=2$, $N_E=\frac18[4\cdot2+0+0\cdot(-2)+0+0]=1$ y las demás 0. Resultado:
+$\Gamma=2A_1\oplus E$. Con el espejo horizontal ($D_{4h}$) los dos $A_1$ se separan: $s\to A_{1g}$ (par) y
+$p_z\to A_{2u}$ (impar bajo $\sigma_h$), mientras que $(p_x,p_y)\to E_u$.
+
+\section{Dos teoremas que lo explican todo}\label{sec:wigner}
+
+\subsection{Degeneraciones (teorema de Wigner)}
+Si $[\hat H,O_R]=0$ para todas las operaciones $R$ del grupo, aplicar $O_R$ a un autoestado de energía $\varepsilon$
+da otro autoestado de la misma energía. El subespacio de cada nivel es, por tanto, cerrado bajo el grupo: es la base de
+una representación. Salvo casualidad, es irreducible. Consecuencia:
+\begin{idea}
+\textbf{Los niveles de energía se etiquetan con irreps, y su degeneración es la dimensión de la irrep.} Una irrep $E$
+implica un doblete, una $T$ un triplete. Si dos niveles con irreps distintas coinciden en energía, la degeneración es
+\emph{accidental}: un cambio pequeño de parámetros la rompe. Si pertenecen a la misma irrep de dimensión $>1$, la
+degeneración está \emph{protegida} mientras se mantenga la simetría.
+\end{idea}
+
+\subsection{Reglas de selección: el hamiltoniano no mezcla irreps distintas}
+El segundo resultado es el más útil en los cálculos: si $\phi^\mu$ y $\phi^\nu$ pertenecen a irreps distintas,
+\begin{equation}
+\mel{\phi^\mu}{\hat H}{\phi^\nu}=0\qquad(\mu\neq\nu).
+\end{equation}
+Ya lo vimos en la Fig.~\ref{fig:enlaces}: $s$ es par y $p_\perp$ impar bajo el espejo que contiene el enlace; son irreps
+distintas del grupo $\{E,\sigma\}$ y el salto se anula. En un cristal, escribir $H(\bk)$ en una base ordenada por
+irreps lo convierte en una matriz diagonal por bloques (\S\ref{sec:proyectores}).
+
+\subsection{Operadores de proyección: construir la base simétrica}
+¿Cómo se encuentran las combinaciones de orbitales que pertenecen a cada irrep? Con el \textbf{operador de proyección}
+\begin{equation}
+P^\mu=\frac{\ell_\mu}{h}\sum_R\chi_\mu(R)^*\,O_R ,
+\label{eq:proyector}
+\end{equation}
+que ``promedia'' una función sobre el grupo con los pesos de la irrep $\mu$ y elimina todo lo que no se transforma
+según $\mu$. Ejemplo clásico: tres orbitales $s$ en los vértices de un triángulo (grupo $C_{3v}$). Proyectar sobre
+$A_1$ da la combinación totalmente simétrica $s_1+s_2+s_3$ (enlazante); proyectar sobre $E$ da dos combinaciones con
+un nodo, $2s_1-s_2-s_3$ y $s_2-s_3$, degeneradas. Sin calcular nada sabemos que el triángulo tiene un nivel simple y un
+doblete.
+
+\section{Simetría en el cristal: el grupo pequeño de $\bk$}\label{sec:grupo-k}
+
+\subsection{Qué simetrías ``ve'' un estado de Bloch}
+Una rotación $R$ del cristal lleva un estado con vector de onda $\bk$ a uno con vector de onda $R\bk$. Solo las
+operaciones que dejan $\bk$ igual (salvo un vector $\bG$ de la red recíproca),
+\begin{equation}
+R\bk=\bk+\bG,
+\end{equation}
+pueden relacionar estados en un mismo punto $\bk$. Forman el \textbf{grupo pequeño} o \textbf{grupo del vector de onda}
+$\mathcal G_{\bk}$. En $\Gamma$ es el grupo puntual completo del cristal; en un punto genérico suele ser trivial. Por
+eso las degeneraciones aparecen en puntos y líneas de alta simetría.
+
+\paragraph{Ejemplo: red cuadrada.} En $\Gamma$ todas las operaciones dejan $\bk=0$ igual: $D_{4h}$. En $M=(\pi/a,\pi/a)$
+también: cualquier rotación o espejo lleva $M$ a otra esquina, que difiere de $M$ en un $\bG$. En $X=(\pi/a,0)$, en
+cambio, $C_4$ lo lleva a $(0,\pi/a)$, que no es equivalente; quedan $E$, $C_2$, los espejos $x\to-x$, $y\to-y$ y
+$\sigma_h$ (con sus productos): el grupo $D_{2h}$.
+
+\subsection{La representación de Bloch: predecir antes de diagonalizar}
+Las sumas de Bloch de un punto $\bk$ forman una representación del grupo pequeño. Cuando una operación $g=\{R|\btau\}$
+lleva el átomo $i$ a un átomo equivalente $j$ de otra celda, desplazado un vector de red $\bL_i$, la suma de Bloch
+adquiere una fase. La matriz que representa a $g$ en el punto $\bk$ es (derivación en el Apéndice~\ref{ap:bloch})
+\begin{equation}
+U(g)_{(j\beta),(i\alpha)}=e^{-i(R\bk)\cdot\bL_i}\,D_{\beta\alpha}(R),\qquad U(g)\,H(\bk)\,U(g)^\dagger=H(\bk).
+\label{eq:Ug}
+\end{equation}
+Su carácter se obtiene con el mismo truco de la traza, ahora con dos ingredientes: (i) solo cuentan los átomos que $g$
+deja en su sitio (módulo traslaciones); (ii) cada uno contribuye con el carácter de sus orbitales multiplicado por la fase
+$e^{-i(R\bk)\cdot\bL_i}$. Con la Ec.~\eqref{eq:descomposicion} se obtiene la lista de irreps \emph{antes de
+diagonalizar}: cuántos niveles habrá en ese $\bk$, con qué degeneración y qué orbitales intervienen en cada uno.
+
+\paragraph{Ejemplo resuelto: red cuadrada $s+p$.} Un átomo por celda en el origen; todas las operaciones lo dejan fijo
+($\bL=0$, fase 1). La representación de Bloch es la de los orbitales del átomo, y en $\Gamma$ y $M$ ya la hemos
+descompuesto: $A_{1g}\oplus A_{2u}\oplus E_u$. Predicción: tres niveles, uno de ellos doble. En $X$ el grupo es
+$D_{2h}$, cuyas irreps son todas de dimensión 1: $p_x$ y $p_y$ (que en $\Gamma$ formaban el doblete $E_u$) pueden
+separarse, y lo hacen, porque en $X$ la onda corre a lo largo de $x$ y ``ve'' distinto a $p_x$ ($\sigma$ con sus
+vecinos) que a $p_y$ ($\pi$). La \S\ref{sec:cuadrada} confirma todo esto numéricamente.
+
+\paragraph{Ejemplo resuelto: grafeno $p_z$ en $\Gamma$ y en $K$.} Tomamos el origen en el centro de un hexágono y el
+grupo $D_{6h}$. En $\Gamma$ (fase 1) solo cuentan los átomos que no se mueven: $C_3$, $\sigma_v$ (planos que contienen
+átomos) y $C_2'$ dejan fijos los dos átomos; $C_6$, $C_2$, $\sigma_d$, la inversión y $S_6$ intercambian las subredes
+A y B (contribución 0). El carácter de $p_z$ es $+1$ si la operación no invierte $z$ y $-1$ si lo hace
+($\sigma_h$, $S_3$, $C_2'$\ldots). Resulta
+\begin{center}\small
+\begin{tabular}{lcccccccccccc}\toprule
+$D_{6h}$ & $E$ & $2C_6$ & $2C_3$ & $C_2$ & $3C_2'$ & $3C_2''$ & $i$ & $2S_3$ & $2S_6$ & $\sigma_h$ & $3\sigma_d$ & $3\sigma_v$\\\midrule
+átomos fijos & 2 & 0 & 2 & 0 & 2 & 0 & 0 & 2 & 0 & 2 & 0 & 2\\
+signo de $p_z$ & $+$ & $+$ & $+$ & $+$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$ & $+$\\
+$\chi_{\rm Bloch}$ & 2 & 0 & 2 & 0 & $-2$ & 0 & 0 & $-2$ & 0 & $-2$ & 0 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+y la Ec.~\eqref{eq:descomposicion} con la tabla de $D_{6h}$ da $\Gamma_{\rm Bloch}=A_{2u}\oplus B_{2g}$: dos niveles
+simples. $A_{2u}$ (``como $z$'') es la combinación enlazante, con A y B en fase; $B_{2g}$ es la antienlazante, que
+cambia de signo bajo $C_6$ porque esa rotación intercambia las subredes.
+
+En $K$ el grupo pequeño es $D_{3h}$ y las fases ya no son triviales. Bajo $C_3$ cada átomo va a un átomo equivalente
+de otra celda, con fase $e^{\pm2\pi i/3}$: $\chi(C_3)=e^{2\pi i/3}+e^{-2\pi i/3}=-1$. Bajo los $C_2'$, que intercambian
+las subredes, $\chi=0$; bajo $\sigma_h$, $\chi=-2$; bajo $S_3=\sigma_hC_3$, $\chi=+1$; bajo $\sigma_v$, 0. El resultado,
+\begin{equation}
+\big(\chi(E),\chi(2C_3),\chi(3C_2'),\chi(\sigma_h),\chi(2S_3),\chi(3\sigma_v)\big)=(2,-1,0,-2,1,0),
+\end{equation}
+es exactamente la fila de la irrep $E''$ de $D_{3h}$ (Apéndice~\ref{ap:tablas}). \textbf{Los dos estados en $K$
+forman una irrep bidimensional: deben estar degenerados.} Este es el origen de los conos de Dirac (\S\ref{sec:grafeno}).
+
+\subsection{Romper la simetría: compatibilidad}
+Si se reduce la simetría (una deformación, un campo, átomos distintos en A y B), el grupo se convierte en un subgrupo y
+cada irrep del grupo grande se \textbf{descompone} en irreps del pequeño. Si una irrep de dimensión 2 se descompone en
+dos de dimensión 1, el doblete \emph{puede} desdoblarse. Ejemplos de estos apuntes:
+\begin{itemize}[nosep]
+\item grafeno $\to$ h-BN: en $K$, $D_{3h}\to C_{3h}$ y $E''\to E^{(1)}{}''\oplus E^{(2)}{}''$: se abre un gap
+(\S\ref{sec:hbn});
+\item perovskita cúbica: en $X$, el triplete $T_{2g}$ de $O_h$ pasa a $E_g\oplus B_{2g}$ de $D_{4h}$
+(\S\ref{sec:perovskitas});
+\item red cuadrada: de $\Gamma$ ($D_{4h}$) a $X$ ($D_{2h}$), $E_u\to B_{2u}\oplus B_{3u}$.
+\end{itemize}
+Estas \textbf{relaciones de compatibilidad} también dicen cómo se conectan las bandas entre puntos de alta simetría.
+
+\begin{codigo}
+\texttt{tbsk/point\_groups.py}: genera los grupos ($C_{nv}$, $D_{nh}$, $T_d$, $O_h$\ldots) y sus tablas de caracteres
+(con test de ortogonalidad). \texttt{tbsk/symmetry.py}: \texttt{little\_group} filtra las operaciones que dejan $\bk$
+invariante, \texttt{bloch\_representation} construye $U(g)$ (Ec.~\ref{eq:Ug}), comprueba que conmuta con $H(\bk)$ y
+\texttt{classify\_multiplets} etiqueta cada nivel con su irrep. Las etiquetas de todas las figuras de la Parte~V se
+calculan así, no se escriben a mano.
+\end{codigo}
+
+% ============================================================================
+\part{Catálogo de materiales}
+% ============================================================================
+Cada sección sigue el mismo esquema: \textbf{estructura y modelo} (qué átomos, qué orbitales, qué parámetros),
+\textbf{bandas} (fórmula analítica cuando existe y figura del script), \textbf{interpretación} (qué se lee en la figura),
+\textbf{simetría} (las etiquetas de las irreps y qué explican) y \textbf{comparación con materiales reales}. Los
+materiales están ordenados de menor a mayor complejidad: un orbital por átomo, después $s+p$, después $d$.
+
+% ----------------------------------------------------------------------------
+\section{Cadenas: hidrógeno y poliacetileno}\label{sec:cadenas}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura y modelo.} Una cadena de átomos de hidrógeno equiespaciados, un orbital $1s$ por átomo y salto
+$t=-2.5$~eV a primeros vecinos. El poliacetileno trans, (CH)$_x$, es la versión real: una cadena en zigzag de carbonos
+en la que cada carbono aporta un electrón en un orbital $p_z$ perpendicular al plano de la cadena (los demás electrones
+forman los enlaces $\sigma$ C--C y C--H). Los electrones $p_z$ son, en buena aproximación, una cadena tight-binding de
+un orbital por átomo~\cite{SSH1979}.
+
+\paragraph{Bandas.} La cadena uniforme tiene la banda $\varepsilon(k)=2t\cos ka$ de la \S\ref{sec:cadena}, de anchura
+$4|t|=10$~eV (Fig.~\ref{fig:cadenas}b). Con un electrón por átomo la banda está \textbf{medio llena}:
+$\varepsilon_F=0$ cae en mitad de la banda, y la cadena de hidrógeno sería un metal. En el poliacetileno real los
+enlaces alternan entre dobles (cortos, $t_1=-2.85$~eV) y simples (largos, $t_2=-2.15$~eV). La celda se duplica y,
+como vimos en la \S\ref{sec:receta}, se abre un gap $2|t_1-t_2|=1.4$~eV exactamente en el nivel de Fermi
+(Fig.~\ref{fig:cadenas}c). El experimento da $\approx1.4$--$1.5$~eV~\cite{Heeger2001}.
+
+\paragraph{Interpretación: la inestabilidad de Peierls.} ¿Por qué alterna los enlaces la cadena? Al abrirse el gap, los
+estados ocupados cercanos a $\varepsilon_F$ \emph{bajan} y los vacíos suben. Los electrones ganan energía
+(Fig.~\ref{fig:cadenas}d: $-89.5$~meV por átomo para $|t_1-t_2|=0.7$~eV), y para dimerizaciones pequeñas la ganancia
+crece más deprisa que el coste elástico de deformar la red (la ganancia va como $\delta^2\ln\delta$, el coste como
+$\delta^2$). Conclusión, debida a Peierls: \emph{una cadena metálica unidimensional con la banda medio llena es inestable
+y se convierte en aislante deformándose}. Es la versión más sencilla de un fenómeno general: la red y los electrones se
+reorganizan juntos para abrir un gap en $\varepsilon_F$.
+
+\begin{grupos}
+La cadena uniforme tiene una traslación de longitud $a$; la dimerizada solo de $2a$. Perder la mitad de las
+traslaciones reduce la ZB a la mitad, y los estados $k$ y $k+\pi/a$ de la cadena uniforme pasan a tener la
+\emph{misma} etiqueta de traslación. En el borde de la nueva zona eran degenerados; ahora la simetría ya no lo exige y
+el salto alterno los mezcla y los separa. Es el mismo mecanismo ``reducir simetría $\Rightarrow$ desdoblar'' de la
+\S\ref{sec:grupo-k}, con el grupo de traslaciones en lugar de rotaciones.
+\end{grupos}
+
+\begin{pensar}
+¿Qué ocurriría con la cadena dimerizada si cada átomo aportase dos electrones? ¿Seguiría habiendo ganancia de
+Peierls? (Pista: ¿dónde estaría $\varepsilon_F$?)
+\end{pensar}
+
+% ----------------------------------------------------------------------------
+\section{La red cuadrada con orbitales $s$ y $p$}\label{sec:cuadrada}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura y modelo.} Un átomo por celda en una red cuadrada plana de parámetro $a$, con orbitales $s$,
+$p_x$, $p_y$, $p_z$ y saltos de Slater--Koster a los cuatro primeros vecinos. Es el ejemplo del Capítulo~4 de los
+apuntes de \emph{Solid State Physics for Adults}, y una buena caricatura de las redes cuadradas de elementos de los
+grupos principales que aparecen en muchos compuestos~\cite{Hoffmann1987}. Parámetros (eV): $\varepsilon_s=-4$,
+$\varepsilon_p=2$, $V_{ss\sigma}=-1$, $V_{sp\sigma}=1.2$, $V_{pp\sigma}=1.5$, $V_{pp\pi}=-0.4$.
+
+\paragraph{Construcción de $H(\bk)$ paso a paso.} Los cuatro vecinos están en $\pm a\hat x$ ($l=\pm1$, $m=n=0$) y
+$\pm a\hat y$. Con las reglas \eqref{eq:sksp}: el salto $s$--$s$ a cualquier vecino es $V_{ss\sigma}$; el $s$--$p_x$
+vale $\pm V_{sp\sigma}$ hacia $\pm\hat x$ y 0 hacia $\pm\hat y$; el $p_x$--$p_x$ es $V_{pp\sigma}$ hacia $\pm\hat x$
+(enlace $\sigma$) y $V_{pp\pi}$ hacia $\pm\hat y$ (enlace $\pi$); el $p_z$--$p_z$ es siempre $\pi$. Sumando
+``salto$\times$fase'' para los cuatro vecinos:
+\begin{equation}
+H(\bk)=\begin{pmatrix}
+A & B & B' & 0\\ B^* & C & 0 & 0\\ B'^* & 0 & D & 0\\ 0 & 0 & 0 & E
+\end{pmatrix},
+\end{equation}
+\begin{equation}
+\begin{aligned}
+A&=\varepsilon_s+2V_{ss\sigma}(\cos k_xa+\cos k_ya), & B&=2iV_{sp\sigma}\sin k_xa,\\
+C&=\varepsilon_p+2V_{pp\sigma}\cos k_xa+2V_{pp\pi}\cos k_ya, & B'&=2iV_{sp\sigma}\sin k_ya,\\
+D&=\varepsilon_p+2V_{pp\pi}\cos k_xa+2V_{pp\sigma}\cos k_ya, & E&=\varepsilon_p+2V_{pp\pi}(\cos k_xa+\cos k_ya).
+\end{aligned}
+\end{equation}
+Los ceros no son casualidad: $p_z$ es impar bajo $\sigma_h$ y no se mezcla con nada (la banda $E$ está aislada), y $p_x$
+no se mezcla con $p_y$ porque a primeros vecinos los enlaces son paralelos a los ejes.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/02_square_lattice_sp.png}
+\caption{Script 02. Red cuadrada $s+p$. Las bandas numéricas coinciden con la fórmula analítica (error
+$5\times10^{-15}$~eV) y las etiquetas de las irreps en $\Gamma$, $X$, $M$ las calcula el código. Al variar los parámetros
+las bandas se mueven, pero los dobletes $E_u$ en $\Gamma$ y $M$ sobreviven.}
+\label{fig:cuadrada}
+\end{figure}
+
+\paragraph{Valores en los puntos de alta simetría.} En $\Gamma$ ($\cos=1$, $\sin=0$) la matriz es diagonal:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Punto & Estado & Energía & Irrep (grupo)\\\midrule
+$\Gamma$ & $s$ & $\varepsilon_s+4V_{ss\sigma}=-8.0$ & $A_{1g}$ ($D_{4h}$)\\
+ & $p_z$ & $\varepsilon_p+4V_{pp\pi}=0.4$ & $A_{2u}$\\
+ & $p_x,p_y$ & $\varepsilon_p+2V_{pp\sigma}+2V_{pp\pi}=4.2$ (doble) & $E_u$\\
+$X$ & $s$ & $\varepsilon_s=-4.0$ & $A_g$ ($D_{2h}$)\\
+ & $p_x$ & $\varepsilon_p-2V_{pp\sigma}+2V_{pp\pi}=-1.8$ & $B_{3u}$\\
+ & $p_z$ & $\varepsilon_p=2.0$ & $B_{1u}$\\
+ & $p_y$ & $\varepsilon_p+2V_{pp\sigma}-2V_{pp\pi}=5.8$ & $B_{2u}$\\
+$M$ & $p_x,p_y$ & $\varepsilon_p-2V_{pp\sigma}-2V_{pp\pi}=-0.2$ (doble) & $E_u$ ($D_{4h}$)\\
+ & $s$ & $\varepsilon_s-4V_{ss\sigma}=0.0$ & $A_{1g}$\\
+ & $p_z$ & $\varepsilon_p-4V_{pp\pi}=3.6$ & $A_{2u}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Interpretación.} Cada número se lee como ``energía de sitio + enlaces en fase $-$ enlaces en contrafase''.
+En $\Gamma$ el orbital $s$ está en fase con sus cuatro vecinos: cuatro enlaces $ss\sigma$ enlazantes, energía mínima. En
+$M$ la fase alterna en $x$ y en $y$: el $s$ es completamente antienlazante. El $p_x$ en $X$ ($k_x=\pi/a$) tiene
+contrafase con los vecinos en $\pm\hat x$; como $p_x$ apunta hacia ellos ($\sigma$) y el producto ``contrafase
+$\times$ $V_{pp\sigma}>0$'' es negativo, ese estado es \emph{enlazante} y baja a $-1.8$~eV. El mismo argumento explica
+por qué $p_y$ sube a $5.8$~eV en $X$. Al moverse de $\Gamma$ a $X$ las bandas $s$ y $p_x$ se mezclan ($B\neq0$) y se
+repelen; en $X$ dejan de mezclarse otra vez ($\sin\pi=0$).
+
+\begin{grupos}
+Las etiquetas confirman las predicciones de la \S\ref{sec:grupo-k}: en $\Gamma$ y $M$, $\Gamma_{\rm Bloch}=A_{1g}\oplus
+A_{2u}\oplus E_u$, con el doblete $(p_x,p_y)$; en $X$ el grupo $D_{2h}$ solo tiene irreps de dimensión 1 y los cuatro
+estados son simples. Además, a lo largo de $\Gamma$--$X$ el único espejo vertical que queda es $y\to-y$, bajo el cual $s$
+y $p_x$ son pares y $p_y$ impar: por eso $s$ se mezcla con $p_x$ pero no con $p_y$. Y justo en $X$ aparece $C_2$, bajo el
+cual $s$ es par y $p_x$ impar: la mezcla vuelve a anularse. \emph{Cada cero de la matriz $H(\bk)$ tiene una simetría
+detrás.}
+\end{grupos}
+
+\begin{pensar}
+Cambia $V_{pp\pi}$ de $-0.4$ a $-1.0$ en el script 02. ¿Qué niveles cambian en $\Gamma$? ¿Se rompe algún doblete?
+¿Por qué no?
+\end{pensar}
+
+% ----------------------------------------------------------------------------
+\section{Grafeno: conos de Dirac}\label{sec:grafeno}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura y modelo.} Una lámina de carbonos en red de panal de abeja (distancia C--C $a=1.42$~\AA), con dos
+átomos por celda (A y B). Cada carbono usa tres electrones en enlaces $\sigma$ con hibridación $sp^2$ y deja uno en un
+orbital $p_z$. Las bandas cercanas al nivel de Fermi son las de esos electrones $p_z$ ($\pi$), que modelamos con un
+orbital por átomo y salto $t=V_{pp\pi}=-2.7$~eV entre primeros vecinos~\cite{Wallace1947,CastroNeto2009}. Con los
+vectores de los apuntes, $\ba_1=a(-\tfrac{\sqrt3}{2},\tfrac32)$, $\ba_2=a(\tfrac{\sqrt3}{2},\tfrac32)$, $\bt_A=0$,
+$\bt_B=(0,-a)$.
+
+\paragraph{Bandas.} Cada átomo A tiene tres vecinos B. $H(\bk)$ es $2\times2$, sin términos diagonales (los dos átomos
+son iguales y tomamos $\varepsilon_p=0$):
+\begin{equation}
+H(\bk)=\begin{pmatrix}0&f(\bk)\\f^*(\bk)&0\end{pmatrix},\qquad f(\bk)=t\big(1+e^{-i\bk\cdot\ba_1}+e^{-i\bk\cdot\ba_2}\big),
+\end{equation}
+\begin{equation}
+\varepsilon_\pm(\bk)=\pm|f(\bk)|=\pm|t|\sqrt{3+2\cos(\sqrt3k_xa)+4\cos(\tfrac{\sqrt3}{2}k_xa)\cos(\tfrac32k_ya)}.
+\label{eq:grafeno}
+\end{equation}
+Es un sistema de dos estados (Ec.~\ref{eq:dosestados}) en cada $\bk$, con un salto efectivo $f(\bk)$ que suma las
+fases de los tres vecinos.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/03_graphene_dirac_cones.png}
+\caption{Script 03. (a) Bandas $\pi$ del grafeno (línea) y fórmula $\pm|f(\bk)|$ (puntos), con las irreps en $\Gamma$,
+$M$ y $K$. (b) Densidad de estados: se anula linealmente en $\varepsilon_F=0$ y tiene picos de van Hove en $\pm|t|$
+(puntos $M$). (c) Banda de conducción en toda la ZB: mínimos (conos) en las seis esquinas.}
+\label{fig:grafeno}
+\end{figure}
+
+\paragraph{Interpretación.}
+\begin{itemize}
+\item En $\Gamma$ las tres fases son 1: $|f|=3|t|$, bandas en $\pm8.1$~eV. El estado de abajo tiene A y B en fase con
+sus tres vecinos (máximamente enlazante).
+\item En las esquinas $K$, $K'$ las tres fases son $1$, $e^{2\pi i/3}$, $e^{-2\pi i/3}$: tres vectores unitarios a
+$120^\circ$ que suman cero. Entonces $f(K)=0$ y \textbf{las dos bandas se tocan} en $\varepsilon=0$. Para el estado en
+$K$, cada átomo recibe tres contribuciones de sus vecinos que se cancelan: ni enlazante ni antienlazante.
+\item Con dos electrones $p_z$ por celda se llena exactamente la banda inferior: $\varepsilon_F=0$, justo en los
+puntos de contacto. No hay gap, pero la superficie de Fermi se reduce a dos puntos: el grafeno es un
+\textbf{semimetal}.
+\item Cerca de $K$ la dispersión es lineal, un cono: $\varepsilon=\pm\hbar v_F|\bq|$ con
+$\hbar v_F=\tfrac32|t|a=5.75$~eV\,\AA, es decir $v_F\approx8.7\times10^5$~m/s ($\approx c/340$). Los electrones se
+comportan como partículas sin masa (relación de dispersión de tipo Dirac), y la DOS crece linealmente desde cero
+(Fig.~\ref{fig:grafeno}b).
+\end{itemize}
+
+\begin{grupos}
+Como vimos en la \S\ref{sec:grupo-k}, en $K$ el grupo pequeño es $D_{3h}$ y los dos estados $p_z$ forman la irrep
+bidimensional $E''$ (doble prima: impares bajo $\sigma_h$, como corresponde a $p_z$). \textbf{La degeneración en $K$ no
+depende del valor de $t$}: la impone la simetría. Para abrir un gap hay que romper alguna de las operaciones que
+garantizan la irrep $E''$ (por ejemplo, las que intercambian A y B: h-BN, \S\ref{sec:hbn}). En $\Gamma$ las irreps son
+$A_{2u}$ (enlazante) y $B_{2g}$ (antienlazante); en $M$, $B_{2g}$ y $B_{1u}$ de $D_{2h}$.
+\end{grupos}
+
+\paragraph{Comparación.} La fotoemisión resuelta en ángulo (ARPES) mide directamente los conos~\cite{Bostwick2007}, con
+$v_F\approx1\times10^6$~m/s; la diferencia con nuestro valor se debe a las interacciones electrón-electrón, que
+renormalizan $v_F$ hacia arriba, y a la elección de $t$ (valores entre $-2.7$ y $-3.0$~eV son habituales). La
+C2DB~\cite{Haastrup2018} y Materials Cloud~\cite{Mounet2018} ofrecen bandas DFT del grafeno para comparar.
+
+\begin{pensar}
+Añade un salto a segundos vecinos $t_2$ (\texttt{graphene\_pz(t2=-0.1)}). ¿Se desplaza el punto de Dirac en energía?
+¿Sigue habiendo degeneración en $K$? (Los segundos vecinos conectan A con A: no rompen $D_{3h}$.)
+\end{pensar}
+
+% ----------------------------------------------------------------------------
+\section{Nitruro de boro hexagonal: romper la simetría abre un gap}\label{sec:hbn}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura y modelo.} El h-BN tiene la misma red de panal, pero los átomos A son boro y los B nitrógeno
+(distancia B--N $1.45$~\AA). El nitrógeno es más electronegativo: su orbital $p_z$ está más bajo. Modelo:
+$\varepsilon_{\rm B}=+2.3$~eV, $\varepsilon_{\rm N}=-2.3$~eV, $t=-2.7$~eV.
+
+\paragraph{Bandas.} Ahora la diagonal de $H(\bk)$ ya no es nula y en cada $\bk$ aplicamos la fórmula de dos niveles
+distintos, Ec.~\eqref{eq:dosniveles}:
+\begin{equation}
+\varepsilon_\pm(\bk)=\frac{\varepsilon_{\rm B}+\varepsilon_{\rm N}}2\pm\sqrt{\Big(\frac{\Delta}{2}\Big)^2+|f(\bk)|^2},
+\qquad\Delta=\varepsilon_{\rm B}-\varepsilon_{\rm N}.
+\end{equation}
+En $K$, donde $f=0$, el gap es exactamente $\Delta=4.6$~eV (Fig.~\ref{fig:hbn}c lo comprueba para todo $\Delta$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/04_hbn_vs_graphene.png}
+\caption{Script 04. (a) Grafeno y h-BN en la misma red: en $K$ el grafeno tiene la degeneración $E''$ de $D_{3h}$ y el
+h-BN dos estados simples de $C_{3h}$, separados. (b) DOS: el h-BN tiene un gap. (c) El gap en $K$ es igual a la
+diferencia de energías de sitio $\Delta$.}
+\label{fig:hbn}
+\end{figure}
+
+\paragraph{Interpretación.} En $K$ los dos átomos están desacoplados ($f=0$), así que los estados son simplemente el
+$p_z$ del N (valencia, $-2.3$~eV) y el del B (conducción, $+2.3$~eV). El script mide los pesos: en $K$ la banda de
+valencia está al 100\,\% en el N y la de conducción al 100\,\% en el B; en $\Gamma$, donde el salto es máximo, se mezclan
+($64\,\%/36\,\%$). La banda de valencia ``vive'' en el nitrógeno: el h-BN es un aislante parcialmente iónico, y los dos
+electrones $\pi$ por celda llenan la banda de valencia.
+
+\begin{grupos}
+Al hacer distintos los átomos A y B se pierden las operaciones que los intercambian ($C_6$, $C_2'$\ldots): el grupo
+puntual baja de $D_{6h}$ a $D_{3h}$, y el grupo pequeño de $K$ de $D_{3h}$ a $C_{3h}$. Todas las irreps de $C_{3h}$ son
+de dimensión 1 (las dos que el código llama $E^{(1)}{}''$ y $E^{(2)}{}''$ son complejas conjugadas, y la inversión
+temporal las relaciona entre $K$ y $K'$, pero no obliga a que estén degeneradas en el mismo $K$). La irrep $E''$ del
+grafeno se descompone, $E''\to E^{(1)}{}''\oplus E^{(2)}{}''$, y nada impide que se separen. \textbf{Este es el
+razonamiento general: si un gap está prohibido por simetría, basta romper esa simetría para abrirlo.}
+\end{grupos}
+
+\paragraph{Comparación.} El gap experimental del h-BN es $\approx6$~eV (indirecto, $5.95$~eV según
+Cassabois et al.~\cite{Cassabois2016}); un modelo $p_z$ con $\Delta\approx6$~eV lo reproduce mejor. Los cálculos DFT de
+C2DB o Materials Cloud permiten ajustar $\Delta$ y $t$.
+
+% ----------------------------------------------------------------------------
+\section{Metales cúbicos con una banda $s$: Po, Na, Cu}\label{sec:metales}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura y modelo.} El metal más sencillo posible: un orbital $s$ por átomo y saltos $t$ a los $z$
+primeros vecinos, en las tres redes cúbicas. La cúbica simple (SC, $z=6$, vecinos a distancia $a$) es la estructura del
+polonio; la cúbica centrada en el cuerpo (BCC, $z=8$, vecinos a $\tfrac{\sqrt3}{2}a$) la de los alcalinos (Na, K); la
+cúbica centrada en las caras (FCC, $z=12$, vecinos a $a/\sqrt2$) la de los metales nobles (Cu, Ag, Au), cuyo electrón
+$4s$/$5s$/$6s$ forma una banda ancha que se superpone a las bandas $d$. Usamos $t=-1$~eV en las tres para comparar
+\emph{solo el efecto de la red}.
+
+\paragraph{Bandas.} Con un orbital por celda $H(\bk)$ es un número: la suma de ``salto$\times$fase'' sobre los vecinos,
+$\varepsilon(\bk)=t\sum_j\cos(\bk\cdot\bd_j)$:
+\begin{equation}
+\begin{aligned}
+\text{SC:}\quad&\varepsilon=2t\,(\cos k_xa+\cos k_ya+\cos k_za),\\
+\text{BCC:}\quad&\varepsilon=8t\cos\tfrac{k_xa}{2}\cos\tfrac{k_ya}{2}\cos\tfrac{k_za}{2},\\
+\text{FCC:}\quad&\varepsilon=4t\Big(\cos\tfrac{k_xa}{2}\cos\tfrac{k_ya}{2}+\cos\tfrac{k_ya}{2}\cos\tfrac{k_za}{2}+\cos\tfrac{k_za}{2}\cos\tfrac{k_xa}{2}\Big).
+\end{aligned}
+\end{equation}
+El fondo de la banda está en $\Gamma$, con energía $zt$ (todos los vecinos en fase). La anchura es $2z|t|$ en SC
+($12|t|$) y BCC ($16|t|$), pero solo $16|t|$ (no $24|t|$) en FCC.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/07_cubic_s_band_metals.png}
+\caption{Script 07. Banda $s$ en las tres redes cúbicas ($t=-1$~eV). Zona sombreada: estados ocupados con un electrón
+por átomo; línea discontinua: nivel de Fermi; línea de puntos: parábola de electrón libre con la masa efectiva.
+(d) Densidades de estados: la misma física local da DOS muy distintas según la red.}
+\label{fig:metales}
+\end{figure}
+
+\paragraph{Interpretación.}
+\begin{itemize}
+\item \textbf{Electrones casi libres cerca de $\Gamma$.} Desarrollando $\cos x\simeq1-x^2/2$,
+$\varepsilon\simeq zt+\frac{|t|zd^2}{6}k^2$: una parábola, como la de un electrón libre $\hbar^2k^2/2m^*$, con
+\textbf{masa efectiva}
+\begin{equation}
+\frac{\hbar^2}{2m^*}=\frac{|t|\,z\,d^2}{6}.
+\end{equation}
+Saltos grandes, muchos vecinos o vecinos lejanos $\Rightarrow$ masa pequeña: el electrón se mueve con facilidad. El
+script comprueba la fórmula con la curvatura numérica (por ejemplo $m^*/m=0.213$ para BCC con $a=4.23$~\AA{} y
+$|t|=1$~eV). Para el Na, $m^*\approx m$ exige $|t|\approx0.21$~eV, lo que da una banda de $\approx3.4$~eV, del orden
+de la anchura ocupada medida ($\approx3$~eV): el sodio es casi un gas de electrones libres.
+\item \textbf{Un electrón por átomo $\Rightarrow$ metal.} La banda se llena hasta la mitad. En SC y BCC
+$\varepsilon_F=0$ exactamente (estas redes son ``bipartitas'': se dividen en dos subredes y la banda es simétrica); en
+FCC, $\varepsilon_F=+0.91|t|$.
+\item \textbf{Frustración en la FCC.} En la red FCC hay triángulos de vecinos. Un estado completamente antienlazante
+necesitaría signos opuestos en cada par de vecinos, imposible en un triángulo. Por eso la banda no llega a $+12|t|$, se
+queda en $+4|t|$ y es asimétrica, con un pico enorme de DOS en su parte alta (a lo largo de $X$--$W$ la banda es
+plana).
+\item \textbf{Singularidades de van Hove.} Donde la banda tiene puntos de silla ($X$, $M$ en SC; $N$ en BCC) la DOS
+presenta esquinas o picos (Fig.~\ref{fig:metales}d). En la BCC con primeros vecinos la DOS diverge en $\varepsilon=0$:
+planos enteros de la ZB tienen energía cero.
+\end{itemize}
+
+\begin{grupos}
+Con un solo orbital por celda solo hay una banda: no puede haber degeneraciones en un $\bk$ dado. El estado en $\Gamma$
+es $A_{1g}$ de $O_h$ (totalmente simétrico, como el orbital $s$), y la simetría se manifiesta de otra forma: la banda
+es idéntica en las direcciones equivalentes por $O_h$ (las seis direcciones $\Gamma$--$X$ de la SC, las ocho
+$\Gamma$--$L$ de la FCC) y los extremos y puntos de silla están en puntos de alta simetría. En $\bk$ genérico la
+energía tiene que ser invariante bajo el grupo puntual: $\varepsilon(R\bk)=\varepsilon(\bk)$.
+\end{grupos}
+
+\begin{pensar}
+¿Cuántos electrones por átomo harían falta para que la FCC fuese un aislante en este modelo? ¿Y por qué ningún
+elemento con un electrón $s$ de valencia es aislante en la vida real?
+\end{pensar}
+
+% ----------------------------------------------------------------------------
+\section{Semiconductores tetraédricos: diamante, silicio y germanio}\label{sec:semiconductores}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura.} C, Si y Ge (grupo IV) cristalizan en la estructura del diamante: red FCC con dos átomos por
+celda, en $0$ y $\tfrac a4(1,1,1)$. Cada átomo tiene cuatro vecinos en los vértices de un tetraedro, la geometría de los
+híbridos $sp^3$.
+
+\paragraph{La imagen química.} Cada átomo combina su $s$ y sus tres $p$ en cuatro híbridos $sp^3$ que apuntan a los
+vecinos. Cada par de híbridos enfrentados forma un sistema de dos estados (\S\ref{sec:dos-estados}): un orbital
+enlazante y uno antienlazante. Los 8 electrones de valencia por celda (2 átomos $\times$ 4) llenan exactamente los 4
+orbitales enlazantes por celda: son las \textbf{4 bandas de valencia}. Los antienlazantes, vacíos, forman las bandas de
+conducción. El gap es el desdoblamiento enlazante-antienlazante, ``ensanchado'' por los saltos entre enlaces.
+
+\paragraph{Modelo.} Usamos el modelo $sp^3s^*$ de Vogl, Hjalmarson y Dow~\cite{Vogl1983}: base $s$, $p_x$, $p_y$, $p_z$
+más un orbital $s^*$ excitado ficticio por átomo (10 bandas). La base $sp^3$ sola describe bien la valencia, pero da el
+mínimo de la conducción en $\Gamma$; el $s^*$ empuja hacia abajo la conducción cerca de $X$ y reproduce el gap
+\emph{indirecto} observado. Los parámetros de Vogl se relacionan con los de Slater--Koster por (cuatro vecinos en las
+direcciones $(\pm1,\pm1,\pm1)/\sqrt3$)
+\begin{equation}
+V_{ss}=4V_{ss\sigma},\quad V_{sp}=\tfrac{4}{\sqrt3}V_{sp\sigma},\quad V_{xx}=\tfrac43(V_{pp\sigma}+2V_{pp\pi}),\quad
+V_{xy}=\tfrac43(V_{pp\sigma}-V_{pp\pi}).
+\end{equation}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/08_tetrahedral_semiconductors_C_Si_Ge.png}
+\caption{Script 08. Bandas de C, Si y Ge con el modelo $sp^3s^*$ (azul: valencia, enlazante; naranja: conducción,
+antienlazante; triángulo: mínimo de la conducción). El máximo de la valencia es el triplete $T_2$ ($\Gamma_{25'}$) en
+$\Gamma$. (d) Gap del modelo frente al experimento.}
+\label{fig:semiconductores}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{lccccl}
+\toprule
+ & $a$ (\AA) & Gap TB & Gap exp.~\cite{Madelung2004} & Mín.\ conducción & Niveles en $\Gamma$ (eV, $T_d$)\\\midrule
+C & 3.567 & 5.32 & 5.48 & $0.57\,\Gamma X$ & $-27.3\,A_1$, $0\,T_2$, $7.7\,T_2$\\
+Si & 5.431 & 1.17 & 1.17 & $0.73\,\Gamma X$ & $-12.5\,A_1$, $0\,T_2$, $3.4\,T_2$, $4.1\,A_1$\\
+Ge & 5.658 & 0.77 & 0.74 & $L$ & $-12.7\,A_1$, $0\,T_2$, $0.9\,A_1$, $3.2\,T_2$\\\bottomrule
+\end{tabular}
+\end{center}
+(gaps en eV; el máximo de la valencia se toma como cero de energías).
+
+\paragraph{Interpretación.}
+\begin{itemize}
+\item \textbf{La tendencia del grupo IV.} Al bajar en la columna los átomos son más grandes, los enlaces más largos y
+los saltos más débiles ($V\propto1/d^2$ según Harrison): el desdoblamiento enlazante-antienlazante, y con él el gap,
+disminuye. El diamante es un aislante transparente; el silicio, un semiconductor; el germanio, uno de gap pequeño.
+Además la anchura de la valencia pasa de $\approx27$~eV en el modelo del diamante (el experimento da $\approx21$~eV: los parámetros de Vogl priorizan el gap) a $\approx12.5$~eV en Si y Ge.
+\item \textbf{Gap indirecto.} El máximo de la valencia está en $\Gamma$, pero el mínimo de la conducción no: en C y Si
+está sobre la línea $\Gamma$--$X$ (en el Si experimental a $\approx0.85\,\Gamma X$) y en Ge en $L$. Un fotón no
+puede llevar a un electrón de uno a otro sin la ayuda de un fonón: por eso el silicio emite luz muy mal.
+\item \textbf{Germanio: el orden en $\Gamma$ se invierte.} En Si, el primer estado de conducción en $\Gamma$ es un
+triplete $T_2$ ($\Gamma_{15}$, tipo $p$ antienlazante) y el $A_1$ ($\Gamma_{2'}$, tipo $s$ antienlazante) está más arriba.
+En Ge el $A_1$ baja por debajo del $T_2$ (a $0.9$~eV; el experimento da un gap directo en $\Gamma$ de $\approx0.8$~eV).
+Este pequeño cambio de orden es responsable de muchas diferencias ópticas entre ambos.
+\end{itemize}
+
+\begin{grupos}
+El código etiqueta los estados en $\Gamma$ con el grupo de sitio $T_d$ de cada átomo (24 operaciones del tetraedro).
+Los orbitales $p$ forman la irrep $T_2$ de $T_d$ y $s$ (y $s^*$) la $A_1$. La representación de Bloch en $\Gamma$ es
+$4A_1\oplus2T_2$: cuatro niveles simples y dos tripletes. El \textbf{triplete en lo alto de la valencia} es la razón de
+que en Si y Ge haya huecos ``pesados'' y ``ligeros'' degenerados en $\Gamma$ (al añadir espín-órbita se desdobla
+parcialmente). La notación clásica $\Gamma_1$, $\Gamma_{25'}$, $\Gamma_{15}$, $\Gamma_{2'}$~\cite{BSW1936} corresponde al
+grupo $O_h$ completo del diamante, que incluye operaciones con traslaciones fraccionarias (el grupo espacial $Fd\bar3m$
+es \emph{no simórfico}). Una consecuencia de esas operaciones visible en la figura: en $X$ todas las bandas son al
+menos dobles (``pegado de bandas'').
+\end{grupos}
+
+\paragraph{Comparación.} Materials Project (Si: \texttt{mp-149}; Ge: \texttt{mp-32}; C: \texttt{mp-66}) ofrece bandas
+DFT; ojo: los funcionales GGA subestiman mucho los gaps (Ge sale metálico), mientras que JARVIS (TBmBJ) o cálculos $GW$
+se acercan al experimento. Los datos experimentales de referencia (gaps, masas efectivas) están en
+Madelung~\cite{Madelung2004}.
+
+% ----------------------------------------------------------------------------
+\section{Perovskitas cúbicas: el campo cristalino $t_{2g}$/$e_g$}\label{sec:perovskitas}
+% ----------------------------------------------------------------------------
+\paragraph{Estructura.} Las perovskitas ABO$_3$ (SrTiO$_3$, SrVO$_3$, BaTiO$_3$ en su fase cúbica\ldots) tienen el ion
+de transición B en el centro de un octaedro de seis oxígenos; los B forman una red cúbica simple de parámetro
+$a\approx3.9$~\AA{} y el catión A rellena los huecos. Las bandas cercanas al nivel de Fermi son las de los cinco
+orbitales $d$ del ion B.
+
+\paragraph{La idea física: el campo cristalino.} En el ion libre los cinco orbitales $d$ tienen la misma energía. En el
+octaedro, rodeados de seis oxígenos cargados negativamente en $\pm\hat x$, $\pm\hat y$, $\pm\hat z$, dejan de ser
+equivalentes:
+\begin{itemize}[nosep]
+\item $d_{x^2-y^2}$ y $d_{3z^2-r^2}$ apuntan \emph{hacia} los oxígenos: más repulsión, suben (\textbf{$e_g$});
+\item $d_{xy}$, $d_{yz}$, $d_{zx}$ apuntan \emph{entre} los oxígenos: bajan (\textbf{$t_{2g}$}).
+\end{itemize}
+La separación se llama $10Dq$ (unos 2--3~eV en óxidos de Ti y V). La pregunta interesante es: ¿por qué exactamente 2 y
+3? ¿Por qué no, por ejemplo, 1+2+2? La respuesta es teoría de grupos pura.
+
+\begin{grupos}[Teoría de grupos: el desdoblamiento $d\to E_g\oplus T_{2g}$ calculado]
+El octaedro tiene la simetría completa del cubo, $O_h$ (48 operaciones, 10 clases). Los cinco orbitales $d$ forman
+una representación de dimensión 5 cuyo carácter, para una rotación de ángulo $\theta$, es el de momento angular $l=2$:
+\begin{equation}
+\chi_l(\theta)=\frac{\sin\big((l+\tfrac12)\theta\big)}{\sin(\theta/2)}\quad\Rightarrow\quad
+\chi_2(0)=5,\ \chi_2(\tfrac{2\pi}3)=-1,\ \chi_2(\pi)=1,\ \chi_2(\tfrac\pi2)=-1,
+\end{equation}
+y como los $d$ son pares bajo inversión, las operaciones impropias ($i\cdot R$) tienen el mismo carácter que $R$. Clase
+por clase:
+\begin{center}
+\begin{tabular}{l|rrrrr|rrrrr}
+\toprule
+ & $E$ & $8C_3$ & $3C_2$ & $6C_4$ & $6C_2'$ & $i$ & $8S_6$ & $3\sigma_h$ & $6S_4$ & $6\sigma_d$\\\midrule
+$\chi_d$ & 5 & $-1$ & 1 & $-1$ & 1 & 5 & $-1$ & 1 & $-1$ & 1\\
+$E_g$ & 2 & $-1$ & 2 & 0 & 0 & 2 & $-1$ & 2 & 0 & 0\\
+$T_{2g}$ & 3 & 0 & $-1$ & $-1$ & 1 & 3 & 0 & $-1$ & $-1$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+La fórmula de reducción da
+$N_{E_g}=\frac{2}{48}[5\cdot2+8(-1)(-1)+3\cdot1\cdot2+0+0]=1$ y
+$N_{T_{2g}}=\frac{2}{48}[5\cdot3+0+3\cdot1\cdot(-1)+6(-1)(-1)+6\cdot1\cdot1]=1$ (el factor 2 cuenta las 5 clases
+impropias, idénticas a las propias). Por tanto
+\begin{equation}
+\boxed{\Gamma_d=E_g\oplus T_{2g}}
+\end{equation}
+\textbf{La simetría decide el patrón 2+3; la química decide el valor de $10Dq$.} Ningún campo de simetría cúbica puede
+separar más los niveles; para romper el triplete $T_{2g}$ hay que deformar el octaedro (por ejemplo, una distorsión
+tetragonal que baje la simetría a $D_{4h}$: $T_{2g}\to E_g\oplus B_{2g}$, $E_g\to A_{1g}\oplus B_{1g}$). El script 09
+calcula los caracteres numéricamente, rotando los orbitales $d$ reales con las 48 matrices de $O_h$, y obtiene esta
+misma fila.
+\end{grupos}
+
+\paragraph{Modelo.} Cinco orbitales $d$ en el ion B de una red cúbica simple, energías de sitio $\varepsilon_{t_{2g}}=0$ y
+$\varepsilon_{e_g}=3$~eV, y saltos efectivos B--B de Slater--Koster $V_{dd\sigma}=-0.60$, $V_{dd\pi}=-0.27$,
+$V_{dd\delta}=0.03$~eV ($a=3.84$~\AA). En el material real los electrones $d$ saltan de un B al siguiente
+\emph{a través} del orbital $p$ del oxígeno intermedio; los $V_{dd}$ son saltos efectivos que resumen ese camino
+(en segundo orden, $V_{dd\pi}^{\rm ef}\sim V_{pd\pi}^2/(\varepsilon_d-\varepsilon_p)$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/09_perovskites_t2g_eg_crystal_field.png}
+\caption{Script 09. (a) Desdoblamiento de campo cristalino deducido de los caracteres. (b) Bandas $d$ coloreadas por su
+carácter orbital ($t_{2g}$ azul, $e_g$ rojo), con las irreps en $\Gamma$, $R$ ($O_h$) y $X$, $M$ ($D_{4h}$, eje
+cuaternario según $z$). (c) DOS proyectada; líneas: niveles de Fermi para d$^0$ (SrTiO$_3$) y d$^1$ (SrVO$_3$).}
+\label{fig:perovskitas}
+\end{figure}
+
+\paragraph{Interpretación.}
+\begin{itemize}
+\item \textbf{Dos grupos de bandas.} Tres bandas $t_{2g}$ (anchura $2.3$~eV) por debajo y dos $e_g$ por encima: el
+campo cristalino sobrevive en el sólido. Las $e_g$ son más anchas porque forman enlaces $\sigma$ con los vecinos
+($|V_{dd\sigma}|>|V_{dd\pi}|$).
+\item \textbf{Bandas $t_{2g}$ casi bidimensionales.} El orbital $d_{xy}$ vive en el plano $xy$: con sus vecinos en
+$\pm\hat x$, $\pm\hat y$ forma enlaces $\pi$, pero con los vecinos en $\pm\hat z$ solo un enlace $\delta$ minúsculo. Su
+banda es casi plana a lo largo de $k_z$ (segmento $\Gamma$--$X$ con $X$ según $z$). Cada orbital $t_{2g}$ es una
+``red cuadrada'' en su plano, y la DOS tiene la forma típica 2D: escalones en los bordes y un pico logarítmico en el
+centro (Fig.~\ref{fig:perovskitas}c).
+\item \textbf{Contar electrones $d$.} En SrTiO$_3$ el Ti es Ti$^{4+}$, configuración d$^0$: las bandas $t_{2g}$ están
+vacías y el material es un aislante (su gap real, $3.25$~eV~\cite{vanBenthem2001}, separa la banda $2p$ del oxígeno,
+llena, de la $t_{2g}$ vacía; el oxígeno no está en este modelo). En SrVO$_3$ el V$^{4+}$ es d$^1$: un electrón en seis
+estados $t_{2g}$ (con espín), un sexto de llenado, $\varepsilon_F=-0.59$~eV dentro de la banda: \textbf{metal}.
+\end{itemize}
+
+\begin{grupos}
+Las etiquetas de la figura repiten la historia del campo cristalino en el espacio $\bk$. En $\Gamma$ y $R$ el grupo
+pequeño es $O_h$ completo: $T_{2g}$ (triplete) y $E_g$ (doblete), como en el ion. En $X=(0,0,\pi/a)$ y
+$M=(\pi/a,\pi/a,0)$ la onda distingue la dirección $z$: el grupo baja a $D_{4h}$ y las irreps se descomponen,
+$T_{2g}\to B_{2g}\,(d_{xy})\oplus E_g\,(d_{yz},d_{zx})$ y $E_g\to A_{1g}\,(d_{3z^2-r^2})\oplus B_{1g}\,(d_{x^2-y^2})$.
+En $X$ el $d_{xy}$ ($B_{2g}$) es el estado más bajo porque su enlace con los vecinos según $z$ es despreciable y en el
+plano sigue en fase.
+\end{grupos}
+
+\paragraph{Comparación.} El SrVO$_3$ es el ejemplo canónico de \emph{metal correlacionado}: la anchura $t_{2g}$ que
+mide ARPES es aproximadamente la mitad de la que predicen DFT o este modelo~\cite{Yoshida2005,Pavarini2016}. La
+diferencia se debe a la repulsión entre electrones en el mismo ion (interacción de Hubbard), que un modelo de electrones
+independientes no contiene: es un buen punto de partida para estudiar el modelo de Hubbard (\S\ref{sec:estadistica}).
+
+% ----------------------------------------------------------------------------
+\section{Grafeno más realista: solapamiento y bandas $\sigma$}\label{sec:grafeno-avanzado}
+% ----------------------------------------------------------------------------
+\paragraph{Solapamiento.} Si se mantiene la base $p_z$ pero se incluye el solapamiento $s=S_{pp\pi}$ entre vecinos,
+cada $\bk$ es un ``ion H$_2^+$ con solapamiento'' (Ec.~\ref{eq:h2plus}) con el salto y el solapamiento multiplicados por
+$|g(\bk)|=|1+e^{-i\bk\cdot\ba_1}+e^{-i\bk\cdot\ba_2}|$:
+\begin{equation}
+\varepsilon_\pm(\bk)=\frac{\varepsilon_p\pm t|g(\bk)|}{1\pm s|g(\bk)|}.
+\end{equation}
+Con los parámetros de Saito, Dresselhaus y Dresselhaus~\cite{SaitoBook} ($t=-3.033$~eV, $s=0.129$) la banda $\pi$
+ocupada mide $6.56$~eV y la $\pi^*$ vacía $14.84$~eV: la no ortogonalidad \textbf{rompe la simetría electrón-hueco}.
+El punto de Dirac sigue en $K$ ($g(K)=0$): el solapamiento no rompe ninguna simetría espacial.
+
+\paragraph{Base completa $s+p$.} Con los cuatro orbitales de valencia por carbono $H(\bk)$ es $8\times8$. El espejo
+$\sigma_h$ ($z\to-z$) deja iguales $s$, $p_x$, $p_y$ y cambia el signo de $p_z$: por la regla de selección de la
+\S\ref{sec:wigner} la matriz se separa en un bloque $6\times6$ (bandas $\sigma$, pares) y uno $2\times2$ (bandas $\pi$,
+impares) \emph{en todo $\bk$}. Consecuencia práctica: las bandas $\pi$ del modelo completo coinciden exactamente (error
+$10^{-14}$~eV) con las del modelo $p_z$. El modelo mínimo no es una aproximación: es una reducción exacta por simetría.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\textwidth]{../figures/05_graphene_nonorthogonal.png}\hfill
+\includegraphics[width=0.48\textwidth]{../figures/06_graphene_sigma_pi.png}
+\caption{Izquierda, script 05: bandas $\pi$ con y sin solapamiento (asimetría electrón-hueco). Derecha, script 06:
+bandas $\sigma$ (pares bajo $\sigma_h$) y $\pi$ (impares) del grafeno con base $s+p$ y parámetros de
+Saito et al.}
+\label{fig:grafeno-sp}
+\end{figure}
+
+\begin{grupos}
+En $\Gamma$ ($D_{6h}$) el modelo $s+p$ da seis niveles: $A_{1g}$ ($-17.8$~eV, $\sigma$ enlazante tipo $s$), $A_{2u}$
+($-6.6$, $\pi$ enlazante), $E_{2g}$ ($-2.9$, doblete $\sigma$ enlazante tipo $p$: lo alto de la valencia $\sigma$),
+$E_{1u}$ ($3.1$, $\sigma^*$), $B_{2g}$ ($14.8$, $\pi^*$) y $B_{1u}$ ($31.4$, $\sigma^*$ tipo $s$). En $K$ ($D_{3h}$):
+$E'$, $A_1'$, $E''$ (el punto de Dirac, en $\varepsilon=0$), $E'$, $A_2'$. Las irreps con $'$ son $\sigma$ y la única con
+$''$ es $\pi$: la etiqueta dice a simple vista qué estados son del plano y cuáles perpendiculares. Con 8 electrones por
+celda se llenan $A_{1g}$, $E_{2g}$ y $A_{2u}$ en $\Gamma$ (tres bandas $\sigma$ y una $\pi$).
+\end{grupos}
+
+% ----------------------------------------------------------------------------
+\section{La teoría de grupos en acción: predecir y diagonalizar por bloques}\label{sec:proyectores}
+% ----------------------------------------------------------------------------
+El script 11 aplica a todos los materiales la estrategia de la Parte~IV: (1) calcula los caracteres de la
+representación de Bloch en cada punto de alta simetría \emph{sin diagonalizar}, (2) la descompone en irreps y
+(3) comprueba que la lista coincide con la de los niveles obtenidos numéricamente. Después, con los operadores de
+proyección \eqref{eq:proyector}, construye una base adaptada a la simetría en la que $H(\Gamma)$ es diagonal por
+bloques (Fig.~\ref{fig:proyeccion}).
+
+\begin{table}[H]\centering\small
+\caption{Representación de Bloch en puntos de alta simetría, predicha por caracteres (script 11). En todos los casos
+coincide con la clasificación de los niveles numéricos.}\label{tab:irreps}
+\begin{tabular}{llll}\toprule
+Material & $\bk$ & Grupo pequeño & $\Gamma_{\rm Bloch}$\\\midrule
+Red cuadrada $s+p$ & $\Gamma$, $M$ & $D_{4h}$ & $A_{1g}\oplus A_{2u}\oplus E_u$\\
+ & $X$ & $D_{2h}$ & $A_g\oplus B_{1u}\oplus B_{2u}\oplus B_{3u}$\\
+Grafeno $p_z$ & $\Gamma$ & $D_{6h}$ & $A_{2u}\oplus B_{2g}$\\
+ & $K$ & $D_{3h}$ & $E''$\\
+ & $M$ & $D_{2h}$ & $B_{1u}\oplus B_{2g}$\\
+Grafeno $s+p$ & $\Gamma$ & $D_{6h}$ & $A_{1g}\oplus A_{2u}\oplus B_{1u}\oplus B_{2g}\oplus E_{1u}\oplus E_{2g}$\\
+ & $K$ & $D_{3h}$ & $A_1'\oplus A_2'\oplus2E'\oplus E''$\\
+h-BN $p_z$ & $\Gamma$ & $D_{3h}$ & $2A_2''$\\
+ & $K$ & $C_{3h}$ & $E^{(1)}{}''\oplus E^{(2)}{}''$\\
+Si $sp^3s^*$ & $\Gamma$ & $T_d$ (sitio) & $4A_1\oplus2T_2$\\
+Perovskita ($d$ del ion B) & $\Gamma$, $R$ & $O_h$ & $E_g\oplus T_{2g}$\\
+ & $X$, $M$ & $D_{4h}$ & $A_{1g}\oplus B_{1g}\oplus B_{2g}\oplus E_g$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{../figures/11_projection_operators_block_diagonal.png}
+\caption{Script 11. $|H(\Gamma)|$ del grafeno $s+p$ y del Si $sp^3s^*$ en la base de orbitales (arriba) y en la base
+adaptada a la simetría construida con operadores de proyección (abajo): los elementos entre irreps distintas se anulan
+($<3\times10^{-15}$~eV). Diagonalizar bloques pequeños es más barato y, sobre todo, cada bloque tiene una etiqueta
+física.}
+\label{fig:proyeccion}
+\end{figure}
+
+\begin{idea}
+La teoría de grupos no sustituye al cálculo de las energías, pero dice \emph{qué forma} tendrá el resultado: cuántos
+niveles, con qué degeneración, qué orbitales se mezclan y qué saltos son nulos. Es también la herramienta para
+comprobar un cálculo: si aparece una degeneración no prevista o falta una prevista, hay un error en la geometría o en
+los signos.
+\end{idea}
+
+% ============================================================================
+\part{Mecánica estadística de los electrones en bandas}
+% ============================================================================
+\section{Densidad de estados, Fermi--Dirac y Sommerfeld}\label{sec:estadistica}
+
+\subsection{Los electrones de banda como gas ideal de fermiones}
+Una vez conocidas las bandas $\varepsilon_n(\bk)$, los electrones (independientes) forman un \textbf{gas ideal de
+fermiones}: cada estado monoparticular está vacío u ocupado por un electrón de cada espín. En la colectividad
+macrocanónica, a temperatura $T$ y potencial químico $\mu$, la ocupación media de un estado de energía $\varepsilon$
+es la \textbf{función de Fermi--Dirac}
+\begin{equation}
+f_{FD}(\varepsilon)=\frac{1}{e^{(\varepsilon-\mu)/k_BT}+1}.
+\end{equation}
+A $T=0$ es un escalón: estados ocupados hasta $\mu=\varepsilon_F$ y vacíos por encima. A $T>0$ el escalón se suaviza en
+una franja de anchura $\sim k_BT$ ($\approx26$~meV a temperatura ambiente) alrededor de $\mu$. Con la DOS de la
+Ec.~\eqref{eq:dos}, el número de electrones y la energía por celda son
+\begin{equation}
+N=\int\rho(\varepsilon)\,f_{FD}(\varepsilon)\,d\varepsilon,\qquad
+U=\int\varepsilon\,\rho(\varepsilon)\,f_{FD}(\varepsilon)\,d\varepsilon.
+\label{eq:N-U}
+\end{equation}
+La primera ecuación, resuelta para $\mu$ a $N$ fijo, da $\mu(T)$; derivando la segunda, $c_V=dU/dT$.
+
+\begin{idea}
+Solo los electrones a una distancia $\sim k_BT$ del nivel de Fermi pueden excitarse térmicamente; los de más abajo no
+tienen estados libres cerca. Por eso las propiedades térmicas de un metal dependen de la DOS \emph{en} el nivel de Fermi,
+$\rho(\varepsilon_F)$, y no del resto de la banda.
+\end{idea}
+
+\subsection{Régimen degenerado: el desarrollo de Sommerfeld}
+En un metal la temperatura de Fermi $\Theta_F=(\varepsilon_F-\varepsilon_{\rm fondo})/k_B$ es de decenas de miles de
+kelvin, de modo que $T\ll\Theta_F$ siempre. Desarrollando las integrales \eqref{eq:N-U} en potencias de $k_BT$ (desarrollo
+de Sommerfeld):
+\begin{equation}
+\mu(T)\simeq\varepsilon_F-\frac{\pi^2}{6}(k_BT)^2\frac{\rho'(\varepsilon_F)}{\rho(\varepsilon_F)},\qquad
+c_V\simeq\frac{\pi^2}{3}k_B^2\,\rho(\varepsilon_F)\,T.
+\label{eq:sommerfeld}
+\end{equation}
+El calor específico electrónico es \textbf{lineal en $T$}, con una pendiente $\gamma$ proporcional a
+$\rho(\varepsilon_F)$: midiendo $\gamma$ se mide la DOS en el nivel de Fermi. Y $\mu$ se desplaza hacia donde hay menos
+estados.
+
+\paragraph{Comprobación numérica (script 10).} Banda $s$ de la red cuadrada ($t=-1$~eV) con $0.6$ electrones por celda.
+La DOS calculada coincide con la fórmula exacta, que involucra la integral elíptica completa $\mathcal K$,
+\begin{equation}
+\rho(\varepsilon)=\frac{g_s}{2\pi^2|t|}\,\mathcal K\!\left(1-\frac{\varepsilon^2}{16t^2}\right),
+\end{equation}
+con una desviación $<0.3\,\%$ lejos de la singularidad logarítmica de van Hove en $\varepsilon=0$ (puntos de silla
+$X$). Con $\varepsilon_F=-1.06$~eV, $\Theta_F\approx3.4\times10^4$~K; resolviendo $N(\mu,T)=0.6$ exactamente,
+$\mu(T)$ coincide con Sommerfeld en $0.3$~meV hasta 1000~K y $c_V$ es lineal (desviación $<1.5\,\%$). A temperaturas
+mayores aparecen desviaciones que crecen como $(k_BT/\text{distancia a la singularidad de van Hove})^2$: el siguiente
+orden del desarrollo.
+
+\subsection{El grafeno: cuando $\rho(\varepsilon_F)=0$}
+En el grafeno neutro la DOS se anula en $\varepsilon_F$ y crece linealmente, $\rho(\varepsilon)=A|\varepsilon|$ con
+$A=4\sqrt3/(3\pi t^2)$ por celda. El término lineal de Sommerfeld desaparece. Por la simetría electrón-hueco,
+$\mu=0$ a cualquier temperatura, y la integral se hace exactamente:
+\begin{equation}
+U(T)-U(0)=2A\int_0^\infty\frac{x^2\,dx}{e^{x/k_BT}+1}=3\zeta(3)A(k_BT)^3
+\quad\Rightarrow\quad c_V=9\zeta(3)\,A\,k_B^3\,T^2.
+\end{equation}
+Un \textbf{calor específico cuadrático}, firma de los electrones de Dirac. El script lo reproduce con desviaciones del
+$0.1$--$2\,\%$ entre 300 y 1500~K.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../figures/10_dos_fermi_dirac_sommerfeld.png}
+\caption{Script 10. (a) DOS de la red cuadrada (numérica y fórmula elíptica), con su singularidad logarítmica.
+(b) $\mu(T)$ exacto frente a Sommerfeld. (c) $c_V\propto T$ en el metal. (d) $c_V\propto T^2$ en el grafeno neutro.}
+\label{fig:sommerfeld}
+\end{figure}
+
+\subsection{Más allá: interacciones}
+Todo lo anterior trata a los electrones como independientes. El siguiente paso natural es escribir el modelo
+tight-binding en segunda cuantización, $\hat H_0=\sum_{ij\sigma}t_{ij}\hat c^\dagger_{i\sigma}\hat c_{j\sigma}$, y añadir la
+repulsión entre dos electrones en el mismo átomo, $U\sum_i\hat n_{i\uparrow}\hat n_{i\downarrow}$ (\textbf{modelo de
+Hubbard}). En la aproximación de campo medio el problema vuelve a ser de electrones independientes y se resuelve con el
+mismo código de forma autoconsistente (ejercicio~\ref{ej:hubbard}). Es la puerta de entrada al magnetismo y a materiales
+como el SrVO$_3$ (\S\ref{sec:perovskitas}).
+
+% ============================================================================
+\part{Guía de trabajo: comparar con materiales reales}
+% ============================================================================
+\section{Dónde comparar: bases de datos de materiales}\label{sec:recursos}
+Un modelo tight-binding es útil cuando se contrasta con datos. Estos recursos permiten obtener estructuras
+cristalinas, bandas DFT, gaps, masas efectivas y etiquetas de simetría para validar o ajustar los parámetros.
+
+\begin{longtable}{p{3.3cm}p{4.7cm}p{6.6cm}}
+\caption{Bases de datos para comparar materiales.}\label{tab:bases}\\\toprule
+Recurso & Dirección & Uso sugerido con este repositorio\\\midrule\endfirsthead
+\toprule Recurso & Dirección & Uso\\\midrule\endhead
+Materials Project~\cite{Jain2013} & \url{https://materialsproject.org} & Estructuras (CIF), bandas y DOS DFT-GGA, gaps. Si \texttt{mp-149}, Ge \texttt{mp-32}, C \texttt{mp-66}, SrTiO$_3$ \texttt{mp-5229}; API con \texttt{pymatgen}~\cite{Ong2013}.\\
+AFLOW~\cite{Curtarolo2012} & \url{https://aflow.org} & Prototipos estructurales, bandas y convenios estándar de caminos en la ZB~\cite{Setyawan2010}.\\
+OQMD~\cite{Saal2013,Kirklin2015} & \url{https://oqmd.org} & Estabilidad termodinámica de los compuestos que se quieran modelar.\\
+JARVIS-DFT~\cite{Choudhary2020} & \url{https://jarvis.nist.gov} & Gaps con funcional TBmBJ, más realistas que GGA (útil para C/Si/Ge y SrTiO$_3$).\\
+NOMAD~\cite{Draxl2019} & \url{https://nomad-lab.eu} & Repositorio abierto de cálculos completos (entradas y salidas de Quantum ESPRESSO, VASP, \ldots).\\
+C2DB~\cite{Haastrup2018,Gjerding2021} & \url{https://c2db.fysik.dtu.dk} & Miles de materiales 2D con bandas, masas efectivas y gaps $G_0W_0$: grafeno, h-BN, dicalcogenuros.\\
+Materials Cloud MC2D~\cite{Mounet2018,Campi2023} & \url{https://www.materialscloud.org/discover/mc2d} & Monocapas exfoliables, bandas y fonones.\\
+2DMatPedia~\cite{Zhou2019} & \url{http://www.2dmatpedia.org} & Otra base de datos 2D de alto rendimiento.\\
+Topological Materials Database~\cite{Bradlyn2017,Vergniory2019,Vergniory2022} & \url{https://www.topologicalquantumchemistry.org} & Irreps de las bandas en los puntos de alta simetría de miles de materiales: \emph{comparar directamente con la Tabla~\ref{tab:irreps}}.\\
+COD~\cite{Grazulis2012} & \url{https://www.crystallography.net/cod} & Estructuras experimentales en abierto (CIF).\\
+ICSD & \url{https://icsd.products.fiz-karlsruhe.de} & Estructuras inorgánicas experimentales (requiere licencia institucional).\\
+Bilbao Crystallographic Server~\cite{Aroyo2006,Kroumova2003,Elcoro2017} & \url{https://www.cryst.ehu.es} & \texttt{GENPOS} (operaciones), \texttt{WYCKPOS} (posiciones de Wyckoff), \texttt{KVEC} (puntos de la ZB), tablas de caracteres de los 32 grupos puntuales (\texttt{POINT}), representaciones de grupos espaciales.\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Datos experimentales.} Gaps y masas efectivas de semiconductores: Madelung~\cite{Madelung2004} y la serie
+Landolt--Börnstein. Bandas medidas: la fotoemisión resuelta en ángulo (ARPES)~\cite{Damascelli2003}; referencias
+directamente comparables con estos apuntes son el grafeno~\cite{Bostwick2007}, el h-BN~\cite{Cassabois2016} y el
+SrVO$_3$~\cite{Yoshida2005}.
+
+\section{Protocolo: cómo comparar un modelo con un material real}\label{sec:protocolo}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Estructura.} Descargar el CIF (Materials Project, COD). Con \texttt{spglib} obtener el grupo espacial y la
+celda primitiva; contrastar con \texttt{WYCKPOS} (Bilbao).
+\item \textbf{Geometría del modelo.} Traducir la celda a un \texttt{Crystal} (vectores $\ba_i$ y motivo) y comprobar las
+capas de vecinos (\texttt{Crystal.neighbour\_shells}).
+\item \textbf{Camino en la ZB.} Tomar los puntos de alta simetría de \texttt{KVEC} o SeeK-path y comprobar con
+\texttt{little\_group} que su grupo pequeño es el esperado.
+\item \textbf{Predicción de simetría.} Elegir la base orbital y calcular $\Gamma_{\rm Bloch}$ en cada punto (script 11):
+número de niveles, degeneraciones y qué orbitales se mezclan. Contrastar con la \emph{Topological Materials Database}.
+\item \textbf{Parámetros.} Partir de tablas publicadas (\S\ref{sec:parametros}) y, si hace falta, ajustar a bandas DFT por
+mínimos cuadrados en los puntos de alta simetría; las etiquetas de simetría permiten emparejar las bandas sin
+ambigüedad.
+\item \textbf{Observables.} Comparar gaps, anchuras de banda, masas efectivas y $\rho(\varepsilon_F)$ (coeficiente
+$\gamma$ del calor específico) con el experimento.
+\item \textbf{Diagnóstico.} Si una degeneración prevista no aparece, hay un error en la geometría o en los signos; si
+aparece una no prevista, es accidental o delata una simetría que no se había tenido en cuenta.
+\end{enumerate}
+
+\section{Herramientas computacionales relacionadas}
+\begin{longtable}{p{3.4cm}p{11.2cm}}
+\caption{Software para ir más allá de este repositorio.}\\\toprule
+Herramienta & Para qué\\\midrule\endfirsthead
+\toprule Herramienta & Para qué\\\midrule\endhead
+spglib~\cite{Togo2018} & Detectar grupo espacial, posiciones de Wyckoff y celda primitiva de un CIF.\\
+SeeK-path~\cite{Hinuma2017} & Caminos estándar en la ZB y celdas primitivas normalizadas.\\
+pymatgen~\cite{Ong2013}, ASE~\cite{Larsen2017} & Manipular estructuras y descargar datos de Materials Project.\\
+PythTB~\cite{PythTB} & Tight-binding didáctico en Python, buen complemento de este repositorio.\\
+Kwant~\cite{Groth2014} & Transporte cuántico en sistemas tight-binding (nanocintas, uniones).\\
+pybinding~\cite{Pybinding} & Modelos tight-binding grandes, DOS por el método KPM, campos y deformaciones.\\
+TBmodels~\cite{Gresch2018} & Modelos tight-binding simetrizados a partir de cálculos \emph{ab initio}.\\
+Wannier90~\cite{Pizzi2020,Marzari2012} & Funciones de Wannier: saltos \emph{ab initio} para comparar con Slater--Koster.\\
+Quantum ESPRESSO~\cite{Giannozzi2009,Giannozzi2017} & DFT de ondas planas (libre) para generar bandas de referencia.\\
+SIESTA~\cite{Soler2002} & DFT con base de orbitales atómicos: hamiltonianos en una base LCAO no ortogonal, como la de la \S\ref{sec:noortogonal}.\\
+\bottomrule
+\end{longtable}
+
+\section{Parámetros tight-binding publicados}\label{sec:parametros}
+\begin{itemize}[nosep]
+\item Papaconstantopoulos, \emph{Handbook of the Band Structure of Elemental Solids}~\cite{Papa2015}: parámetros de
+Slater--Koster ajustados a DFT para casi toda la tabla periódica (incluidos Na, Cu y metales de transición).
+\item Modelo NRL~\cite{Mehl1996,Papa2003}: parámetros transferibles dependientes del entorno.
+\item Vogl, Hjalmarson y Dow~\cite{Vogl1983} ($sp^3s^*$) y Jancu et al.~\cite{Jancu1998} ($sp^3d^5s^*$): semiconductores
+IV, III--V y II--VI.
+\item Chadi y Cohen~\cite{ChadiCohen1975}; Harrison~\cite{Harrison1980} (parámetros universales $\propto1/d^2$).
+\item Grafeno: Reich et al.~\cite{Reich2002}, Castro Neto et al.~\cite{CastroNeto2009}, Saito et al.~\cite{SaitoBook}.
+\item Perovskitas y óxidos de metales de transición: Pavarini et al.~\cite{Pavarini2016}.
+\item Dicalcogenuros de metales de transición: Liu et al.~\cite{Liu2013}, Cappelluti et al.~\cite{Cappelluti2013}.
+\end{itemize}
+
+\section{Ejercicios y miniproyectos}\label{sec:ejercicios}
+Cada ejercicio se resuelve con pocas líneas sobre el paquete \texttt{tbsk}. Están ordenados por dificultad.
+\begin{enumerate}[label=\textbf{E\arabic*.}]
+\item \textbf{De la molécula a la banda.} Diagonaliza cadenas abiertas de $N=2,\dots,100$ átomos y comprueba la
+Ec.~\eqref{eq:cadena-abierta}. Haz un histograma de los niveles y compáralo con la DOS de la cadena infinita,
+$\rho(\varepsilon)=\frac{2}{\pi\sqrt{4t^2-\varepsilon^2}}$.
+\item \textbf{Plegado triple.} Describe la cadena uniforme con una celda de 3 átomos y dibuja la banda plegada. ¿Dónde
+se abrirían gaps si los tres saltos fueran distintos?
+\item \textbf{Peierls con coste elástico.} Suma a la energía electrónica del script 01 un coste
+$\frac12K\delta^2$ y encuentra la dimerización de equilibrio en función de $K$.
+\item \textbf{Simetría en la red cuadrada.} Calcula con el código las irreps a lo largo de $\Gamma$--$X$ (grupo $C_{2v}$)
+y comprueba qué irreps de $D_{4h}$ en $\Gamma$ se conectan con cuáles (relaciones de compatibilidad).
+\item \textbf{Grafeno con segundos vecinos.} Añade $t_2$ y estudia la asimetría electrón-hueco; compara con Reich
+et al.~\cite{Reich2002}.
+\item \textbf{Grafeno deformado.} Escala los saltos con $(d_0/d)^{2}$ bajo una deformación uniaxial y sigue el
+desplazamiento del punto de Dirac. ¿Qué grupo queda? ¿Se abre gap?
+\item \textbf{Nanocintas zigzag y armchair.} Construye supercélulas 1D del grafeno y encuentra los estados de borde
+planos de la cinta zigzag.
+\item \textbf{Bicapa de grafeno AB.} Acopla dos capas con $\gamma_1\approx0.38$~eV: la dispersión en $K$ pasa de lineal a
+parabólica.
+\item \textbf{Ajusta el h-BN.} Elige $\Delta$ y $t$ para reproducir el gap y la anchura de banda DFT de C2DB.
+\item \textbf{Masa efectiva del sodio.} Ajusta $t$ en el modelo BCC para que $m^*=m$ y compara la anchura de banda
+ocupada con la experimental.
+\item \textbf{GaAs.} Usa los parámetros $sp^3s^*$ de Vogl para un compuesto III--V (dos especies distintas en el
+diamante: estructura de zincblenda). ¿Qué simetría se pierde respecto al Si? ¿Cambian las degeneraciones en $X$?
+\item \textbf{Masas del silicio.} Ajusta $\varepsilon(\bk)$ cerca del mínimo de conducción del Si y compara las masas
+longitudinal y transversal con el experimento ($m_l\approx0.92$, $m_t\approx0.19$).
+\item \textbf{Perovskita tetragonal.} Haz $\varepsilon_{xy}\neq\varepsilon_{yz}=\varepsilon_{zx}$ en el modelo de la
+perovskita: el grupo baja a $D_{4h}$. Comprueba con el código que $T_{2g}\to E_g\oplus B_{2g}$ en $\Gamma$.
+\item \textbf{Perovskita con oxígenos.} Añade los tres oxígenos (orbitales $p$) y los saltos $V_{pd\sigma}$,
+$V_{pd\pi}$: aparece la banda O-$2p$ y el gap del SrTiO$_3$.
+\item \textbf{Reglas de selección ópticas.} Con productos de irreps, decide qué transiciones $\Gamma_{25'}\to\Gamma_{15}$
+del silicio permite el operador dipolar ($T_2$ en $T_d$).
+\item\label{ej:hubbard} \textbf{Hubbard en campo medio.} Implementa
+$U\langle n_{i\bar\sigma}\rangle n_{i\sigma}$ de forma autoconsistente en la red de panal y encuentra la transición
+antiferromagnética ($U_c/|t|\approx2.2$ en campo medio).
+\item \textbf{Calor específico de metales reales.} Compara $\gamma=\frac{\pi^2}{3}k_B^2\rho(\varepsilon_F)$ de un modelo
+$s+d$ del cobre (parámetros de Papaconstantopoulos) con el valor experimental.
+\item \textbf{Ajuste a DFT.} Descarga las bandas del grafeno o del Si y ajusta los parámetros de Slater--Koster por
+mínimos cuadrados (\texttt{scipy.optimize.least\_squares}).
+\end{enumerate}
+
+\section{Lecturas recomendadas}\label{sec:lecturas}
+\begin{itemize}[nosep]
+\item \textbf{Para empezar}: Kittel~\cite{Kittel}, Ashcroft y Mermin~\cite{Ashcroft} (Caps.~8--10), Harrison~\cite{Harrison1980},
+Hoffmann~\cite{Hoffmann1988} (la visión química de las bandas, muy intuitiva).
+\item \textbf{Tight-binding y estructura electrónica}: Kaxiras~\cite{Kaxiras2003}, Martin~\cite{Martin2004},
+Goringe, Bowler y Hernández~\cite{Goringe1997}, Foulkes y Haydock~\cite{Foulkes1989}, Papaconstantopoulos~\cite{Papa2015}.
+\item \textbf{Teoría de grupos}: Dresselhaus, Dresselhaus y Jorio~\cite{Dresselhaus2008} (la más cercana a estos
+apuntes), Koster et al.~\cite{Koster1963} (tablas), Inui, Tanabe y Onodera~\cite{Inui1990},
+El-Batanouny y Wooten~\cite{ElBatanouny2008}, Bradley y Cracknell~\cite{BradleyCracknell}, Landau y Lifshitz~\cite{LandauQM}.
+\item \textbf{Mecánica estadística}: Pathria y Beale~\cite{Pathria}, Huang~\cite{Huang}, Greiner et al.~\cite{Greiner},
+Ortín y Sancho~\cite{Ortin}.
+\item \textbf{Muchos cuerpos y correlaciones}: Coleman~\cite{Coleman2015}, Pavarini et al.~\cite{Pavarini2016},
+Fetter y Walecka~\cite{Fetter}.
+\item \textbf{Apuntes de referencia}: Palacios~\cite{PalaciosSSP,PalaciosQM}, García González~\cite{GarciaGonzalezME,GarciaGonzalezFE},
+\emph{Fundamentals of Condensed Matter}~\cite{FCM}.
+\end{itemize}
+
+% ============================================================================
+\appendix
+\part*{Apéndices}
+\addcontentsline{toc}{part}{Apéndices}
+% ============================================================================
+Los apéndices recogen las derivaciones que en el cuerpo del texto solo se motivan. Se pueden saltar en una primera
+lectura.
+
+\section{Gauge de red y gauge atómico}\label{ap:gauge}
+Las sumas de Bloch de la Ec.~\eqref{eq:suma-bloch} usan la fase de la celda (\emph{gauge de red}). Si se añade a cada
+función de base la fase de la posición del átomo dentro de la celda,
+\begin{equation}
+\chi^{a}_{i\alpha\bk}=e^{i\bk\cdot\bt_i}\chi_{i\alpha\bk}=\frac1{\sqrt N}\sum_{\bR}e^{i\bk\cdot(\bR+\bt_i)}\varphi_\alpha(\br-\bR-\bt_i),
+\end{equation}
+se obtiene el \emph{gauge atómico}. Es una transformación unitaria diagonal, así que el espectro no cambia:
+\begin{equation}
+H^a(\bk)_{ij}=e^{-i\bk\cdot\bt_i}\,H^l(\bk)_{ij}\,e^{i\bk\cdot\bt_j},\qquad \tilde C^n_{i\alpha}=e^{i\bk\cdot\bt_i}C^n_{i\alpha}.
+\end{equation}
+Diferencias prácticas: en el gauge de red $H^l(\bk+\bG)=H^l(\bk)$ (periódico en la red recíproca), lo que simplifica
+las mallas y el análisis de simetría (el código usa este gauge). En el gauge atómico $H^a$ no es periódico pero sus
+coeficientes son el análogo discreto de la parte periódica $u_{n\bk}(\br)$ del teorema de Bloch, y es el natural para
+calcular propiedades que dependen de las posiciones atómicas (por ejemplo, fases geométricas o el acoplamiento a campos
+externos). En el grafeno, $f_a(\bk)=t\sum_je^{-i\bk\cdot\bdelta_j}=f_l(\bk)\,e^{ik_ya}$~\cite{BenaMontambaux2009}.
+\emph{Nota de convenio}: con $H(\bk)=\sum_{\bR}H(\bR)e^{+i\bk\cdot\bR}$, el elemento $AB$ que calcula el código es el
+complejo conjugado de la $f(\bk)$ de algunos textos; espectros y etiquetas de simetría son idénticos.
+
+\section{Las reglas de Slater--Koster por rotación}\label{ap:skrot}
+Sea $D(R)$ la matriz que representa una rotación $R$ sobre una capa de orbitales reales,
+$O_R\varphi_\mu(\br)=\varphi_\mu(R^{-1}\br)=\sum_\alpha\varphi_\alpha(\br)D_{\alpha\mu}(R)$. En la aproximación a dos centros
+el hamiltoniano del par es invariante si se rotan a la vez los dos átomos y el enlace. Si $Q$ lleva $\hat z$ a $\hat\bd$,
+los orbitales del enlace orientado según $\bd$ se obtienen rotando los del enlace orientado según $\hat z$, y
+\begin{equation}
+E(\bd)=D_a(Q)\,E_{\rm enlace}\,D_b(Q)^T,
+\end{equation}
+donde $E_{\rm enlace}$ es diagonal en $|m|$ y contiene los $V_{ll'm}$ (en la base real $\{p_x,p_y,p_z\}$ con el enlace
+según $z$: $E_{\rm enlace}=\mathrm{diag}(V_{pp\pi},V_{pp\pi},V_{pp\sigma})$). Como $E_{\rm enlace}$ es invariante bajo
+rotaciones en torno a $z$, la elección de $Q$ es irrelevante. Cada orbital real es (parte radial)$\times$(polinomio
+homogéneo de grado $l$), de modo que $D(R)$ se obtiene exactamente evaluando los polinomios en unos pocos puntos
+rotados; para los $p$, $D(R)=R$. Para $p$--$p$ con $\hat\bd=(l,m,n)$:
+$E_{x,x}=\big[Q\,\mathrm{diag}(V_\pi,V_\pi,V_\sigma)\,Q^T\big]_{xx}=V_\pi+l^2(V_\sigma-V_\pi)$, que es la Ec.~\eqref{eq:sksp}.
+El mismo $D(R)$ se usa en el módulo de simetría (Ec.~\ref{eq:Ug}).
+
+\section{Teoremas de ortogonalidad}\label{ap:ortogonalidad}
+Para dos irreps $\mu,\nu$ de dimensiones $\ell_\mu,\ell_\nu$ de un grupo de orden $h$, el \emph{gran teorema de
+ortogonalidad} afirma
+\begin{equation}
+\sum_{R}D^{\mu}_{ij}(R)^*D^{\nu}_{kl}(R)=\frac{h}{\ell_\mu}\,\delta_{\mu\nu}\delta_{ik}\delta_{jl}.
+\end{equation}
+Idea de la demostración: para cualquier matriz $X$, $M=\sum_RD^\mu(R)XD^\nu(R^{-1})$ conmuta con las representaciones
+($D^\mu(S)M=MD^\nu(S)$); por el lema de Schur, $M=0$ si $\mu\neq\nu$ y $M\propto\mathbb1$ si $\mu=\nu$. Tomando trazas se
+obtienen las relaciones de los caracteres,
+\begin{equation}
+\sum_{C}n_C\,\chi_\mu(C)^*\chi_\nu(C)=h\,\delta_{\mu\nu},\qquad
+\sum_\mu\chi_\mu(C)^*\chi_\mu(C')=\frac{h}{n_C}\delta_{CC'},
+\end{equation}
+y de ellas: (i) el número de irreps es igual al número de clases; (ii) $\sum_\mu\ell_\mu^2=h$ (teorema de Burnside; en
+$C_{4v}$: $1+1+1+1+4=8$); (iii) la fórmula de reducción \eqref{eq:descomposicion}. El operador
+$P^\mu$ de la Ec.~\eqref{eq:proyector} es idempotente y hermítico, $P^\mu P^\nu=\delta_{\mu\nu}P^\mu$, como consecuencia
+directa del mismo teorema. Las tablas del código se comprueban con estas relaciones (error $<10^{-12}$).
+
+\section{La representación de Bloch}\label{ap:bloch}
+Sea $g=\{R|\btau\}$ una operación del grupo espacial, $\br\to R\br+\btau$, que lleva el átomo $i$ a
+$R\bt_i+\btau=\bt_j+\bL_i$, con $j$ un átomo equivalente y $\bL_i$ un vector de red. Usando
+$O_g\varphi_\alpha(\br-\bR-\bt_i)=\sum_\beta D_{\beta\alpha}(R)\varphi_\beta(\br-R\bR-\bL_i-\bt_j)$ y renombrando
+$\bR'=R\bR+\bL_i$ en la suma de Bloch,
+\begin{equation}
+O_g\chi_{i\alpha\bk}=e^{-i(R\bk)\cdot\bL_i}\sum_\beta D_{\beta\alpha}(R)\,\chi_{j\beta,R\bk}.
+\end{equation}
+Si $R\bk=\bk+\bG$ (operación del grupo pequeño), la periodicidad del gauge de red da $\chi_{R\bk}=\chi_{\bk}$ y se
+obtiene la matriz $U(g)$ de la Ec.~\eqref{eq:Ug}. Como $\hat H$ conmuta con $O_g$, $U(g)H(\bk)U(g)^\dagger=H(\bk)$, que
+el código comprueba con error $\sim10^{-15}$. Para un multiplete degenerado de autovectores $C_m$ (matriz
+$N_{\rm orb}\times d$), la representación sobre el multiplete es $\Gamma(g)=C_m^\dagger SU(g)C_m$ y su traza se
+descompone con la Ec.~\eqref{eq:descomposicion}. En grupos no simórficos ($\btau$ no eliminable cambiando el origen) las
+fases $e^{-i\bk\cdot\btau}$ pueden forzar degeneraciones adicionales en el borde de la ZB (el ``pegado'' de bandas del
+diamante en $X$).
+
+\section{Etiquetas de los grupos producto}\label{ap:productos}
+Las irreps de un producto directo $\mathcal G\otimes\{E,\sigma_h\}$ son $\Gamma'$ (par bajo $\sigma_h$, mismos
+caracteres en las dos mitades) y $\Gamma''$ (impar, caracteres cambiados de signo en la mitad impropia). Para traducirlas
+a la notación de Mulliken de $D_{nh}=D_n\otimes C_i$ basta notar que la inversión es $i=\sigma_hC_2$ y que los ejes
+binarios perpendiculares son $C_2'=\sigma_h\sigma_v$, $C_2''=\sigma_h\sigma_d$:
+\begin{equation}
+\chi_{\Gamma'}(i)=\chi_\Gamma(C_2),\quad\chi_{\Gamma''}(i)=-\chi_\Gamma(C_2),\quad
+\chi_{\Gamma'}(C_2')=\chi_\Gamma(\sigma_v),\quad\chi_{\Gamma''}(C_2')=-\chi_\Gamma(\sigma_v).
+\end{equation}
+El signo de $\chi(i)$ decide $g/u$ y los caracteres en $C_2'$, $C_2''$ deciden la letra. Resultado (implementado en
+\texttt{tbsk/point\_groups.py}):
+\begin{center}\small\begin{tabular}{lp{12.6cm}}\toprule
+$D_{4h}$: & $A_1'\!\to\!A_{1g}$, $A_1''\!\to\!A_{2u}$, $A_2'\!\to\!A_{2g}$, $A_2''\!\to\!A_{1u}$, $B_1'\!\to\!B_{1g}$,
+$B_1''\!\to\!B_{2u}$, $B_2'\!\to\!B_{2g}$, $B_2''\!\to\!B_{1u}$, $E'\!\to\!E_u$, $E''\!\to\!E_g$\\
+$D_{6h}$: & $A_1'\!\to\!A_{1g}$, $A_1''\!\to\!A_{2u}$, $A_2'\!\to\!A_{2g}$, $A_2''\!\to\!A_{1u}$, $B_1'\!\to\!B_{1u}$,
+$B_1''\!\to\!B_{2g}$, $B_2'\!\to\!B_{2u}$, $B_2''\!\to\!B_{1g}$, $E_1'\!\to\!E_{1u}$, $E_1''\!\to\!E_{1g}$,
+$E_2'\!\to\!E_{2g}$, $E_2''\!\to\!E_{2u}$\\
+$D_{2h}$: & $A_1'\!\to\!A_g$, $A_1''\!\to\!B_{1u}$, $A_2'\!\to\!B_{1g}$, $A_2''\!\to\!A_u$, $B_1'\!\to\!B_{3u}$,
+$B_1''\!\to\!B_{2g}$, $B_2'\!\to\!B_{2u}$, $B_2''\!\to\!B_{3g}$\\
+$D_{3h}$: & $A_1'$, $A_2'$, $E'$, $E''$ iguales; $A_1''\leftrightarrow A_2''$\\\bottomrule
+\end{tabular}\end{center}
+Comprobación física: $z$ (y $p_z$ en $\Gamma$) se transforma como $A_{2u}$ en $D_{4h}$ y $D_{6h}$, y $(x,y)$ como $E_u$ y
+$E_{1u}$. Para el cubo, $O_h=O\otimes C_i$: cada irrep de $O$ da una $g$ (mismos caracteres en las operaciones
+impropias $i\cdot R$) y una $u$ (cambiados de signo); $i\cdot C_3=S_6$, $i\cdot C_2=\sigma_h$, $i\cdot C_4=S_4$,
+$i\cdot C_2'=\sigma_d$.
+
+\section{Tablas de caracteres usadas}\label{ap:tablas}
+La de $C_{4v}$ está en la \S\ref{sec:representaciones}. Las demás (con las funciones base más útiles):
+\begin{center}\small
+\begin{tabular}{l|rrrrrr|l}
+\toprule
+$D_{3h}$ & $E$ & $2C_3$ & $3C_2'$ & $\sigma_h$ & $2S_3$ & $3\sigma_v$ & \\\midrule
+$A_1'$ & 1 & 1 & 1 & 1 & 1 & 1 & $s$, $x^2+y^2$\\
+$A_2'$ & 1 & 1 & $-1$ & 1 & 1 & $-1$ & $R_z$\\
+$E'$ & 2 & $-1$ & 0 & 2 & $-1$ & 0 & $(x,y)$\\
+$A_1''$ & 1 & 1 & 1 & $-1$ & $-1$ & $-1$ & \\
+$A_2''$ & 1 & 1 & $-1$ & $-1$ & $-1$ & 1 & $z$, $p_z$\\
+$E''$ & 2 & $-1$ & 0 & $-2$ & 1 & 0 & $(xz,yz)$\\\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{l|rrrrr|l}
+\toprule
+$T_d$ & $E$ & $8C_3$ & $3C_2$ & $6S_4$ & $6\sigma_d$ & \\\midrule
+$A_1$ & 1 & 1 & 1 & 1 & 1 & $s$\\
+$A_2$ & 1 & 1 & 1 & $-1$ & $-1$ & \\
+$E$ & 2 & $-1$ & 2 & 0 & 0 & $(x^2-y^2,3z^2-r^2)$\\
+$T_1$ & 3 & 0 & $-1$ & 1 & $-1$ & $(R_x,R_y,R_z)$\\
+$T_2$ & 3 & 0 & $-1$ & $-1$ & 1 & $(x,y,z)$, $(xy,yz,zx)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{l|rrrrr|l}
+\toprule
+$O$ & $E$ & $8C_3$ & $3C_2$ & $6C_4$ & $6C_2'$ & en $O_h$ ($g$ / $u$)\\\midrule
+$A_1$ & 1 & 1 & 1 & 1 & 1 & $A_{1g}$: $s$\\
+$A_2$ & 1 & 1 & 1 & $-1$ & $-1$ & \\
+$E$ & 2 & $-1$ & 2 & 0 & 0 & $E_g$: $(d_{x^2-y^2},d_{3z^2-r^2})$\\
+$T_1$ & 3 & 0 & $-1$ & 1 & $-1$ & $T_{1u}$: $(x,y,z)$, $(p_x,p_y,p_z)$\\
+$T_2$ & 3 & 0 & $-1$ & $-1$ & 1 & $T_{2g}$: $(d_{xy},d_{yz},d_{zx})$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{l|rrrrrr|l}
+\toprule
+$D_{6h}$ (mitad propia) & $E$ & $2C_6$ & $2C_3$ & $C_2$ & $3C_2'$ & $3C_2''$ & \\\midrule
+$A_1$ & 1 & 1 & 1 & 1 & 1 & 1 & $A_{1g}$: $s$\\
+$A_2$ & 1 & 1 & 1 & 1 & $-1$ & $-1$ & $A_{2u}$: $z$\\
+$B_1$ & 1 & $-1$ & 1 & $-1$ & 1 & $-1$ & \\
+$B_2$ & 1 & $-1$ & 1 & $-1$ & $-1$ & 1 & \\
+$E_1$ & 2 & 1 & $-1$ & $-2$ & 0 & 0 & $E_{1u}$: $(x,y)$\\
+$E_2$ & 2 & $-1$ & $-1$ & 2 & 0 & 0 & $E_{2g}$: $(x^2-y^2,xy)$\\\bottomrule
+\end{tabular}
+\end{center}
+En $D_{6h}=D_6\otimes C_i$ las columnas impropias $(i,2S_3,2S_6,\sigma_h,3\sigma_d,3\sigma_v)$ son $i$ por
+$(E,C_6,C_3,C_2,C_2',C_2'')$: las irreps $g$ repiten los caracteres y las $u$ los cambian de signo. En $C_{3h}=C_3\otimes
+C_s$ todas las irreps son unidimensionales; dos pares son complejos conjugados ($E^{(1)}$, $E^{(2)}$, con caracteres
+$1,\omega,\omega^*$, $\omega=e^{2\pi i/3}$), que la inversión temporal relaciona entre $\bk$ y $-\bk$.
+
+\section{Resumen de comprobaciones numéricas}\label{ap:resumen}
+\begin{longtable}{p{6.6cm}p{3.6cm}p{4.2cm}}
+\caption{Comprobaciones del repositorio (automatizadas en \texttt{tests/}).}\\\toprule
+Magnitud & Resultado & Referencia\\\midrule\endfirsthead
+\toprule Magnitud & Resultado & Referencia\\\midrule\endhead
+Cadena abierta vs $2t\cos(m\pi/(N+1))$ & exacta & Ec.~\eqref{eq:cadena-abierta}\\
+Poliacetileno: gap & $1.400$~eV & $2|t_1-t_2|$; exp.\ $\approx1.5$~eV\\
+Red cuadrada vs fórmula analítica & $5\times10^{-15}$~eV & \S\ref{sec:cuadrada}\\
+Slater--Koster por rotación vs tablas & $<10^{-14}$ (incl.\ $d$) & \cite{SlaterKoster1954}\\
+Grafeno: $\hbar v_F$ & $5.7512$~eV\,\AA & $\tfrac32|t|a=5.7510$\\
+h-BN: gap en $K$ & $\Delta$ (error $4\times10^{-15}$) & Ec.~\eqref{eq:dosniveles}\\
+Grafeno no ortogonal & $2\times10^{-14}$~eV & $(\varepsilon_p\pm t|g|)/(1\pm s|g|)$\\
+Bandas $\pi$ del modelo $s+p$ vs modelo $p_z$ & $2\times10^{-14}$~eV & desacoplo por $\sigma_h$\\
+Metales cúbicos: $m^*$ numérica vs fórmula & idénticas & \S\ref{sec:metales}\\
+Gaps C / Si / Ge & $5.32$ / $1.17$ / $0.77$~eV & exp.\ $5.48$ / $1.17$ / $0.74$~eV\\
+Caracteres de los $d$ en $O_h$ & $E_g\oplus T_{2g}$ & \S\ref{sec:perovskitas}\\
+Perovskita: DOS proyectadas $t_{2g}$ / $e_g$ & integran $6.000$ / $4.000$ & \S\ref{sec:perovskitas}\\
+DOS red cuadrada vs integral elíptica & $<0.3\,\%$ & \S\ref{sec:estadistica}\\
+Metal 2D: $\mu(T)$ vs Sommerfeld ($T\le1000$~K) & $0.3$~meV & Ec.~\eqref{eq:sommerfeld}\\
+Grafeno: $c_V/(9\zeta(3)Ak_B^3T^2)$ & $1.001$--$1.018$ & \S\ref{sec:estadistica}\\
+Ortogonalidad de las tablas de caracteres & $<10^{-12}$ & Ap.~\ref{ap:ortogonalidad}\\
+Base adaptada: $H$ entre irreps distintas & $<3\times10^{-15}$~eV & \S\ref{sec:proyectores}\\\bottomrule
+\end{longtable}
+
+% ============================================================================
+\begin{thebibliography}{99}\small
+\bibitem{PalaciosSSP} J.~J. Palacios, \emph{Solid State Physics for Adults}, apuntes del Máster en Física de la Materia Condensada, Nanociencia y Biofísica, UAM (2026).
+\bibitem{PalaciosQM} J.~J. Palacios, \emph{Quantum Mechanics} (Temas 1--7), UAM (2024).
+\bibitem{GarciaGonzalezME} P.~García González, \emph{Mecánica Estadística} (Temas 1--4), UAM.
+\bibitem{GarciaGonzalezFE} P.~García González, \emph{Termodinámica y Física Estadística II}, 3.\textsuperscript{er} curso del Grado en Física, UAM (2024--2025).
+\bibitem{FCM} \emph{Fundamentals of Condensed Matter -- 2nd part} (Cap.~1: sistemas de muchos cuerpos, segunda cuantización, modelo de Hubbard), UAM.
+\bibitem{SlaterKoster1954} J.~C. Slater y G.~F. Koster, ``Simplified LCAO method for the periodic potential problem'', Phys.\ Rev.\ \textbf{94}, 1498 (1954).
+\bibitem{SSH1979} W.~P. Su, J.~R. Schrieffer y A.~J. Heeger, ``Solitons in polyacetylene'', Phys.\ Rev.\ Lett.\ \textbf{42}, 1698 (1979).
+\bibitem{Heeger2001} A.~J. Heeger, ``Semiconducting and metallic polymers: the fourth generation of polymeric materials'' (Nobel Lecture), Rev.\ Mod.\ Phys.\ \textbf{73}, 681 (2001).
+\bibitem{Wallace1947} P.~R. Wallace, ``The band theory of graphite'', Phys.\ Rev.\ \textbf{71}, 622 (1947).
+\bibitem{CastroNeto2009} A.~H. Castro Neto, F.~Guinea, N.~M.~R. Peres, K.~S. Novoselov y A.~K. Geim, ``The electronic properties of graphene'', Rev.\ Mod.\ Phys.\ \textbf{81}, 109 (2009).
+\bibitem{BenaMontambaux2009} C.~Bena y G.~Montambaux, ``Remarks on the tight-binding model of graphene'', New J.\ Phys.\ \textbf{11}, 095003 (2009).
+\bibitem{Reich2002} S.~Reich, J.~Maultzsch, C.~Thomsen y P.~Ordejón, ``Tight-binding description of graphene'', Phys.\ Rev.\ B \textbf{66}, 035412 (2002).
+\bibitem{SaitoBook} R.~Saito, G.~Dresselhaus y M.~S. Dresselhaus, \emph{Physical Properties of Carbon Nanotubes} (Imperial College Press, 1998).
+\bibitem{Bostwick2007} A.~Bostwick, T.~Ohta, T.~Seyller, K.~Horn y E.~Rotenberg, ``Quasiparticle dynamics in graphene'', Nat.\ Phys.\ \textbf{3}, 36 (2007).
+\bibitem{Cassabois2016} G.~Cassabois, P.~Valvin y B.~Gil, ``Hexagonal boron nitride is an indirect bandgap semiconductor'', Nat.\ Photonics \textbf{10}, 262 (2016).
+\bibitem{Vogl1983} P.~Vogl, H.~P. Hjalmarson y J.~D. Dow, ``A semi-empirical tight-binding theory of the electronic structure of semiconductors'', J.\ Phys.\ Chem.\ Solids \textbf{44}, 365 (1983).
+\bibitem{ChadiCohen1975} D.~J. Chadi y M.~L. Cohen, ``Tight-binding calculations of the valence bands of diamond and zincblende crystals'', Phys.\ Status Solidi B \textbf{68}, 405 (1975).
+\bibitem{Jancu1998} J.-M. Jancu, R.~Scholz, F.~Beltram y F.~Bassani, ``Empirical spds* tight-binding calculation for cubic semiconductors'', Phys.\ Rev.\ B \textbf{57}, 6493 (1998).
+\bibitem{Madelung2004} O.~Madelung, \emph{Semiconductors: Data Handbook}, 3.\textsuperscript{a} ed.\ (Springer, 2004).
+\bibitem{vanBenthem2001} K.~van Benthem, C.~Elsässer y R.~H. French, ``Bulk electronic structure of SrTiO$_3$: Experiment and theory'', J.\ Appl.\ Phys.\ \textbf{90}, 6156 (2001).
+\bibitem{Yoshida2005} T.~Yoshida et al., ``Direct observation of the mass renormalization in SrVO$_3$ by angle resolved photoemission spectroscopy'', Phys.\ Rev.\ Lett.\ \textbf{95}, 146404 (2005).
+\bibitem{Pavarini2016} E.~Pavarini, E.~Koch, J.~van den Brink y G.~Sawatzky (eds.), \emph{Quantum Materials: Experiments and Theory}, Modeling and Simulation Vol.~6 (Forschungszentrum Jülich, 2016).
+\bibitem{Hoffmann1987} W.~Tremel y R.~Hoffmann, ``Square nets of main-group elements in solid-state materials'', J.\ Am.\ Chem.\ Soc.\ \textbf{109}, 124 (1987).
+\bibitem{Hoffmann1988} R.~Hoffmann, \emph{Solids and Surfaces: A Chemist's View of Bonding in Extended Structures} (VCH, 1988).
+\bibitem{Harrison1980} W.~A. Harrison, \emph{Electronic Structure and the Properties of Solids} (Freeman, 1980; Dover, 1989).
+\bibitem{Papa2015} D.~A. Papaconstantopoulos, \emph{Handbook of the Band Structure of Elemental Solids}, 2.\textsuperscript{a} ed.\ (Springer, 2015).
+\bibitem{Mehl1996} M.~J. Mehl y D.~A. Papaconstantopoulos, ``Applications of a tight-binding total-energy method for transition and noble metals'', Phys.\ Rev.\ B \textbf{54}, 4519 (1996).
+\bibitem{Papa2003} D.~A. Papaconstantopoulos y M.~J. Mehl, ``The Slater--Koster tight-binding method: a computationally efficient and accurate approach'', J.\ Phys.: Condens.\ Matter \textbf{15}, R413 (2003).
+\bibitem{Goringe1997} C.~M. Goringe, D.~R. Bowler y E.~Hernández, ``Tight-binding modelling of materials'', Rep.\ Prog.\ Phys.\ \textbf{60}, 1447 (1997).
+\bibitem{Foulkes1989} W.~M.~C. Foulkes y R.~Haydock, ``Tight-binding models and density-functional theory'', Phys.\ Rev.\ B \textbf{39}, 12520 (1989).
+\bibitem{Kaxiras2003} E.~Kaxiras, \emph{Atomic and Electronic Structure of Solids} (Cambridge University Press, 2003).
+\bibitem{Martin2004} R.~M. Martin, \emph{Electronic Structure: Basic Theory and Practical Methods} (Cambridge University Press, 2004; 2.\textsuperscript{a} ed.\ 2020).
+\bibitem{Ashcroft} N.~W. Ashcroft y N.~D. Mermin, \emph{Solid State Physics} (Holt, Rinehart and Winston, 1976).
+\bibitem{Kittel} C.~Kittel, \emph{Introduction to Solid State Physics}, 8.\textsuperscript{a} ed.\ (Wiley, 2005).
+\bibitem{Dresselhaus2008} M.~S. Dresselhaus, G.~Dresselhaus y A.~Jorio, \emph{Group Theory: Application to the Physics of Condensed Matter} (Springer, 2008).
+\bibitem{Koster1963} G.~F. Koster, J.~O. Dimmock, R.~G. Wheeler y H.~Statz, \emph{Properties of the Thirty-Two Point Groups} (MIT Press, 1963).
+\bibitem{Inui1990} T.~Inui, Y.~Tanabe y Y.~Onodera, \emph{Group Theory and Its Applications in Physics} (Springer, 1990).
+\bibitem{ElBatanouny2008} M.~El-Batanouny y F.~Wooten, \emph{Symmetry and Condensed Matter Physics: A Computational Approach} (Cambridge University Press, 2008).
+\bibitem{BradleyCracknell} C.~J. Bradley y A.~P. Cracknell, \emph{The Mathematical Theory of Symmetry in Solids} (Oxford University Press, 1972; reed.\ 2010).
+\bibitem{BSW1936} L.~P. Bouckaert, R.~Smoluchowski y E.~Wigner, ``Theory of Brillouin zones and symmetry properties of wave functions in crystals'', Phys.\ Rev.\ \textbf{50}, 58 (1936).
+\bibitem{LandauQM} L.~D. Landau y E.~M. Lifshitz, \emph{Quantum Mechanics: Non-relativistic Theory}, 3.\textsuperscript{a} ed.\ (Pergamon, 1977).
+\bibitem{Aroyo2006} M.~I. Aroyo et al., ``Bilbao Crystallographic Server: I. Databases and crystallographic computing programs'', Z.\ Kristallogr.\ \textbf{221}, 15 (2006).
+\bibitem{Kroumova2003} E.~Kroumova et al., ``Bilbao Crystallographic Server: useful databases and tools for phase-transition studies'', Phase Transitions \textbf{76}, 155 (2003).
+\bibitem{Elcoro2017} L.~Elcoro et al., ``Double crystallographic groups and their representations on the Bilbao Crystallographic Server'', J.\ Appl.\ Cryst.\ \textbf{50}, 1457 (2017).
+\bibitem{Bradlyn2017} B.~Bradlyn et al., ``Topological quantum chemistry'', Nature \textbf{547}, 298 (2017).
+\bibitem{Vergniory2019} M.~G. Vergniory et al., ``A complete catalogue of high-quality topological materials'', Nature \textbf{566}, 480 (2019).
+\bibitem{Vergniory2022} M.~G. Vergniory et al., ``All topological bands of all nonmagnetic stoichiometric materials'', Science \textbf{376}, eabg9094 (2022).
+\bibitem{Jain2013} A.~Jain et al., ``Commentary: The Materials Project: A materials genome approach to accelerating materials innovation'', APL Mater.\ \textbf{1}, 011002 (2013).
+\bibitem{Ong2013} S.~P. Ong et al., ``Python Materials Genomics (pymatgen): A robust, open-source python library for materials analysis'', Comput.\ Mater.\ Sci.\ \textbf{68}, 314 (2013).
+\bibitem{Curtarolo2012} S.~Curtarolo et al., ``AFLOW: An automatic framework for high-throughput materials discovery'', Comput.\ Mater.\ Sci.\ \textbf{58}, 218 (2012).
+\bibitem{Setyawan2010} W.~Setyawan y S.~Curtarolo, ``High-throughput electronic band structure calculations: Challenges and tools'', Comput.\ Mater.\ Sci.\ \textbf{49}, 299 (2010).
+\bibitem{Saal2013} J.~E. Saal, S.~Kirklin, M.~Aykol, B.~Meredig y C.~Wolverton, ``Materials design and discovery with high-throughput density functional theory: the Open Quantum Materials Database (OQMD)'', JOM \textbf{65}, 1501 (2013).
+\bibitem{Kirklin2015} S.~Kirklin et al., ``The Open Quantum Materials Database (OQMD): assessing the accuracy of DFT formation energies'', npj Comput.\ Mater.\ \textbf{1}, 15010 (2015).
+\bibitem{Choudhary2020} K.~Choudhary et al., ``The joint automated repository for various integrated simulations (JARVIS) for data-driven materials design'', npj Comput.\ Mater.\ \textbf{6}, 173 (2020).
+\bibitem{Draxl2019} C.~Draxl y M.~Scheffler, ``The NOMAD laboratory: from data sharing to artificial intelligence'', J.\ Phys.\ Mater.\ \textbf{2}, 036001 (2019).
+\bibitem{Haastrup2018} S.~Haastrup et al., ``The Computational 2D Materials Database: high-throughput modeling and discovery of atomically thin crystals'', 2D Mater.\ \textbf{5}, 042002 (2018).
+\bibitem{Gjerding2021} M.~N. Gjerding et al., ``Recent progress of the Computational 2D Materials Database (C2DB)'', 2D Mater.\ \textbf{8}, 044002 (2021).
+\bibitem{Mounet2018} N.~Mounet et al., ``Two-dimensional materials from high-throughput computational exfoliation of experimentally known compounds'', Nat.\ Nanotechnol.\ \textbf{13}, 246 (2018).
+\bibitem{Campi2023} D.~Campi, N.~Mounet, M.~Gibertini, G.~Pizzi y N.~Marzari, ``Expansion of the Materials Cloud 2D database'', ACS Nano \textbf{17}, 11268 (2023).
+\bibitem{Zhou2019} J.~Zhou et al., ``2DMatPedia, an open computational database of two-dimensional materials from top-down and bottom-up approaches'', Sci.\ Data \textbf{6}, 86 (2019).
+\bibitem{Grazulis2012} S.~Gražulis et al., ``Crystallography Open Database (COD): an open-access collection of crystal structures and platform for world-wide collaboration'', Nucleic Acids Res.\ \textbf{40}, D420 (2012).
+\bibitem{Damascelli2003} A.~Damascelli, Z.~Hussain y Z.-X. Shen, ``Angle-resolved photoemission studies of the cuprate superconductors'', Rev.\ Mod.\ Phys.\ \textbf{75}, 473 (2003).
+\bibitem{Togo2018} A.~Togo e I.~Tanaka, ``Spglib: a software library for crystal symmetry search'', arXiv:1808.01590 (2018).
+\bibitem{Hinuma2017} Y.~Hinuma, G.~Pizzi, Y.~Kumagai, F.~Oba e I.~Tanaka, ``Band structure diagram paths based on crystallography'', Comput.\ Mater.\ Sci.\ \textbf{128}, 140 (2017).
+\bibitem{Larsen2017} A.~H. Larsen et al., ``The atomic simulation environment---a Python library for working with atoms'', J.\ Phys.: Condens.\ Matter \textbf{29}, 273002 (2017).
+\bibitem{PythTB} S.~Coh y D.~Vanderbilt, \emph{PythTB: Python Tight Binding}, \url{https://www.physics.rutgers.edu/pythtb/}.
+\bibitem{Groth2014} C.~W. Groth, M.~Wimmer, A.~R. Akhmerov y X.~Waintal, ``Kwant: a software package for quantum transport'', New J.\ Phys.\ \textbf{16}, 063065 (2014).
+\bibitem{Pybinding} D.~Moldovan, M.~Anđelković y F.~Peeters, \emph{pybinding v0.9.5: a Python package for tight-binding calculations}, Zenodo (2020).
+\bibitem{Gresch2018} D.~Gresch et al., ``Automated construction of symmetrized Wannier-like tight-binding models from ab initio calculations'', Phys.\ Rev.\ Mater.\ \textbf{2}, 103805 (2018).
+\bibitem{Marzari2012} N.~Marzari, A.~A. Mostofi, J.~R. Yates, I.~Souza y D.~Vanderbilt, ``Maximally localized Wannier functions: Theory and applications'', Rev.\ Mod.\ Phys.\ \textbf{84}, 1419 (2012).
+\bibitem{Pizzi2020} G.~Pizzi et al., ``Wannier90 as a community code: new features and applications'', J.\ Phys.: Condens.\ Matter \textbf{32}, 165902 (2020).
+\bibitem{Giannozzi2009} P.~Giannozzi et al., ``QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials'', J.\ Phys.: Condens.\ Matter \textbf{21}, 395502 (2009).
+\bibitem{Giannozzi2017} P.~Giannozzi et al., ``Advanced capabilities for materials modelling with Quantum ESPRESSO'', J.\ Phys.: Condens.\ Matter \textbf{29}, 465901 (2017).
+\bibitem{Soler2002} J.~M. Soler et al., ``The SIESTA method for ab initio order-N materials simulation'', J.\ Phys.: Condens.\ Matter \textbf{14}, 2745 (2002).
+\bibitem{Liu2013} G.-B. Liu, W.-Y. Shan, Y.~Yao, W.~Yao y D.~Xiao, ``Three-band tight-binding model for monolayers of group-VIB transition metal dichalcogenides'', Phys.\ Rev.\ B \textbf{88}, 085433 (2013).
+\bibitem{Cappelluti2013} E.~Cappelluti, R.~Roldán, J.~A. Silva-Guillén, P.~Ordejón y F.~Guinea, ``Tight-binding model and direct-gap/indirect-gap transition in single-layer and multilayer MoS$_2$'', Phys.\ Rev.\ B \textbf{88}, 075409 (2013).
+\bibitem{Pathria} R.~K. Pathria y P.~D. Beale, \emph{Statistical Mechanics}, 3.\textsuperscript{a} ed.\ (Academic Press, 2011).
+\bibitem{Huang} K.~Huang, \emph{Introduction to Statistical Physics} (CRC Press, 2001).
+\bibitem{Greiner} W.~Greiner, L.~Neise y H.~Stöcker, \emph{Thermodynamics and Statistical Mechanics} (Springer, 1995).
+\bibitem{Ortin} J.~Ortín y J.~M. Sancho, \emph{Curso de Física Estadística} (Publicacions i Edicions de la Universitat de Barcelona, 2006).
+\bibitem{Coleman2015} P.~Coleman, \emph{Introduction to Many-Body Physics} (Cambridge University Press, 2015).
+\bibitem{Fetter} A.~L. Fetter y J.~D. Walecka, \emph{Quantum Theory of Many-Particle Systems} (McGraw-Hill, 1971).
+\end{thebibliography}
+
+\end{document}
