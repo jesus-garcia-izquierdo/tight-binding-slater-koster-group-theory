@@ -1,0 +1,179 @@
+\parte{6}{Results: chains and metals}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Linear molecule: from levels to band}
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\fill[black!5](-.6,-2)rectangle(7.9,2);
+\foreach \p/\n/\N in {0/1/1,1.8/2/2,3.6/4/4,5.4/8/8}{\foreach \m in {1,...,\N}{\pgfmathsetmacro\y{2*cos(180*\m/(\N+1))}\ifdim\y pt<-.01pt\draw[cdem,line width=1pt](\p-.4,\y)--++(.8,0);\else\ifdim\y pt>.01pt\draw[cofe,line width=1pt](\p-.4,\y)--++(.8,0);\else\draw[cpre,line width=1pt](\p-.4,0)--++(.8,0);\fi\fi}\node[below] at (\p,-2){$N=\n$};}
+\fill[cdem!50](6.8,-2)rectangle(7.6,0);\fill[cofe!45](6.8,0)rectangle(7.6,2);\node[below] at (7.2,-2){$N\to\infty$};
+\draw[<->](8.1,-2)--(8.1,2)node[midway,right]{$4|t|$};
+\end{tikzpicture}\end{adjustbox}
+With $N$ atoms there are $N$ levels, always within a range of width $4|t|$. As $N$ grows they fill it: a \key{band} has appeared.
+\end{blq}\vfill
+\begin{blq}{2}{Uniform chain: metal}
+\centering\fm{\varepsilon(k)=2t\cos ka}\par\raggedright\vspace{1pt}
+One electron per atom fills \ocu{half the band}. The Fermi level cuts the band and the chain is metallic.
+\end{blq}\vfill
+\begin{blq}{3}{Uniform chain: signs of the wave function}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.75cm,y=.62cm]
+\foreach \r/\l/\s in {0/{$k=0$, $\varepsilon=-2|t|$}/{1,1,1,1,1,1},-1/{$k=\pi/a$, $\varepsilon=+2|t|$}/{1,-1,1,-1,1,-1}}{
+\foreach \v [count=\i] in \s{\ifnum\v=1\fill[cdem!55](\i,\r)circle(1.5mm);\else\fill[cofe!50](\i,\r)circle(1.5mm);\fi}
+\node[right] at (6.4,\r){\l};}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+All bonds favorable at the bottom and all unfavorable at the top.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Dimerized chain: insulator}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.78cm,y=.62cm]
+\foreach \i in {0,...,3}{\fill[cdem](2.4*\i,0)circle(2.6pt);\fill[cdem](2.4*\i+1,0)circle(2.6pt);\draw[line width=1.5pt](2.4*\i+.12,0.05)--(2.4*\i+.88,0.05);\draw[line width=.6pt](2.4*\i+.12,-.08)--(2.4*\i+.88,-.08);}
+\foreach \i in {0,...,2}\draw[line width=.8pt](2.4*\i+1.12,0)--(2.4*\i+2.28,0);
+\node[above] at (.5,.05){$t_1$};\node[above] at (1.7,.05){$t_2$};\draw[<->,cing](0,-.45)--(2.4,-.45)node[midway,below,inner sep=1pt]{$2a$};
+\end{tikzpicture}\end{adjustbox}
+\grafesq[.86]{dimero}
+\centering\fm{E_g=2|t_1-t_2|}\par\raggedright
+Alternating bonds, double cell and a \fer{gap} at the Fermi level.
+\end{blq}\vfill
+\begin{blq}{5}{Peierls instability: balance}
+The alternation lowers the \ocu{occupied states} and raises the \vac{empty} ones. The electrons gain more energy than it costs to deform the lattice, if the deformation is small. The metallic chain distorts by itself.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Square lattice with $s$ and $p$ orbitals: four bands}
+\grafesq[.95]{cuadrada}
+At $\Gamma$ symmetry predicts $A_{1g}\oplus A_{2u}\oplus E_u$. Two single levels and a \smt{double} one, $p_x$ with $p_y$, are obtained.
+\end{blq}\vfill
+\begin{blq}{7}{$s$-band metal: three lattices}
+\centering\renewcommand\arraystretch{1.2}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c|c}
+&neighbors $z$&width&$\eF$\\\hline
+simple cubic&6&$12|t|$&0\\
+BCC&8&$16|t|$&0\\
+FCC&12&$16|t|$&$0.92|t|$\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1pt}
+Near $\Gamma$, \fm{m^*=\frac{3\hbar^2}{z|t|d^2}}: the electron behaves as a free one with another mass.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{molecula}{Linear molecule}
+\definicion
+A \key{linear molecule} is, in this model, a row of $N$ equal atoms with one orbital each and hopping $t$ between neighbors. It is the immediate extension of the two-atom bond and shows how a band is formed.
+
+\elementos{Matrix and solution}
+The $N\times N$ matrix has $t$ on both sides of the diagonal and zeros elsewhere. At the ends one neighbor is missing, which is equivalent to requiring that the function vanish at positions $0$ and $N+1$. The functions $c_n\propto\sin(n\theta)$ with $\theta=m\pi/(N+1)$ satisfy that condition. Substituting them,
+\begin{equation}\varepsilon_m=2t\cos\frac{m\pi}{N+1},\qquad m=1,\dots,N.\label{eq:mol}\end{equation}
+
+\propiedades{Appearance of the band}
+For $N=2$ we recover $\pm|t|$, and for $N=3$ we find $0$ and $\pm\sqrt2|t|$. All the levels lie between $-2|t|$ and $2|t|$.
+\graf{molecula}{Levels of a row of $N$ atoms with $t=-2.5\eV$. Bonding levels in blue, antibonding in red and zero-energy ones in gold. The gray range is the limit of width $4|t|=10\eV$.}
+Adding atoms does not widen the range indefinitely. It increases the number of levels and reduces their separation. With $10^{23}$ atoms the separation is imperceptible.
+
+\conexiones
+It starts from \verc{enlace} and leads to the infinite chain. The values of \eqref{eq:mol} are those of a band computed at a few values of $k$.
+
+\preguntas
+\preg{Why is the width $4|t|$?}{Each inner atom has two neighbors. In the lowest state both bonds contribute $-|t|$ and in the highest $+|t|$. The energy goes from $-2|t|$ to $2|t|$.}
+
+\concepto{cadena}{Uniform chain}
+\definicion
+The \key{uniform chain} is an infinite row of equidistant atoms with one orbital and one electron per atom. It is the simplest crystal and the model of a hydrogen chain with equal distances.
+
+\elementos{Band and filling}
+There is one orbital per cell and the matrix $H(k)$ is a number. With neighbors at $\pm a$, \eqref{eq:htb} gives
+\begin{equation}\varepsilon(k)=t\,\e^{\ii ka}+t\,\e^{-\ii ka}=2t\cos ka.\label{eq:cadena}\end{equation}
+The band holds two electrons per cell and there is only one. Half of it is filled, the states with $|k|<\pi/2a$.
+\graf{cadena}{Band of the chain with $t=-2.5\eV$. The blue part is occupied. The Fermi level cuts it at $k_F=\pm\pi/2a$.}
+
+\propiedades{Reading the result}
+At $k=0$ all the orbitals have the same sign, all the bonds are favorable and the energy is minimal. At $k=\pi/a$ the sign alternates and it is maximal.
+
+The Fermi level crosses the band, so the model predicts a \ocu{metal}. The velocity at $k_F$ is $2|t|a/\hbar$, the largest of the whole band. With $a=1.4\AAA$ it is $1.1\times10^6$ m/s.
+
+\conexiones
+It agrees with equation \eqref{eq:mol} when $ka$ is identified with $m\pi/(N+1)$. The metal corresponds to the odd number of electrons of \verc{clasificacion}. However, real chains of this type are not usually metallic, and the reason is the next concept.
+
+\preguntas
+\preg{What changes if $t$ is positive?}{The minimum moves to $k=\pi/a$ and the maximum to $k=0$. This happens with $p$ orbitals oriented along the chain. The width and the metallic character are the same.}
+
+\concepto{dimerizada}{Dimerized chain}
+\definicion
+A \key{dimerized chain} is one in which the bonds alternate, one short and one long. The real example is polyacetylene, a carbon chain with alternating double and single bonds, in which each carbon contributes one $p_z$ electron.
+
+\elementos{Two hoppings and double cell}
+The short bond has a hopping $t_1$ larger in modulus than that of the long one, $t_2$. The cell now contains two atoms and measures $2a$, and the Brillouin zone is halved. The matrix is that of two sites per cell \ver{htb}, with zero on-site energies
+\begin{equation}\varepsilon_\pm(k)=\pm\big|t_1+t_2\,\e^{-2\ii ka}\big|=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos2ka}.\end{equation}
+
+\propiedades{Gap}
+The minimum of the square root is at $k=\pi/2a$, where it equals $|t_1-t_2|$. The gap is
+\begin{formula}{Gap of the dimerized chain}
+\begin{equation}E_g=2\,|t_1-t_2|\end{equation}
+\end{formula}
+\graf{dimero}{Bands with $t_1=-2.85$ and $t_2=-2.15\eV$. Dashed, the uniform chain described with a double cell. It is the same band folded, and its two branches touch at the edge.}
+There are two electrons per cell, which fill exactly the lower band. The system is a semiconductor. With the chosen hoppings the gap is $1.4\eV$, and the one measured in polyacetylene is about $1.5\eV$.
+
+\ejemplo{Peierls instability}
+Let $\delta=|t_1-t_2|$. The occupied states near the edge go down in energy and the empty ones go up, so the electrons always gain when the bonds alternate. Deforming the lattice costs an elastic energy $\frac12K\delta^2$. For small $\delta$ the gain grows as $\delta^2\ln(1/\delta)$, faster than the cost, and the distortion appears by itself.
+\graf{peierls}{Energy balance per atom. $K=0.30\eV^{-1}$ has been taken so that equilibrium is at $\delta=0.7\eV$. The electrons gain $90$ meV, the lattice costs $74$ and the total goes down by $15$ meV.}
+
+\conexiones
+The gap appears when a symmetry is lost, the translation by $a$. It is the idea of \verc{grupok} in one dimension. The deformed lattice is the minimum of the electronic energy in the sense of \verc{bo}.
+
+\preguntas
+\preg{Is there a gap if the cell is doubled without changing the bonds?}{No. The description changes, but the system is the same. The bands fold and touch. There is a gap only if $t_1\neq t_2$.}
+
+\concepto{cuadrada}{Square lattice with s and p orbitals}
+\definicion
+The \key{square lattice with $s$ and $p$ orbitals} is a model crystal with one atom per cell and four orbitals, $s$, $p_x$, $p_y$ and $p_z$. It is the simplest case in which the Slater-Koster rules and group theory act together.
+
+\elementos{Four-by-four matrix}
+We abbreviate $c_x=\cos k_xa$, $s_x=\sin k_xa$. Adding the four neighbors with \eqref{eq:sk}
+\begin{equation*}\begin{aligned}H_{ss}&=\varepsilon_s+2V_{ss\sigma}(c_x+c_y),\quad H_{s,x}=2\ii V_{sp\sigma}s_x\\H_{xx}&=\varepsilon_p+2V_{pp\sigma}c_x+2V_{pp\pi}c_y\\H_{zz}&=\varepsilon_p+2V_{pp\pi}(c_x+c_y),\quad H_{xy}=H_{xz}=0\end{aligned}\end{equation*}
+and similarly for $y$. The $s$-$p$ term carries a sine because the neighbors on the right and on the left contribute with opposite signs.
+
+\propiedades{Bands and irreps}
+\graf{cuadrada}{Bands with $\varepsilon_s=-4$, $\varepsilon_p=2$, $V_{ss\sigma}=-1$, $V_{sp\sigma}=1.2$, $V_{pp\sigma}=1.5$ and $V_{pp\pi}=-0.4\eV$. The color indicates the dominant orbital. In purple, the irreps.}
+At $\Gamma$ the sine vanishes and there is no mixing between $s$ and $p$. The levels are $\varepsilon_s+4V_{ss\sigma}=-8$, $\varepsilon_p+4V_{pp\pi}=0.4$ and $\varepsilon_p+2V_{pp\sigma}+2V_{pp\pi}=4.2\eV$, the last one double.
+
+This is what the reduction $2A_1\oplus E$ predicted \ver{irrep}. When the reflection in the plane is included, the two $A_1$ are distinguished and are called $A_{1g}$ and $A_{2u}$, and $E$ is called $E_u$. At X the axes $x$ and $y$ are no longer equivalent and the doublet splits. At M they are equivalent again and it reappears.
+
+The $p_z$ band crosses the others without mixing, because it is odd under reflection in the plane.
+
+\conexiones
+It checks the predictions of \verc{wigner} with numbers. With several orbitals the bands are no longer a simple cosine. To compare with real metals we return to one orbital, now in three dimensions.
+
+\preguntas
+\preg{Do the degeneracies change when the parameters are modified?}{No. The energies and the order change, but the double level at $\Gamma$ and at M remains, because it depends only on symmetry.}
+
+\concepto{metals}{s-band metal}
+\definicion
+An \key{$s$-band metal} is a metal whose conduction electrons come from one $s$ orbital per atom. The alkali metals, such as sodium, are the closest to this case. They have one atom per cell and one valence electron.
+
+\elementos{Neighbors in the cubic lattices}
+With $z$ neighbors at positions $\bd_j$, and taking $\varepsilon_s=0$
+\begin{equation}\varepsilon(\bk)=t\sum_{j=1}^z\cos(\bk\cdot\bd_j).\label{eq:cubica}\end{equation}
+In the simple cubic lattice $z=6$, in BCC $z=8$ and in FCC $z=12$.
+
+\propiedades{Effective mass and width}
+For small $\bk$, $\cos x\approx1-x^2/2$. In a cubic lattice the sum of $(\bk\cdot\bd_j)^2$ is $zk^2d^2/3$, with $d$ the distance between neighbors. We obtain
+\begin{equation}\varepsilon\approx-z|t|+\frac{z|t|d^2}6k^2\ \Rightarrow\ m^*=\frac{3\hbar^2}{z|t|d^2}.\label{eq:mstar}\end{equation}
+\graf{sodio}{$s$ band in the BCC lattice of sodium. Near $\Gamma$ it coincides with the parabola of a free electron of mass $m^*$. Farther away it departs from it.}
+
+\ejemplo{Sodium}
+With $d=3.66\AAA$, the effective mass equals that of the free electron if $|t|=0.21\eV$. The model then gives an occupied width of $8|t|=1.7\eV$, against the $3.2\eV$ of the free electron gas with the density of sodium. The upper part of the real band also contains $p$ orbitals, which this model does not include.
+
+\ejemplo{Comparison of lattices}
+The same orbital, with the same hopping, gives different densities of states in each lattice.
+\graf{dos_cubicas}{Density of states of the same orbital in three lattices. With one electron per atom the blue area is occupied. The FCC lattice gives an asymmetric band.}
+In the first two lattices the highest state has opposite signs on all neighbors. In FCC there are triangles of neighboring atoms and that is impossible, because three atoms cannot have pairwise opposite signs. The maximum stays at $4|t|$ instead of $12|t|$.
+
+\conexiones
+The shape of the band depends on the lattice, as anticipated in \verc{dos}. In all these cases there is one atom per cell. With two, new behavior appears, and the main example is graphene.
+
+\preguntas
+\preg{Why does the model work if the electrons of sodium are almost free?}{Because both descriptions agree in the lower part of the band. Tight-binding is more natural when the orbitals are localized, and the nearly free electron picture when the potential is weak.}
+
+\anexo
+\ejer{1. Chain with second neighbors.} \emph{Add a hopping $t'$ at distance $2a$.} There are two more neighbors and $\varepsilon=2t\cos ka+2t'\cos2ka$. At $k=0$ the energy is $2t+2t'$ and at $\pi/a$ it is $-2t+2t'$. The symmetry between the lower and the upper half is lost.
+
+\ejer{2. Mass in the simple cubic lattice.} \emph{Particularize \eqref{eq:mstar}.} With $z=6$ and $d=a$, $m^*=\hbar^2/(2|t|a^2)$, the same as in the chain, since there are two neighbors in each direction.
+
+\ejer{3. Peierls gap.} \emph{If the measured gap is $1.5\eV$ and the mean of the hoppings $-2.5\eV$, find $t_1$ and $t_2$.} We have $|t_1-t_2|=0.75$. The result is $t_1=-2.875$ and $t_2=-2.125\eV$.
+
+\ejer{4. Complete calculation in Python.} \emph{Obtain the gap of the dimerized chain with the procedure of part 4.} The program has four steps: allowed values of $k$ \ver{bvk}, one matrix for each $k$ with \eqref{eq:htb}, diagonalization and filling \ver{fermi}. The matrices are stored in a single $N_k\times2\times2$ array because \texttt{eigvalsh} diagonalizes all of them at once and returns real, sorted energies. For another material only step 2 changes.
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\VerbatimInput[fontsize=\fontsize{6.9}{8.4}\selectfont,frame=leftline,rulecolor=\color{pc!55},framerule=.8pt,framesep=2mm]{chain_minimal.py}\end{minipage}
+\end{multicols}

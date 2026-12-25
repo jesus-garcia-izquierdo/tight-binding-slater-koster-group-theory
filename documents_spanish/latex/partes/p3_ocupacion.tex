@@ -1,0 +1,168 @@
+\parte{3}{Ocupación de las bandas}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Llenado a temperatura cero: regla}
+Se ordenan los estados por energía y se ocupan de abajo arriba, uno por espín. El último ocupado marca el \fer{nivel de Fermi} $\eF$.\\[2pt]
+\centering\fm{\text{bandas llenas}=\dfrac{\text{electrones por celda}}{2}}
+\end{blq}\vfill
+\begin{blq}{2}{Distribución de Fermi-Dirac: temperatura finita}
+\grafesq[.92]{fermi}
+\centering$f_{FD}(\varepsilon)=\dfrac{1}{\e^{(\varepsilon-\mu)/\kB T}+1}$\par\raggedright
+Solo cambia la ocupación en una franja de anchura $\sim\kB T$ alrededor de $\mu$. A 300 K, $\kB T=0.026\eV$, muy poco frente a los eV de una banda.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{3}{Clasificación de los sólidos: llenado}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.78cm,y=.55cm]
+\foreach \x/\n in {0/metal,2.9/semimetal,5.8/semiconductor,8.7/aislante}{\node[font=\sffamily\bfseries\scriptsize] at (\x+1,-.55){\n};}
+\begin{scope}\fill[cofe!15](0,1.4)rectangle(2,4);\fill[cdem!35](0,1.4)rectangle(2,2.7);\draw(0,1.4)rectangle(2,4);\fill[cdem!35](0,0)rectangle(2,.9);\draw(0,0)rectangle(2,.9);\end{scope}
+\fill[cdem!35](2.9,0)--(4.9,0)--(4.9,1.7)--(3.9,2.7)--(2.9,1.7)--cycle;\draw(2.9,0)--(4.9,0)--(4.9,1.7)--(3.9,2.7)--(2.9,1.7)--cycle;
+\fill[cofe!15](2.9,5)--(4.9,5)--(4.9,3.7)--(3.9,2.7)--(2.9,3.7)--cycle;\draw(2.9,5)--(4.9,5)--(4.9,3.7)--(3.9,2.7)--(2.9,3.7)--cycle;
+\fill[cdem!35](5.8,0)rectangle(7.8,2.3);\draw(5.8,0)rectangle(7.8,2.3);\fill[cofe!15](5.8,3.1)rectangle(7.8,5);\draw(5.8,3.1)rectangle(7.8,5);
+\fill[cdem!35](8.7,0)rectangle(10.7,1.6);\draw(8.7,0)rectangle(10.7,1.6);\fill[cofe!15](8.7,3.8)rectangle(10.7,5);\draw(8.7,3.8)rectangle(10.7,5);
+\draw[cpre,dashed,line width=1pt](-.3,2.7)--(11,2.7)node[right,inner sep=1pt]{$\eF$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\ocu{Azul}: estados ocupados. \vac{Rojo}: estados vacíos.\\
+Conduce quien tiene estados vacíos \textbf{a energía casi nula} de los ocupados.
+\end{blq}\vfill
+\begin{blq}{4}{Clasificación de los sólidos: paridad}
+\begin{tabular}{@{}p{.33\linewidth}@{\ }>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\textbf{impar} por celda&una banda queda a medias: \ocu{metal}\\
+\textbf{par} por celda&aislante si hay gap entre bandas; metal si se solapan; semimetal si solo se tocan\\
+\end{tabular}
+\end{blq}\vfill
+\begin{blq}{5}{Clasificación de los sólidos: ejemplos}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|l}
+&e$^-$ por celda&resultado\\\hline
+sodio&1&metal\\
+grafeno (orbitales $p_z$)&2&semimetal\\
+h-BN (orbitales $p_z$)&2&aislante\\
+silicio&8&semiconductor\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Densidad de estados: definición y forma}
+$\rho_1(\varepsilon)\,\dd\varepsilon$ es el número de estados entre $\varepsilon$ y $\varepsilon+\dd\varepsilon$.
+\grafesq{dos_dim}
+Es grande donde la banda es \textbf{plana}. En 1D, 2D y 3D la misma ley $\varepsilon=2t\sum\cos k_ia$ da perfiles muy distintos.
+\end{blq}\vfill
+\begin{blq}{7}{Calor específico electrónico: cuenta rápida}
+Electrones que se excitan: $\sim\rho_1(\eF)\,\kB T$.\\
+Energía que gana cada uno: $\sim\kB T$.\\[1pt]
+\centering$\Delta E\sim\rho_1(\eF)(\kB T)^2\ \Rightarrow\ c_V\propto T$\par\raggedright\vspace{2pt}
+Resultado exacto a baja temperatura:\ \fm{c_V=\dfrac{\pi^2}{3}\kB^2\,T\,\rho_1(\eF)}
+\end{blq}\vfill
+\begin{blq}{8}{Propiedades del sólido: qué deciden los electrones de $\eF$}
+Conducción, calor específico y susceptibilidad magnética dependen de los estados próximos a $\eF$. Los más profundos no tienen estados vacíos cerca y no responden.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{fd}{Distribución de Fermi-Dirac}
+\definicion
+La \key{distribución de Fermi-Dirac} es el número medio de electrones en un estado individual de energía $\varepsilon$ cuando el sistema está en equilibrio a temperatura $T$. Generaliza el llenado de abajo arriba al caso en que la agitación térmica lleva algunos electrones a niveles superiores.
+
+\elementos{Temperatura y potencial químico}
+Cada estado puede estar vacío, con energía 0, o lleno, con energía $\varepsilon$. Un trozo de sólido intercambia energía y electrones con el resto. En la colectividad macrocanónica, la probabilidad de cada situación es proporcional a $\e^{-(E-\mu N)/\kB T}$. El \key{potencial químico} $\mu$ es la energía que cuesta añadir un electrón, y fija cuántos hay en total. Para un estado, los pesos son $1$ si está vacío y $\e^{-(\varepsilon-\mu)/\kB T}$ si está lleno. La ocupación media es el segundo peso dividido entre la suma
+\begin{formula}{Distribución de Fermi-Dirac}
+\begin{equation}f_{FD}(\varepsilon)=\frac{1}{\e^{(\varepsilon-\mu)/\kB T}+1}\label{eq:fd}\end{equation}
+\end{formula}
+
+\propiedades{Forma de la función}
+Siempre está entre 0 y 1, como exige la exclusión, y vale $1/2$ en $\varepsilon=\mu$. Muy por debajo de $\mu$ vale 1 y muy por encima 0. El paso de un valor a otro ocupa unas pocas veces $\kB T$.
+\graf{fermi}{Función de Fermi-Dirac para tres temperaturas. A temperatura muy baja es un escalón situado en $\mu$.}
+A temperatura ambiente $\kB T=0.026\eV$. Las bandas miden varios eV, así que el escalón es una aproximación muy buena.
+
+\conexiones
+El cálculo ha sido posible porque los electrones son independientes \ver{nointer}. Con interacción explícita, la energía de un estado dependería de cuáles otros están llenos. El límite de temperatura cero define el nivel de Fermi.
+
+\preguntas
+\preg{¿Por qué los pesos incluyen $\mu N$?}{Porque el trozo de sólido puede ceder electrones al resto. Llenar un estado cuesta $\varepsilon$, pero el entorno pierde un electrón y con él la energía $\mu$.}
+
+\concepto{fermi}{Nivel de Fermi}
+\definicion
+El \key{nivel de Fermi} $\eF$ es la energía que separa los estados ocupados de los vacíos a temperatura cero, es decir, $\eF=\mu(T=0)$.
+
+\elementos{Condición de número}
+Lo obtenemos exigiendo que quepan todos los electrones. Si hay $N_e$ electrones por celda y $N_c$ celdas
+\begin{equation}N_e=\frac{2}{N_c}\sum_{n}\sum_{\bk}\theta\big(\eF-\varepsilon_n(\bk)\big),\end{equation}
+donde $\theta$ vale 1 para los estados por debajo de $\eF$ y 0 para los demás. El factor 2 es el espín. En el ordenador se calculan todas las energías en una malla de $\bk$, se ordenan y se cuentan.
+
+\propiedades{Superficie de Fermi y caso con gap}
+Si $\eF$ corta una banda, los puntos $\bk$ con $\varepsilon_n(\bk)=\eF$ forman la \key{superficie de Fermi}. En una cadena son dos puntos, en dos dimensiones una curva y en tres una superficie.
+
+Si $\eF$ cae en un gap, no hay superficie de Fermi. A temperatura cero cualquier energía dentro del gap separa igual de bien los llenos de los vacíos. El límite $T\to0$ de $\mu$ la sitúa en el centro.
+
+\conexiones
+La capacidad de una banda es de dos electrones por celda \ver{bvk}. Con esa cifra y el valor de $N_e$ sabemos cuántas bandas se llenan, y de ahí deducimos el tipo de sólido.
+
+\preguntas
+\preg{¿Qué electrones se cuentan?}{Los de los orbitales incluidos en el modelo. En el grafeno con un $p_z$ por átomo se cuenta un electrón por carbono. Los otros tres de valencia llenan bandas que ese modelo no incluye.}
+
+\concepto{clasificacion}{Metal, semimetal y aislante}
+\definicion
+Un sólido es \key{metal} si tiene una banda parcialmente ocupada, y \key{aislante} si todas sus bandas están completamente llenas o completamente vacías. Un \key{semimetal} es el caso límite en que la banda llena y la vacía se tocan sin solaparse apenas.
+
+\elementos{Banda de valencia y banda de conducción}
+En un aislante, la última banda llena es la de \ocu{valencia} y la primera vacía la de \vac{conducción}. El \fer{gap} $E_g$ las separa. Si es pequeño, hasta unos 2 o 3 eV, se habla de \key{semiconductor}. La diferencia con un aislante es de grado.
+
+\propiedades{Por qué una banda llena no conduce}
+Para que haya corriente tiene que haber más electrones moviéndose en un sentido que en el contrario. Como $\varepsilon(\bk)=\varepsilon(-\bk)$, las velocidades en $\bk$ y $-\bk$ son opuestas. En una banda llena todos los estados están ocupados y las velocidades se cancelan por parejas. Un campo eléctrico cambia los $\bk$, pero la banda sigue llena y la suma sigue siendo nula. En una banda parcialmente ocupada, el campo desplaza el conjunto de estados ocupados y la cancelación deja de ser completa.
+
+\ejemplo{Regla de paridad}
+Con un número impar de electrones por celda, alguna banda queda a medias y el modelo predice un metal. Con un número par puede haber gap, pero no está garantizado. Las bandas pueden solaparse, como en el magnesio, que tiene dos electrones de valencia por átomo y es metálico.
+
+\begin{cuidado}
+La regla de paridad supone electrones independientes. Algunos óxidos con número impar de electrones son aislantes porque la repulsión $U$ impide que dos electrones coincidan en un átomo. Son los aislantes de Mott, fuera del alcance de \verc{campomedio}.
+\end{cuidado}
+
+\conexiones
+Las partes 6 a 8 contienen un ejemplo de cada clase. Todos usan el mismo procedimiento: calcular bandas \ver{banda}, contar electrones y situar $\eF$.
+
+\preguntas
+\preg{¿Por qué un semiconductor conduce más al calentarse?}{La temperatura lleva electrones a la banda de conducción, en una cantidad proporcional a $\e^{-E_g/2\kB T}$. En un metal el número de portadores no cambia, y las vibraciones aumentan la resistencia.}
+
+\concepto{dos}{Densidad de estados}
+\definicion
+La \key{densidad de estados} $\rho_1(\varepsilon)$ es el número de estados de un electrón por unidad de energía. Resume las bandas cuando interesa cuántos estados hay a cada energía y no en qué $\bk$ se encuentran.
+
+\elementos{Suma sobre la zona de Brillouin}
+Por celda y contando el espín
+\begin{equation}\rho_1(\varepsilon)=\frac2{N_c}\sum_{n\bk}\delta\big(\varepsilon-\varepsilon_n(\bk)\big).\label{eq:dos}\end{equation}
+En la práctica sustituimos cada delta por una gaussiana estrecha y sumamos sobre una malla fina. Con ella, las sumas sobre estados se convierten en integrales
+\begin{equation}N_e=\int\rho_1f_{FD}\,\dd\varepsilon,\qquad E=\int\varepsilon\,\rho_1f_{FD}\,\dd\varepsilon.\end{equation}
+
+\propiedades{Singularidades de van Hove}
+En una dimensión, un intervalo $\dd k$ cubre una energía $\dd\varepsilon=|\dd\varepsilon/\dd k|\,\dd k$. Por tanto $\rho_1\propto1/|\dd\varepsilon/\dd k|$. Donde la banda es plana se acumulan muchos estados en poca energía. Esos puntos dan picos o cambios bruscos de pendiente llamados \key{singularidades de van Hove}.
+\graf{dos_dim}{Densidad de estados de una banda con salto $t$ a primeros vecinos en una, dos y tres dimensiones. En 1D diverge en los bordes. En 2D el pico está en el centro. En 3D quedan solo cambios de pendiente.}
+
+\conexiones
+La forma depende de la dimensión y de la red, no solo del átomo. Lo comprobamos con metales reales en \verc{metals}. El valor en $\eF$ controla la respuesta térmica.
+
+\preguntas
+\preg{¿Qué valor tiene en un aislante?}{Es cero dentro del gap. Esa es la forma más directa de reconocerlo.}
+
+\concepto{cv}{Calor específico electrónico}
+\definicion
+El \key{calor específico electrónico} es la energía que absorben los electrones por cada grado de aumento de temperatura, $c_V=\dd E/\dd T$. Es la primera magnitud medible que se deduce del llenado de las bandas.
+
+\elementos{Electrones que participan}
+Un electrón muy por debajo de $\eF$ no puede absorber $\kB T$, porque los estados cercanos están ocupados. Solo participan los de una franja de anchura $\kB T$ junto a $\eF$, que son unos $\rho_1(\eF)\kB T$. Cada uno gana alrededor de $\kB T$. La energía absorbida es del orden de $\rho_1(\eF)(\kB T)^2$, y su derivada es lineal en $T$.
+
+\propiedades{Fórmula de Sommerfeld}
+El desarrollo de las integrales con \eqref{eq:fd} para $\kB T$ pequeño da el factor exacto
+\begin{formula}{Fórmula de Sommerfeld para un metal}
+\begin{equation}c_V=\frac{\pi^2}3\,\kB^2\,T\,\rho_1(\eF)\label{eq:som}\end{equation}
+\end{formula}
+\graf{cv_metal}{Calor específico de una banda $s$ en red cúbica simple con $|t|=1\eV$ y $0.6$ electrones por átomo. La fórmula y la suma numérica coinciden a baja temperatura. A 3000 K difieren un 11\porc.}
+Un gas clásico de partículas daría $\frac32\kB$ por electrón a cualquier temperatura. En la figura, a 300 K el valor es unas 37 veces menor. La exclusión explica por qué los electrones de un metal apenas contribuyen al calor específico a temperatura ambiente.
+
+\conexiones
+La ecuación \eqref{eq:som} exige $\rho_1(\eF)\neq0$. En el grafeno se anula, y el resultado es otro \ver{dirac}. Con esto ya sabemos qué hacer con unas bandas conocidas, pero nos falta un método para calcularlas.
+
+\preguntas
+\preg{¿Cómo se mide si la red también absorbe calor?}{A temperaturas de pocos kelvin la red contribuye como $T^3$ y los electrones como $T$. Representando $c_V/T$ frente a $T^2$ se separan las dos partes.}
+
+\anexo
+\ejer{1. Ocupación térmica.} \emph{Hallar $f_{FD}$ a $0.1\eV$ por encima de $\mu$, a 300 K.} El exponente es $0.1/0.02585=3.87$ y $f=1/(\e^{3.87}+1)\approx0.020$. Solo dos de cada cien estados están ocupados.
+
+\ejer{2. Tipo de sólido.} \emph{Un cristal tiene 3 electrones por celda. ¿Puede ser aislante de bandas?} No. Una banda admite 2, y la segunda queda a medias. Si se midiera un comportamiento aislante, habría que sospechar de la repulsión o de una celda mayor de lo supuesto.
+
+\ejer{3. Densidad de estados de la cadena.} \emph{Obtener $\rho_1$ para $\varepsilon=2t\cos ka$.} Hay $2\cdot2\cdot\frac{a}{2\pi}$ estados por unidad de $|k|$ y por celda, contando los dos signos de $k$ y los dos espines. Dividiendo entre $|\dd\varepsilon/\dd k|=a\sqrt{4t^2-\varepsilon^2}$ se obtiene $\rho_1=\frac{2}{\pi\sqrt{4t^2-\varepsilon^2}}$.
+\end{multicols}

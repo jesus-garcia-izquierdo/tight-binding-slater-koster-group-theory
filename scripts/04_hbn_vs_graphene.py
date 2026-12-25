@@ -51,7 +51,7 @@ def main() -> None:
 
     Egr, Ebn = gr.bands(kc), bn.bands(kc)
     gap = Ebn[:, 1].min() - Ebn[:, 0].max()
-    print(f"h-BN gap = {gap:.4f} eV (theory |eps_B - eps_N| = 4.6 eV; experiment ~6 eV, see the guide)")
+    print(f"h-BN gap = {gap:.4f} eV (theory |eps_B - eps_N| = 4.6 eV; experiment ~6 eV, see part 8 of the notes)")
 
     # where do the electrons live? sublattice weights at K
     for P in ["Γ", "K"]:

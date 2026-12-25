@@ -1,0 +1,168 @@
+\parte{3}{Occupation of the bands}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Filling at zero temperature: rule}
+The states are sorted by energy and occupied from the bottom up, one per spin. The last occupied one marks the \fer{Fermi level} $\eF$.\\[2pt]
+\centering\fm{\text{full bands}=\dfrac{\text{electrons per cell}}{2}}
+\end{blq}\vfill
+\begin{blq}{2}{Fermi-Dirac distribution: finite temperature}
+\grafesq[.92]{fermi}
+\centering$f_{FD}(\varepsilon)=\dfrac{1}{\e^{(\varepsilon-\mu)/\kB T}+1}$\par\raggedright
+Only the occupation in a range of width $\sim\kB T$ around $\mu$ changes. At 300 K, $\kB T=0.026\eV$, very little compared with the eV of a band.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{3}{Classification of solids: filling}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.78cm,y=.55cm]
+\foreach \x/\n in {0/metal,2.9/semimetal,5.8/semiconductor,8.7/insulator}{\node[font=\sffamily\bfseries\scriptsize] at (\x+1,-.55){\n};}
+\begin{scope}\fill[cofe!15](0,1.4)rectangle(2,4);\fill[cdem!35](0,1.4)rectangle(2,2.7);\draw(0,1.4)rectangle(2,4);\fill[cdem!35](0,0)rectangle(2,.9);\draw(0,0)rectangle(2,.9);\end{scope}
+\fill[cdem!35](2.9,0)--(4.9,0)--(4.9,1.7)--(3.9,2.7)--(2.9,1.7)--cycle;\draw(2.9,0)--(4.9,0)--(4.9,1.7)--(3.9,2.7)--(2.9,1.7)--cycle;
+\fill[cofe!15](2.9,5)--(4.9,5)--(4.9,3.7)--(3.9,2.7)--(2.9,3.7)--cycle;\draw(2.9,5)--(4.9,5)--(4.9,3.7)--(3.9,2.7)--(2.9,3.7)--cycle;
+\fill[cdem!35](5.8,0)rectangle(7.8,2.3);\draw(5.8,0)rectangle(7.8,2.3);\fill[cofe!15](5.8,3.1)rectangle(7.8,5);\draw(5.8,3.1)rectangle(7.8,5);
+\fill[cdem!35](8.7,0)rectangle(10.7,1.6);\draw(8.7,0)rectangle(10.7,1.6);\fill[cofe!15](8.7,3.8)rectangle(10.7,5);\draw(8.7,3.8)rectangle(10.7,5);
+\draw[cpre,dashed,line width=1pt](-.3,2.7)--(11,2.7)node[right,inner sep=1pt]{$\eF$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\ocu{Blue}: occupied states. \vac{Red}: empty states.\\
+A solid conducts if it has empty states \textbf{at almost no energy} from the occupied ones.
+\end{blq}\vfill
+\begin{blq}{4}{Classification of solids: parity}
+\begin{tabular}{@{}p{.33\linewidth}@{\ }>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\textbf{odd} per cell&one band is left half filled: \ocu{metal}\\
+\textbf{even} per cell&insulator if there is a gap between bands; metal if they overlap; semimetal if they only touch\\
+\end{tabular}
+\end{blq}\vfill
+\begin{blq}{5}{Classification of solids: examples}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|l}
+&e$^-$ per cell&result\\\hline
+sodium&1&metal\\
+graphene ($p_z$ orbitals)&2&semimetal\\
+h-BN ($p_z$ orbitals)&2&insulator\\
+silicon&8&semiconductor\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Density of states: definition and shape}
+$\rho_1(\varepsilon)\,\dd\varepsilon$ is the number of states between $\varepsilon$ and $\varepsilon+\dd\varepsilon$.
+\grafesq{dos_dim}
+It is large where the band is \textbf{flat}. In 1D, 2D and 3D the same law $\varepsilon=2t\sum\cos k_ia$ gives very different profiles.
+\end{blq}\vfill
+\begin{blq}{7}{Electronic heat capacity: quick estimate}
+Electrons that are excited: $\sim\rho_1(\eF)\,\kB T$.\\
+Energy gained by each one: $\sim\kB T$.\\[1pt]
+\centering$\Delta E\sim\rho_1(\eF)(\kB T)^2\ \Rightarrow\ c_V\propto T$\par\raggedright\vspace{2pt}
+Exact low-temperature result:\ \fm{c_V=\dfrac{\pi^2}{3}\kB^2\,T\,\rho_1(\eF)}
+\end{blq}\vfill
+\begin{blq}{8}{Properties of the solid: what the electrons at $\eF$ decide}
+Conduction, heat capacity and magnetic susceptibility depend on the states close to $\eF$. The deeper ones have no empty states nearby and do not respond.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{fd}{Fermi-Dirac distribution}
+\definicion
+The \key{Fermi-Dirac distribution} is the mean number of electrons in an individual state of energy $\varepsilon$ when the system is in equilibrium at temperature $T$. It generalizes the filling from the bottom up to the case in which thermal agitation takes some electrons to higher levels.
+
+\elementos{Temperature and chemical potential}
+Each state can be empty, with energy 0, or full, with energy $\varepsilon$. A piece of solid exchanges energy and electrons with the rest. In the grand canonical ensemble, the probability of each situation is proportional to $\e^{-(E-\mu N)/\kB T}$. The \key{chemical potential} $\mu$ is the energy needed to add one electron, and it fixes how many there are in total. For one state, the weights are $1$ if it is empty and $\e^{-(\varepsilon-\mu)/\kB T}$ if it is full. The mean occupation is the second weight divided by the sum
+\begin{formula}{Fermi-Dirac distribution}
+\begin{equation}f_{FD}(\varepsilon)=\frac{1}{\e^{(\varepsilon-\mu)/\kB T}+1}\label{eq:fd}\end{equation}
+\end{formula}
+
+\propiedades{Shape of the function}
+It always lies between 0 and 1, as exclusion requires, and equals $1/2$ at $\varepsilon=\mu$. Far below $\mu$ it is 1 and far above it is 0. The change from one value to the other takes a few times $\kB T$.
+\graf{fermi}{Fermi-Dirac function for three temperatures. At very low temperature it is a step located at $\mu$.}
+At room temperature $\kB T=0.026\eV$. The bands are several eV wide, so the step is a very good approximation.
+
+\conexiones
+The calculation has been possible because the electrons are independent \ver{nointer}. With an explicit interaction, the energy of a state would depend on which others are full. The zero-temperature limit defines the Fermi level.
+
+\preguntas
+\preg{Why do the weights include $\mu N$?}{Because the piece of solid can give electrons to the rest. Filling a state costs $\varepsilon$, but the surroundings lose an electron and with it the energy $\mu$.}
+
+\concepto{fermi}{Fermi level}
+\definicion
+The \key{Fermi level} $\eF$ is the energy that separates the occupied states from the empty ones at zero temperature, that is, $\eF=\mu(T=0)$.
+
+\elementos{Number condition}
+It is obtained by requiring that all the electrons fit. If there are $N_e$ electrons per cell and $N_c$ cells
+\begin{equation}N_e=\frac{2}{N_c}\sum_{n}\sum_{\bk}\theta\big(\eF-\varepsilon_n(\bk)\big),\end{equation}
+where $\theta$ is 1 for states below $\eF$ and 0 for the others. The factor 2 is the spin. In the computer, all the energies on a mesh of $\bk$ are calculated, sorted and counted.
+
+\propiedades{Fermi surface and case with a gap}
+If $\eF$ cuts a band, the points $\bk$ with $\varepsilon_n(\bk)=\eF$ form the \key{Fermi surface}. In a chain it is two points, in two dimensions a curve and in three a surface.
+
+If $\eF$ falls in a gap, there is no Fermi surface. At zero temperature any energy inside the gap separates the full from the empty states equally well. The limit $T\to0$ of $\mu$ places it at the center.
+
+\conexiones
+The capacity of a band is two electrons per cell \ver{bvk}. With that number and the value of $N_e$ we know how many bands are filled, and from this the type of solid is deduced.
+
+\preguntas
+\preg{Which electrons are counted?}{Those of the orbitals included in the model. In graphene with one $p_z$ per atom, one electron per carbon is counted. The other three valence electrons fill bands that this model does not include.}
+
+\concepto{clasificacion}{Metal, semimetal and insulator}
+\definicion
+A solid is a \key{metal} if it has a partially occupied band, and an \key{insulator} if all its bands are either completely full or completely empty. A \key{semimetal} is the limiting case in which the full band and the empty one touch with hardly any overlap.
+
+\elementos{Valence band and conduction band}
+In an insulator, the last full band is the \ocu{valence} band and the first empty one the \vac{conduction} band. The \fer{gap} $E_g$ separates them. If it is small, up to about 2 or 3 eV, one speaks of a \key{semiconductor}. The difference from an insulator is one of degree.
+
+\propiedades{Why a full band does not conduct}
+For a current to flow there must be more electrons moving in one direction than in the opposite one. Since $\varepsilon(\bk)=\varepsilon(-\bk)$, the velocities at $\bk$ and $-\bk$ are opposite. In a full band all the states are occupied and the velocities cancel in pairs. An electric field changes the $\bk$, but the band remains full and the sum remains zero. In a partially occupied band, the field shifts the set of occupied states and the cancellation is no longer complete.
+
+\ejemplo{Parity rule}
+With an odd number of electrons per cell, some band is left half filled and the model predicts a metal. With an even number there can be a gap, but it is not guaranteed. The bands may overlap, as in magnesium, which has two valence electrons per atom and is metallic.
+
+\begin{cuidado}
+The parity rule assumes independent electrons. Some oxides with an odd number of electrons are insulators because the repulsion $U$ prevents two electrons from coinciding on one atom. They are Mott insulators, beyond the reach of \verc{campomedio}.
+\end{cuidado}
+
+\conexiones
+Parts 6 to 8 contain an example of each class. They all use the same procedure: compute the bands \ver{banda}, count electrons and locate $\eF$.
+
+\preguntas
+\preg{Why does a semiconductor conduct more when heated?}{Temperature takes electrons to the conduction band, in an amount proportional to $\e^{-E_g/2\kB T}$. In a metal the number of carriers does not change, and the vibrations increase the resistance.}
+
+\concepto{dos}{Density of states}
+\definicion
+The \key{density of states} $\rho_1(\varepsilon)$ is the number of one-electron states per unit energy. It summarizes the bands when what matters is how many states there are at each energy and not at which $\bk$ they are found.
+
+\elementos{Sum over the Brillouin zone}
+Per cell and counting spin
+\begin{equation}\rho_1(\varepsilon)=\frac2{N_c}\sum_{n\bk}\delta\big(\varepsilon-\varepsilon_n(\bk)\big).\label{eq:dos}\end{equation}
+In practice each delta is replaced by a narrow Gaussian and the sum is taken over a fine mesh. With it, sums over states become integrals
+\begin{equation}N_e=\int\rho_1f_{FD}\,\dd\varepsilon,\qquad E=\int\varepsilon\,\rho_1f_{FD}\,\dd\varepsilon.\end{equation}
+
+\propiedades{Van Hove singularities}
+In one dimension, an interval $\dd k$ covers an energy $\dd\varepsilon=|\dd\varepsilon/\dd k|\,\dd k$. Therefore $\rho_1\propto1/|\dd\varepsilon/\dd k|$. Where the band is flat, many states accumulate in a small energy range. Those points give peaks or abrupt changes of slope called \key{van Hove singularities}.
+\graf{dos_dim}{Density of states of a band with nearest-neighbor hopping $t$ in one, two and three dimensions. In 1D it diverges at the edges. In 2D the peak is at the center. In 3D only changes of slope remain.}
+
+\conexiones
+The shape depends on the dimension and on the lattice, not only on the atom. This is checked with real metals in \verc{metals}. The value at $\eF$ controls the thermal response.
+
+\preguntas
+\preg{What is its value in an insulator?}{It is zero inside the gap. That is the most direct way to recognize one.}
+
+\concepto{cv}{Electronic heat capacity}
+\definicion
+The \key{electronic heat capacity} is the energy absorbed by the electrons per degree of temperature increase, $c_V=\dd E/\dd T$. It is the first measurable quantity deduced from the filling of the bands.
+
+\elementos{Electrons that take part}
+An electron far below $\eF$ cannot absorb $\kB T$, because the nearby states are occupied. Only those in a range of width $\kB T$ next to $\eF$ take part, which are about $\rho_1(\eF)\kB T$. Each one gains about $\kB T$. The absorbed energy is of the order of $\rho_1(\eF)(\kB T)^2$, and its derivative is linear in $T$.
+
+\propiedades{Sommerfeld formula}
+The expansion of the integrals with \eqref{eq:fd} for small $\kB T$ gives the exact factor
+\begin{formula}{Sommerfeld formula for a metal}
+\begin{equation}c_V=\frac{\pi^2}3\,\kB^2\,T\,\rho_1(\eF)\label{eq:som}\end{equation}
+\end{formula}
+\graf{cv_metal}{Heat capacity of an $s$ band on a simple cubic lattice with $|t|=1\eV$ and $0.6$ electrons per atom. The formula and the numerical sum agree at low temperature. At 3000 K they differ by 11\porc.}
+A classical gas of particles would give $\frac32\kB$ per electron at any temperature. In the figure, the value at 300 K is about 37 times smaller. Exclusion explains why the electrons of a metal hardly contribute to the heat capacity at room temperature.
+
+\conexiones
+Equation \eqref{eq:som} requires $\rho_1(\eF)\neq0$. In graphene it vanishes, and the result is different \ver{dirac}. This completes the description of what to do with known bands. What is missing is a method to compute them.
+
+\preguntas
+\preg{How is it measured if the lattice also absorbs heat?}{At temperatures of a few kelvin the lattice contributes as $T^3$ and the electrons as $T$. Plotting $c_V/T$ against $T^2$ separates the two parts.}
+
+\anexo
+\ejer{1. Thermal occupation.} \emph{Find $f_{FD}$ at $0.1\eV$ above $\mu$, at 300 K.} The exponent is $0.1/0.02585=3.87$ and $f=1/(\e^{3.87}+1)\approx0.020$. Only two out of every hundred states are occupied.
+
+\ejer{2. Type of solid.} \emph{A crystal has 3 electrons per cell. Can it be a band insulator?} No. One band holds 2, and the second is left half filled. If insulating behavior were measured, one should suspect the repulsion or a cell larger than assumed.
+
+\ejer{3. Density of states of the chain.} \emph{Obtain $\rho_1$ for $\varepsilon=2t\cos ka$.} There are $2\cdot2\cdot\frac{a}{2\pi}$ states per unit of $|k|$ and per cell, counting the two signs of $k$ and the two spins. Dividing by $|\dd\varepsilon/\dd k|=a\sqrt{4t^2-\varepsilon^2}$ gives $\rho_1=\frac{2}{\pi\sqrt{4t^2-\varepsilon^2}}$.
+\end{multicols}

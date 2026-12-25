@@ -1,0 +1,233 @@
+\parte{1}{Sistema de N electrones}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-2.9);
+\begin{scope}[every node/.style={caja=pc,fill=pc!6,text width=4.35cm,minimum height=2.1cm,anchor=north west}]
+\node (a) at (0,0) {\key{Sólido completo}\\núcleos y electrones, todos acoplados\\[2pt]$\hat H=\hat T_n+\hat T_e+\hat V_{nn}+\hat V_{ne}+\hat V_{ee}$};
+\node (b) at (5.75,0) {\key{N electrones}\\núcleos quietos en $\{\bR\}$\\[2pt]$\hat H_e=\sum_i\hat h_0(i)+\hat V_{ee}$};
+\node (c) at (11.5,0) {\key{N independientes}\\cada uno en un potencial efectivo\\[2pt]$\hat H\approx\sum_i\hat h(i)$};
+\node (d) at (17.25,0) {\key{Un electrón}\\ecuación para una sola partícula\\[2pt]$\hat h\,\psi_n=\varepsilon_n\psi_n$};
+\node (e) at (23,0) {\key{Vuelta a N}\\se ocupan los niveles de abajo arriba\\[2pt]$E_0=\sum_{n\ \text{ocup.}}\varepsilon_n$};
+\end{scope}
+\draw[fl=pc] (a)--(b);\draw[fl=pc] (b)--(c);\draw[fl=pc] (c)--(d);\draw[fl=pc] (d)--(e);
+\begin{scope}[every node/.style={font=\sffamily\scriptsize,align=center,text=pc}]
+\node at (5.25,-2.5) {Born-Oppenheimer\\$m\ll M$};\node at (11,-2.5) {campo medio\\repulsión promediada};
+\node at (16.75,-2.5) {suma de partes\\separables};\node at (22.5,-2.5) {principio\\de exclusión};
+\end{scope}
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{1}{Hamiltoniano del sólido: términos}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}ll@{}}
+$\hat T_n,\ \hat T_e$&energía cinética de núcleos y electrones\\
+$\hat V_{nn}$&repulsión entre núcleos\\
+$\hat V_{ne}$&\ocu{atracción} núcleo-electrón, une el sólido\\
+$\hat V_{ee}$&\vac{repulsión} electrón-electrón, los acopla\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{2}{Hamiltoniano del sólido: dificultad}
+La función de onda $\Psi(\br_1,\dots,\br_N)$ depende de $3N$ coordenadas. Con 10 puntos por coordenada hacen falta $10^{3N}$ números. Para \textbf{10 electrones} ya son $10^{30}$. No se puede guardar, y por tanto tampoco calcular.
+\end{blq}\vfill
+\begin{blq}{3}{Aproximación de Born-Oppenheimer: escalas}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&masa&energía típica\\\hline
+\ocu{electrón}&$m$&$\sim1$ a $10\eV$\\
+núcleo de C&$22\,000\,m$&$\sim0.1\eV$\\
+\end{tabular}\end{adjustbox}\par\raggedright
+Los electrones se reajustan a cada posición de los núcleos. Se resuelve el problema electrónico con \textbf{núcleos quietos}.
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.335}{%
+\begin{blq}{4}{Electrones idénticos: antisimetría}
+Al intercambiar dos electrones la función de onda cambia de signo.
+\[\Psi(1,2)=-\Psi(2,1)\ \Rightarrow\ \Psi(1,1)=0\]
+Dos electrones no pueden ocupar el mismo estado. Es el \key{principio de exclusión}. Contando el espín, en cada orbital caben \textbf{2 electrones}.
+\end{blq}\vfill
+\begin{blq}{5}{Electrones no interactuantes: solución}
+\begin{minipage}{.6\linewidth}\raggedright
+Si $\hat H=\sum_i\hat h(i)$, basta resolver $\hat h\psi_n=\varepsilon_n\psi_n$.\\[2pt]
+El estado de $N$ electrones es un \key{determinante de Slater} y su energía es una suma,
+\[E=\sum_n n_n\,\varepsilon_n,\quad n_n\in\{0,1\}.\]
+\end{minipage}\hfill\begin{tikzpicture}[x=.8cm,y=.42cm,baseline=(current bounding box.center)]
+\foreach \y in {0,1.2,2.2,3.4,4.2}\draw[line width=.8pt,gris] (0,\y)--(1.5,\y);
+\foreach \y in {0,1.2,2.2}{\draw[->,cdem,line width=1pt](.5,\y-.45)--(.5,\y+.5);\draw[<-,cdem,line width=1pt](1,\y-.45)--(1,\y+.5);}
+\draw[cpre,dashed,line width=.8pt](-.2,2.8)--(1.8,2.8)node[right,inner sep=1pt]{$\eF$};
+\end{tikzpicture}
+\end{blq}\vfill
+\begin{blq}{6}{Número de cálculos: comparación}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&interactuantes&no interactuantes\\\hline
+variables por función&$3N$&$3$\\
+ecuaciones&una, inabordable&una, resoluble\\
+energía&no es una suma&suma de $\varepsilon_n$\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{7}{Aproximación de campo medio: idea}
+Cada electrón nota la repulsión \textbf{promedio} de los demás, no la instantánea.
+\[\hat h=\frac{\hat{\mathbf p}^2}{2m}+\underbrace{V_{\text{ion}}(\br)+v_H(\br)+v_{x}}_{V(\br)}\]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}ll@{}}
+$V_{\text{ion}}$&\ocu{atracción} de los núcleos\\
+$v_H$&\vac{repulsión} de la densidad electrónica media\\
+$v_x$&intercambio, consecuencia de la antisimetría\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{8}{Aproximación de campo medio: autoconsistencia}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[every node/.style={caja=pc,font=\sffamily\scriptsize,inner sep=1.2mm},x=1cm,y=1cm]
+\node (n) at (0,0) {densidad $n(\br)$};\node (v) at (3.1,0) {potencial $V(\br)$};\node (p) at (6.1,0) {orbitales $\psi_n$};
+\draw[fl] (n)--(v);\draw[fl] (v)--(p);\draw[fl] (p.south)--++(0,-.35)-|(n.south);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Se repite hasta que la densidad de salida coincide con la de entrada.
+\end{blq}\vfill
+\begin{blq}{9}{Aproximación de campo medio: validez}
+Se comparan la repulsión en un mismo átomo, $U$, y la anchura de banda, $W$.\\
+$U\ll W$: \ocu{funciona}. Metales simples, grafeno, silicio.\\
+$U\gtrsim W$: \vac{falla}. Óxidos de Mott, sistemas correlacionados.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{hsolido}{Hamiltoniano del sólido}
+\definicion
+El \key{hamiltoniano del sólido} es el operador de energía de todos los núcleos y todos los electrones de un trozo de materia. Un sólido no contiene nada más que esas partículas, y la única fuerza relevante entre ellas es la eléctrica. Por eso el punto de partida es el mismo para el cobre, el silicio o el grafeno. Lo que cambia de un material a otro son las cargas de los núcleos y sus posiciones.
+
+\elementos{Energías cinéticas y energías de Coulomb}
+Sean $\br_i$ las posiciones de los $N$ electrones y $\bR_I$ las de los núcleos, con masa $M_I$ y carga $Z_Ie$. La repulsión entre dos cargas elementales a distancia $r$ vale $e^2/4\pi\epsilon_0r$. Para no arrastrar constantes escribimos $k_e=e^2/4\pi\epsilon_0=14.4\eV\AAA$.
+
+\begin{formula}{Hamiltoniano del sólido}
+\begin{equation}\begin{aligned}\hat H=&\underbrace{-\sum_I\frac{\hbar^2\nabla_I^2}{2M_I}}_{\hat T_n}\underbrace{-\sum_i\frac{\hbar^2\nabla_i^2}{2m}}_{\hat T_e}+\underbrace{\sum_{I<J}\frac{k_eZ_IZ_J}{|\bR_I-\bR_J|}}_{\hat V_{nn}}\\&\underbrace{-\sum_{i,I}\frac{k_eZ_I}{|\br_i-\bR_I|}}_{\hat V_{ne}}+\underbrace{\sum_{i<j}\frac{k_e}{|\br_i-\br_j|}}_{\hat V_{ee}}\end{aligned}\label{eq:hsol}\end{equation}
+\end{formula}
+
+El término $\hat V_{ne}$ es negativo y mantiene unido el sólido. Los otros dos términos de Coulomb son positivos y tienden a separarlo.
+
+\propiedades{Por qué no se puede resolver directamente}
+La ecuación de Schrödinger $\hat H\Psi=E\Psi$ es exacta, pero la incógnita $\Psi$ depende de las coordenadas de todas las partículas a la vez. Para representar una función de una variable en un ordenador se guardan sus valores en unos cuantos puntos. Con 10 puntos por coordenada, una función de $N$ electrones necesita $10^{3N}$ valores. Con $N=10$ son $10^{30}$, muchos órdenes de magnitud más que toda la memoria existente. Un gramo de material contiene del orden de $10^{23}$ electrones.
+
+La causa de la dificultad es que las variables están acopladas. Si $\hat H$ fuera una suma de términos, cada uno con las coordenadas de una sola partícula, bastaría resolver problemas pequeños por separado. Los términos $\hat V_{ne}$ y $\hat V_{ee}$ lo impiden, porque contienen dos posiciones a la vez.
+
+\conexiones
+Todo lo que sigue consiste en desacoplar \eqref{eq:hsol} por pasos y en indicar qué perdemos en cada uno. Primero separamos los núcleos de los electrones \ver{bo} y después unos electrones de otros \ver{campomedio}.
+
+\preguntas
+\preg{¿Dónde está el espín?}{No aparece en \eqref{eq:hsol} porque la fuerza de Coulomb no depende de él. Interviene en la forma de la función de onda y en cuántos electrones caben en cada nivel \ver{exclusion}.}
+
+\concepto{bo}{Aproximación de Born-Oppenheimer}
+\definicion
+La \key{aproximación de Born-Oppenheimer} consiste en resolver el problema de los electrones con los núcleos fijos. Se apoya en la diferencia de masas. Un protón pesa 1836 veces más que un electrón y un núcleo de carbono unas 22\,000 veces más. Con energías comparables, los núcleos se mueven mucho más despacio, y los electrones tienen tiempo de reajustarse a cada posición nuclear.
+
+\elementos{Hamiltoniano electrónico}
+Suprimimos $\hat T_n$, con lo que las posiciones $\{\bR_I\}$ pasan de ser variables a ser parámetros. La repulsión $\hat V_{nn}$ queda como una constante que solo desplaza el origen de energía. Lo que resta es el hamiltoniano electrónico
+\begin{equation}\hat H_e=\sum_{i=1}^N\hat h_0(i)+\hat V_{ee},\qquad\hat h_0=\frac{\hat{\mathbf p}^2}{2m}+V_{\text{ion}}(\br),\label{eq:he}\end{equation}
+donde $V_{\text{ion}}(\br)=-\sum_Ik_eZ_I/|\br-\bR_I|$ es la atracción de todos los núcleos. Los electrones interiores de cada átomo apenas cambian al formar el sólido, de modo que suelen incluirse en el ion y solo se tratan los de \key{valencia}.
+
+\propiedades{Error cometido y superficie de energía}
+La energía de vibración de los núcleos frente a la electrónica es del orden de $\sqrt{m/M}$. Para el carbono, $\sqrt{1/22\,000}\approx0.007$, menos de un uno por ciento.
+
+La energía del estado fundamental electrónico depende de los parámetros, $E_0(\{\bR_I\})$. Sumada a $\hat V_{nn}$ actúa como energía potencial de los núcleos. Su mínimo da la estructura de equilibrio. De ahí salen, por ejemplo, la longitud del enlace \ver{enlace} y la distorsión de una cadena \ver{dimerizada}.
+
+\conexiones
+Del hamiltoniano \ver{hsolido} ha desaparecido un tipo de partículas. Nos queda el acoplamiento entre electrones, pero antes de tratarlo necesitamos saber qué funciones de onda están permitidas para varios electrones.
+
+\preguntas
+\preg{¿Se pierden las vibraciones de la red?}{Se separan, no se pierden. Se calculan después, con $E_0(\{\bR_I\})$ como potencial. Lo que se desprecia es que una vibración provoque saltos electrónicos, que es el origen de parte de la resistencia eléctrica.}
+
+\concepto{exclusion}{Principio de exclusión}
+\definicion
+El \key{principio de exclusión} afirma que dos electrones no pueden ocupar el mismo estado individual. No es una fuerza añadida al hamiltoniano. Es una consecuencia de que los electrones son partículas idénticas con espín $1/2$, es decir, fermiones.
+
+\elementos{Antisimetría y estados de Slater}
+Si dos partículas son indistinguibles, intercambiarlas no puede cambiar ningún resultado, y $|\Psi(1,2)|^2=|\Psi(2,1)|^2$. Aquí $1$ resume la posición y el espín del primer electrón. En los fermiones la función de onda cambia de signo, $\Psi(1,2)=-\Psi(2,1)$.
+
+\ejemplo{Dos electrones en dos estados}
+Con dos estados individuales $\phi_a$ y $\phi_b$, el producto $\phi_a(1)\phi_b(2)$ no es antisimétrico. Lo arreglamos restándole el producto intercambiado
+\begin{equation}\Psi=\frac{1}{\sqrt2}\left[\phi_a(1)\phi_b(2)-\phi_b(1)\phi_a(2)\right]=\frac1{\sqrt2}\begin{vmatrix}\phi_a(1)&\phi_b(1)\\\phi_a(2)&\phi_b(2)\end{vmatrix}.\label{eq:slater}\end{equation}
+Con $N$ electrones se escribe un determinante de $N\times N$, que se llama \key{estado de Slater}.
+
+\propiedades{Exclusión y ocupaciones}
+Si $\phi_a=\phi_b$, las dos columnas de \eqref{eq:slater} son iguales y el determinante se anula. No existe ese estado. Por tanto, para describir un estado de Slater basta decir qué estados individuales están ocupados, con un número de ocupación $n_\alpha$ igual a 0 o a 1.
+
+Un estado individual incluye el espín. Si la energía no depende de él, cada función espacial $\psi_n(\br)$ da dos estados, uno con cada espín, y admite \ocu{dos electrones}.
+
+\conexiones
+Ya tenemos fijada la forma de los estados, pero nos falta un hamiltoniano que podamos resolver con ellos. El más sencillo es el de los electrones que no interactúan.
+
+\preguntas
+\preg{¿Afecta la exclusión a electrones alejados?}{En principio sí, porque la antisimetría es global. En la práctica, si dos funciones no se solapan, el término intercambiado no altera ninguna medida local.}
+
+\concepto{nointer}{Sistema de electrones no interactuantes}
+\definicion
+Un \key{sistema de electrones no interactuantes} es aquel cuyo hamiltoniano es una suma de términos iguales, cada uno de los cuales actúa sobre un solo electrón,
+\begin{equation}\hat H=\sum_{i=1}^N\hat h(i),\qquad\hat h\,\psi_n=\varepsilon_n\,\psi_n.\label{eq:h1}\end{equation}
+Es el caso en que el problema de $N$ electrones se reduce por completo al de uno.
+
+\elementos{Niveles individuales y ocupaciones}
+Las soluciones de la segunda ecuación son los \key{orbitales} $\psi_n(\br)$ y sus energías $\varepsilon_n$, ordenadas de menor a mayor. Dependen solo de tres coordenadas.
+
+Para ver por qué basta con ellas, consideramos dos electrones y el producto $\psi_a(\br_1)\psi_b(\br_2)$. El operador $\hat h(1)$ solo actúa sobre el primer factor y $\hat h(2)$ solo sobre el segundo
+\[[\hat h(1)+\hat h(2)]\,\psi_a(\br_1)\psi_b(\br_2)=(\varepsilon_a+\varepsilon_b)\,\psi_a(\br_1)\psi_b(\br_2).\]
+El producto intercambiado tiene la misma energía, y por tanto también la tiene su combinación antisimétrica \eqref{eq:slater}. El razonamiento se repite igual con $N$ electrones.
+
+\propiedades{Energía total y estado fundamental}
+\begin{formula}{Energía de N electrones no interactuantes}
+\begin{equation}E=\sum_{n,\sigma}n_{n\sigma}\,\varepsilon_n,\qquad N=\sum_{n,\sigma}n_{n\sigma},\qquad n_{n\sigma}\in\{0,1\}\label{eq:etot}\end{equation}
+\end{formula}
+El estado de menor energía se obtiene colocando los electrones de abajo arriba, dos por orbital. La energía del último nivel ocupado es el \fer{nivel de Fermi} \ver{fermi}.
+
+\ejemplo{Tres sitios en triángulo}
+Un electrón puede estar en uno de tres átomos iguales y pasar de cada uno a los otros dos. En la base de los tres sitios
+\[\hat h=-t\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},\qquad\varepsilon=-2t,\ t,\ t.\]
+Con dos electrones, ambos ocupan el nivel inferior con espines opuestos y $E_0=-4t$. Con tres, el tercero sube al nivel doble y $E_0=-3t$.
+
+\fig{\begin{tikzpicture}[x=1cm,y=.55cm]
+\foreach \x/\n in {0/2,3.6/3}{
+\draw[line width=1pt](\x,-2)--(\x+1.6,-2);\draw[line width=1pt](\x-.2,1)--(\x+.7,1);\draw[line width=1pt](\x+.95,1)--(\x+1.85,1);
+\draw[->,cdem,line width=1pt](\x+.6,-2.5)--(\x+.6,-1.4);\draw[<-,cdem,line width=1pt](\x+1,-2.6)--(\x+1,-1.5);
+\node at (\x+.8,-3.4){$N=\n$};}
+\draw[->,cdem,line width=1pt](3.85,.5)--(3.85,1.6);
+\node[left] at (-.25,-2){$-2t$};\node[left] at (-.25,1){$t$};
+\node[right] at (5.6,-2){dos electrones};\node[right] at (5.6,1){nivel doble};
+\end{tikzpicture}}{Niveles del triángulo y ocupación del estado fundamental con dos y con tres electrones.}
+
+\conexiones
+La exclusión \ver{exclusion} es lo único que relaciona unos electrones con otros en este modelo. Todo el documento lo utiliza. Nos falta justificar que sirva para electrones reales, que sí se repelen.
+
+\preguntas
+\preg{¿Qué tamaño tiene ahora el problema?}{Una ecuación en tres dimensiones en lugar de una en $3N$. Después solo hay que ordenar energías y contar.}
+
+\concepto{campomedio}{Aproximación de campo medio}
+\definicion
+La \key{aproximación de campo medio} sustituye la repulsión entre cada pareja de electrones por un potencial promedio, igual para todos. No supone que la repulsión sea nula. Supone que cada electrón nota la distribución media de los demás y no sus posiciones instantáneas.
+
+\elementos{Potenciales de Hartree y de intercambio}
+Si los electrones ocupan los orbitales $\psi_j$, la densidad es $n(\br)=\sum_{j}|\psi_j(\br)|^2$, con una contribución por cada electrón. Esa carga crea la energía potencial electrostática
+\begin{equation}v_H(\br)=k_e\int\frac{n(\br')}{|\br-\br'|}\,\dd^3r',\end{equation}
+llamada \key{potencial de Hartree}. Al calcular la energía media de $\hat V_{ee}$ en un estado de Slater aparece además un segundo término, debido al signo menos de \eqref{eq:slater}. Es el \key{intercambio}. La antisimetría mantiene separados a los electrones de igual espín, y al estar más lejos se repelen menos. El intercambio descuenta esa energía. El método que conserva ambos términos es el de \key{Hartree-Fock}.
+
+\propiedades{Hamiltoniano efectivo de un electrón}
+\begin{formula}{Electrón independiente en un potencial efectivo}
+\begin{equation}\hat h=\frac{\hat{\mathbf p}^2}{2m}+V(\br),\qquad V=V_{\text{ion}}+v_H+v_x\label{eq:heff}\end{equation}
+\end{formula}
+Aquí $v_x$ representa el efecto del intercambio. En Hartree-Fock es un operador no local, y en los cálculos prácticos se sustituye a menudo por un potencial ordinario. La teoría del funcional de la densidad llega a una ecuación con esta misma forma.
+
+El potencial depende de los orbitales y los orbitales dependen del potencial. Partimos de una densidad supuesta, resolvemos \eqref{eq:heff}, calculamos la nueva densidad y repetimos hasta que no cambia. La solución se llama \key{autoconsistente}.
+
+Lo que se pierde se denomina \key{correlación}, la tendencia de dos electrones a evitarse en cada instante. Es pequeña cuando la energía $U$ que cuesta juntar dos electrones en un átomo es menor que la anchura $W$ del intervalo de energías en que se mueven.
+
+\begin{cuidado}
+La energía total de campo medio no es exactamente $\sum\varepsilon_n$. La repulsión entre los electrones $i$ y $j$ está incluida en $\varepsilon_i$ y también en $\varepsilon_j$, y tenemos que restar una de las dos. Para las bandas y el llenado, que es lo que aquí interesa, esta corrección no cambia nada.
+\end{cuidado}
+
+\begin{cadena}
+Sólido completo \flecha núcleos fijos \flecha N electrones que se repelen \flecha repulsión promediada \flecha N electrones independientes en $V(\br)$ \flecha una ecuación para un electrón \flecha llenar niveles con dos electrones cada uno.
+\end{cadena}
+
+\conexiones
+Con \eqref{eq:heff} recuperamos la forma de \verc{nointer}. En un cristal los iones se repiten periódicamente y la densidad media también, así que el potencial efectivo cumple $V(\br+\bR)=V(\br)$. La parte 2 estudia las consecuencias de esa única propiedad.
+
+\preguntas
+\preg{Entonces, ¿los electrones interactúan o no?}{Interactúan. Su efecto medio está dentro de $V(\br)$. «No interactuantes» significa que, una vez fijado $V$, cada electrón se resuelve por separado.}
+\preg{¿Hay que calcular $V(\br)$?}{En los cálculos de primeros principios, sí. En el método de la parte 4 no se calcula. Sus efectos se resumen en unos pocos números que se ajustan.}
+
+\anexo
+\ejer{1. Separación de variables.} \emph{Comprobar que $E=\varepsilon_a+\varepsilon_b$ para el estado \eqref{eq:slater}.} Al aplicar $\hat h(1)+\hat h(2)$ al primer producto se obtiene $(\varepsilon_a+\varepsilon_b)\phi_a(1)\phi_b(2)$, y al segundo $(\varepsilon_b+\varepsilon_a)\phi_b(1)\phi_a(2)$. El factor es el mismo en ambos y se saca fuera del corchete.
+
+\ejer{2. Primer nivel excitado del triángulo.} \emph{Dos electrones en los tres sitios. Hallar la energía y la degeneración del primer nivel excitado.} Un electrón queda en $-2t$ y el otro sube a $t$, con $E_1=-t$. El que queda tiene 2 espines posibles, y el que sube 2 orbitales por 2 espines. En total hay $2\times4=8$ estados.
+
+\ejer{3. Tamaño de la repulsión.} \emph{Estimar la repulsión entre dos electrones a $1.4\AAA$ y compararla con la energía térmica a $300$ K.} Vale $14.4/1.4\approx10\eV$, frente a $\kB T\approx0.026\eV$. La repulsión no es despreciable, y por eso debe entrar en el potencial efectivo.
+\end{multicols}

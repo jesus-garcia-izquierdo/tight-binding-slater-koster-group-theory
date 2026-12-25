@@ -1,0 +1,28 @@
+% Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX)
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=8mm,right=11mm,top=7mm,bottom=10mm,footskip=5mm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{Inter}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\semib{Inter-SemiBold}[Path=fonts/,Extension=.otf]
+\usepackage[english]{babel}
+\usepackage{multicol,xcolor,tikz,needspace,array,booktabs,fancyhdr,microtype,enumitem,eso-pic,colortbl,adjustbox,fancyvrb}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jesús García Izquierdo},pdftitle={Electronic structure of solids: from N electrons to materials}}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathmorphing,decorations.pathreplacing,calc,patterns,fit,shapes.geometric}
+\newcommand\asignatura{Electronic structure of solids}
+\input{style}
+\begin{document}
+\input{parts/p0_contents}
+\input{parts/p1_electrons}
+\input{parts/p2_crystal}
+\input{parts/p3_occupation}
+\input{parts/p4_tightbinding}
+\input{parts/p5_symmetry}
+\input{parts/p6_chains_metals}
+\input{parts/p7_graphene}
+\input{parts/p8_semiconductors_perovskites}
+\end{document}

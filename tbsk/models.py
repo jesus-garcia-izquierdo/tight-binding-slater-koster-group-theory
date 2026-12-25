@@ -5,7 +5,7 @@ generators, fixed point, character tables) needed to label its bands.
 
 Units: energies in eV, lengths in Angstrom.
 
-Parameter sources (see the bibliography of the theory guide)
+Parameter sources (see documents_*/ for the full references)
 ------------------------------------------------------------
 * Graphene p_z: t = -2.7 eV (Castro Neto et al., RMP 81, 109 (2009));
   optional overlap s = 0.129 (Saito, Dresselhaus & Dresselhaus, "Physical
@@ -221,7 +221,7 @@ def cubic_s_band(kind: str = "sc", t: float = -1.0, a: float = 1.0) -> TightBind
 # ---------------------------------------------------------------------------
 # Effective d-d model: the B-O-B hopping through oxygen is folded into effective
 # Slater-Koster integrals between neighbouring B ions. Values are representative
-# of SrVO3 (t2g band width ~2 eV; 10Dq ~ 3 eV); see the guide.
+# of SrVO3 (t2g band width ~2 eV; 10Dq ~ 3 eV); see part 8 of the lecture notes.
 PEROVSKITE_DEFAULT = dict(eps_t2g=0.0, eps_eg=3.0, Vdds=-0.60, Vddp=-0.27, Vddd=0.03, a=3.84)
 
 

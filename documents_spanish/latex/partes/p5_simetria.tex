@@ -1,0 +1,190 @@
+\parte{5}{Simetría y degeneración}
+\fijaalto{336}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Grupo de simetría: el cuadrado, $C_{4v}$}
+\begin{minipage}{.42\linewidth}\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1pt,fill=pc!7](-.9,-.9)rectangle(.9,.9);
+\draw[cest,line width=.9pt](-1.35,0)--(1.35,0);\draw[cest,line width=.9pt](0,-1.35)--(0,1.35);
+\draw[cing,dashed,line width=.9pt](-1.2,-1.2)--(1.2,1.2);\draw[cing,dashed,line width=.9pt](-1.2,1.2)--(1.2,-1.2);
+\draw[->,pc,line width=1pt](20:.5)arc(20:80:.5);\node[text=cest] at (1.5,-.2){$\sigma_v$};\node[text=cing] at (1.45,1.2){$\sigma_d$};\node[text=pc] at (.68,.36){$C_4$};
+\end{tikzpicture}\end{adjustbox}\end{minipage}\hfill\begin{minipage}{.55\linewidth}\raggedright
+8 operaciones en 5 clases:\\[1pt]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}ll@{}}$E$&no hacer nada\\$2C_4$&girar $\pm90^\circ$\\$C_2$&girar $180^\circ$\\\smt{$2\sigma_v$}&reflejar por los ejes\\\cri{$2\sigma_d$}&reflejar por diagonales\\\end{tabular}\end{adjustbox}\end{minipage}
+\end{blq}\vfill
+\begin{blq}{2}{Representación: matrices de los orbitales}
+Al girar $90^\circ$, $s\to s$, pero $p_x\to p_y$ y $p_y\to-p_x$.
+\[D(C_4)=\left(\begin{array}{c|cc}1&0&0\\\hline0&0&-1\\0&1&0\end{array}\right)\quad\text{en la base }(s,p_x,p_y)\]
+El orbital $s$ va \textbf{solo}. Los orbitales $p_x$ y $p_y$ van \textbf{juntos}.
+\end{blq}\vfill
+\begin{blq}{3}{Representación irreducible: definición}
+Es un conjunto de orbitales que las operaciones mezclan entre sí y que ya no se puede partir en conjuntos menores.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Carácter: tabla de $C_{4v}$}
+\centering\renewcommand\arraystretch{1.25}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{c|ccccc|l}
+&$E$&$2C_4$&$C_2$&$2\sigma_v$&$2\sigma_d$&\\\hline
+$A_1$&1&1&1&1&1&$s$, $p_z$\\
+$A_2$&1&1&1&$-1$&$-1$&\\
+$B_1$&1&$-1$&1&1&$-1$&$d_{x^2-y^2}$\\
+$B_2$&1&$-1$&1&$-1$&1&$d_{xy}$\\
+\rowcolor{cest!12}$E$&2&0&$-2$&0&0&$(p_x,p_y)$\\
+\end{tabular}\end{adjustbox}\par\raggedright
+El carácter es la traza de cada matriz. La columna de la identidad da el \smt{número de orbitales} que van juntos.
+\end{blq}\vfill
+\begin{blq}{5}{Fórmula de reducción: cuántas veces aparece cada una}
+\centering\fm{n_\mu=\dfrac1h\sum_{\text{clases}}|C|\,\chi_\mu(C)^*\,\chi(C)}\par\raggedright\vspace{2pt}
+Para $(s,p_x,p_y,p_z)$ los caracteres son $4,2,0,2,2$. Entonces $n_{A_1}=\frac{4+4+0+4+4}8=2$ y $n_E=\frac{8}{8}=1$.
+\end{blq}\vfill
+\begin{blq}{6}{Teorema de Wigner: consecuencias}
+\begin{tabular}{@{}p{.27\linewidth}@{\ }>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\smt{Degeneración}&los estados de una misma irrep tienen la misma energía\\[2pt]
+\smt{Selección}&$\hat h$ no conecta estados de irreps distintas: ese elemento de matriz es cero\\
+\end{tabular}
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{7}{Grupo de $\bk$: qué simetrías conserva cada punto}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[pc,fill=pc!6,line width=1pt](0:1.5)\foreach \a in {60,120,...,300}{--(\a:1.5)}--cycle;
+\fill(0,0)circle(1.6pt)node[below]{$\Gamma$: $D_{6h}$, las 24};
+\foreach \a in {0,120,240}\fill[cest](\a:1.5)circle(2.2pt);\foreach \a in {60,180,300}\draw[cest,fill=white,line width=.8pt](\a:1.5)circle(2.2pt);
+\node[right,text=cest] at (0:1.55){K: $D_{3h}$, 12};\node[right,text=cest] at (60:1.55){K$'$};
+\fill(30:1.3)circle(1.6pt);\node[right] at (30:1.4){M: $D_{2h}$, 8};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Grafeno. En un punto $\bk$ cualquiera quedan pocas operaciones y no hay degeneración obligada. En los puntos especiales quedan más.
+\end{blq}\vfill
+\begin{blq}{8}{Ruptura de simetría: efecto}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw[line width=1.2pt,cest](0,.06)--(1.5,.06);\draw[line width=1.2pt,cest](0,-.12)--(1.5,-.12);
+\draw[line width=1.2pt,cofe](4,.9)--(5.5,.9);\draw[line width=1.2pt,cdem](4,-.9)--(5.5,-.9);
+\draw[gui](1.5,0)--(4,.9);\draw[gui](1.5,0)--(4,-.9);
+\node[above] at (.75,.1){grafeno, K};\node[below] at (.75,-.2){A y B iguales};\node[right] at (5.5,0){h-BN, K: \fer{gap}};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Si desaparece la operación que intercambia dos estados, su degeneración deja de estar obligada.
+\end{blq}\vfill
+\begin{blq}{9}{Nombres de las irreps: lectura}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}ll@{}}
+$A$, $B$&un estado\qquad$E$: dos estados\qquad$T$: tres estados\\
+$g$, $u$&par o impar al invertir $\br\to-\br$\\
+$'$, $''$&par o impar al reflejar en el plano de la lámina\\
+\end{tabular}\end{adjustbox}
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{grupo}{Grupo de simetría}
+\definicion
+El \key{grupo de simetría} de un objeto es el conjunto de operaciones que lo dejan igual que estaba. Interesa porque, si una operación no cambia el cristal, tampoco cambia el hamiltoniano. Esa invariancia fija propiedades de las energías sin necesidad de calcularlas.
+
+\elementos{Operaciones y clases}
+Las operaciones son giros $C_n$ de ángulo $360^\circ/n$, reflexiones $\sigma$, la inversión $i$ y sus combinaciones. La identidad $E$ no hace nada. Se dice que forman un grupo porque realizar dos seguidas equivale a otra del conjunto y porque cada una se puede deshacer.
+
+Las operaciones del mismo tipo forman una \key{clase}. Más exactamente, dos operaciones están en la misma clase si una se convierte en la otra al cambiar los ejes con una operación del propio grupo.
+
+\ejemplo{Grupo del cuadrado}
+Las simetrías del cuadrado son la identidad, los giros de $\pm90^\circ$ y $180^\circ$ y cuatro reflexiones, dos por los ejes y dos por las diagonales. Es el grupo $C_{4v}$, con $h=8$ operaciones en cinco clases.
+
+\propiedades{Conmutación con el hamiltoniano}
+A cada operación $R$ le corresponde un operador $\hat P_R$ que transforma las funciones. Si el potencial es invariante, y la energía cinética siempre lo es bajo giros y reflexiones, entonces
+\begin{equation}[\hat h,\hat P_R]=0.\label{eq:conmR}\end{equation}
+
+\conexiones
+Es el mismo argumento empleado con \verc{traslacion}. La diferencia es que los giros y las reflexiones, en general, no conmutan entre sí, y eso permite la degeneración. Para verlo tenemos que estudiar cómo transforman a los orbitales.
+
+\preguntas
+\preg{¿Por qué girar $+90^\circ$ y $-90^\circ$ son de la misma clase?}{Porque un espejo convierte un sentido de giro en el otro, y ese espejo es una simetría del cuadrado.}
+
+\concepto{representacion}{Representación}
+\definicion
+Una \key{representación} es el conjunto de matrices que describen cómo las operaciones del grupo transforman unos orbitales en otros. Traduce la geometría al lenguaje de matrices, en el que ya está escrito $H(\bk)$.
+
+\elementos{Matrices de transformación}
+Si $\hat P_R$ convierte $\phi_j$ en una combinación de los orbitales de la base, los coeficientes forman la columna $j$ de la matriz $D(R)$
+\begin{equation}\hat P_R\,\phi_j=\sum_i\phi_i\,D_{ij}(R).\end{equation}
+
+\ejemplo{Orbitales $s$ y $p$ en el cuadrado}
+El orbital $s$ es esférico y no cambia. Bajo un giro de $90^\circ$, $p_x$ pasa a ser $p_y$ y $p_y$ pasa a ser $-p_x$. Una reflexión por el eje $x$ deja $p_x$ igual y cambia el signo de $p_y$. El orbital $p_z$, perpendicular al plano, no cambia en ninguna de las ocho operaciones.
+
+\propiedades{Reducibilidad}
+En la base $(s,p_x,p_y,p_z)$ todas las matrices tienen la misma forma por bloques. Hay un bloque de $1\times1$ para $s$, otro para $p_z$ y uno de $2\times2$ para $(p_x,p_y)$. La representación es \key{reducible} porque se separa en piezas. La pieza $(p_x,p_y)$ no se puede separar más, ya que el giro mezcla siempre los dos orbitales sea cual sea la orientación de los ejes.
+
+\conexiones
+Las piezas que no se pueden partir son las representaciones irreducibles. Necesitamos un modo de reconocerlas sin buscar a mano la forma por bloques.
+
+\preguntas
+\preg{¿Qué ocurre en un cristal con dos átomos por celda?}{La operación puede llevar además un átomo al lugar del otro, posiblemente en otra celda. Eso añade una fase de Bloch, como se ve en \ver{grupok}.}
+
+\concepto{irrep}{Representación irreducible}
+\definicion
+Una \key{representación irreducible}, o irrep, es una representación que no se puede dividir en otras menores mediante ningún cambio de base. Cada grupo finito tiene un número limitado de ellas, igual al número de clases.
+
+\elementos{Carácter y tabla de caracteres}
+El \key{carácter} $\chi(R)$ es la traza de $D(R)$. No depende de la base y es igual para todas las operaciones de una clase. Por eso identifica una representación con unos pocos números. La tabla de caracteres del esquema inicial contiene los de todas las irreps de $C_{4v}$.
+
+\propiedades{Fórmula de reducción}
+Los caracteres de irreps distintas son ortogonales, igual que lo son dos vectores perpendiculares. El número de veces que la irrep $\mu$ aparece en una representación se obtiene proyectando
+\begin{formula}{Fórmula de reducción}
+\begin{equation}n_\mu=\frac1h\sum_{C}|C|\,\chi_\mu(C)^*\,\chi(C)\label{eq:red}\end{equation}
+$h$ es el número de operaciones y $|C|$ el número de operaciones de la clase $C$.
+\end{formula}
+
+\ejemplo{Orbitales $s,p_x,p_y,p_z$}
+Sin hacer nada, la traza es 4. En un giro de $90^\circ$, $s$ y $p_z$ aportan 1 cada uno y $(p_x,p_y)$ aporta 0, total 2. En el de $180^\circ$, $1+1-2=0$. En las reflexiones, $1+1+0=2$. Al aplicar \eqref{eq:red} con la tabla obtenemos $2A_1\oplus E$. Las otras tres irreps dan cero.
+
+\conexiones
+El nombre de la irrep indica cuántos estados de \verc{representacion} van necesariamente juntos, uno en $A$ y $B$, dos en $E$ y tres en $T$. El paso siguiente relaciona ese número con la energía.
+
+\preguntas
+\preg{¿Hay que aprender las tablas?}{No. Están publicadas para todos los grupos cristalinos. Lo que hay que saber es calcular las trazas de la representación propia y aplicar \eqref{eq:red}.}
+
+\concepto{wigner}{Teorema de Wigner}
+\definicion
+El \key{teorema de Wigner} afirma que los estados que forman una misma representación irreducible tienen la misma energía, y que el hamiltoniano no conecta estados de irreps distintas.
+
+\elementos{Argumento}
+Sea $\psi$ un estado de energía $\varepsilon$. Por \eqref{eq:conmR}, $\hat h(\hat P_R\psi)=\hat P_R\hat h\psi=\varepsilon(\hat P_R\psi)$. El estado transformado tiene la misma energía. Si al aplicar todas las operaciones aparecen dos funciones independientes, el nivel es al menos doble. Los estados que las operaciones generan a partir de uno dado son precisamente los de su irrep.
+
+\propiedades{Degeneraciones y reglas de selección}
+\begin{formula}{Elementos de matriz entre irreps}
+\begin{equation}\mel{\mu,a}{\hat h}{\nu,b}=0\quad\text{si }\mu\neq\nu\text{ o }a\neq b\label{eq:sel}\end{equation}
+$\mu,\nu$ son irreps y $a,b$ numeran los estados dentro de cada una.
+\end{formula}
+La primera consecuencia es que la dimensión de la irrep da la \smt{degeneración}. La segunda es que muchos elementos de $H(\bk)$ son nulos y la matriz se separa en bloques.
+
+\ejemplo{Orbital $p_z$ en una lámina plana}
+Al reflejar en el plano, $p_z$ cambia de signo, mientras que $s$, $p_x$ y $p_y$ no cambian. Pertenecen a irreps distintas y no se mezclan. Por eso las bandas del grafeno formadas por $p_z$ se pueden estudiar por separado, con una matriz $2\times2$ en lugar de $8\times8$.
+
+\begin{cuidado}
+La simetría dice qué estados tienen la misma energía, pero no cuánto vale. Puede haber además coincidencias debidas al valor de los parámetros, que desaparecen al modificarlos ligeramente. Se llaman degeneraciones accidentales.
+\end{cuidado}
+
+\conexiones
+Generaliza el salto nulo entre $s$ y $p$ de \verc{sk}. En un cristal tenemos que precisar qué operaciones conserva cada $\bk$.
+
+\preguntas
+\preg{¿Qué ocurre si una irrep aparece dos veces?}{Sus estados sí pueden mezclarse entre ellos. En $2A_1$, los orbitales $s$ y $p_z$ podrían hacerlo. Si además existe la reflexión en el plano, quedan distinguidos y tampoco se mezclan.}
+
+\concepto{grupok}{Grupo de k}
+\definicion
+El \key{grupo de $\bk$} es el conjunto de operaciones del cristal que dejan $\bk$ igual, salvo un vector de la red recíproca. Un estado de Bloch señala una dirección, y solo las operaciones que la respetan pueden relacionar estados con el mismo $\bk$.
+
+\elementos{Condición y puntos especiales}
+La condición es $R\bk=\bk+\bG$. En $\Gamma$ la cumplen todas. En un punto cualquiera, casi ninguna. En las esquinas y en los centros de los lados se cumplen más, porque el $\bG$ compensa el giro.
+
+\ejemplo{Grafeno en K}
+Girar $120^\circ$ alrededor del centro de un hexágono lleva la esquina K a otra que difiere de ella en un $\bG$. Girar $60^\circ$ la lleva a K$'$, que no es equivalente. Quedan 12 de las 24 operaciones, el grupo $D_{3h}$.
+
+\propiedades{Representación de Bloch}
+Para saber qué irreps habrá en $\bk$ antes de diagonalizar, calculamos la traza de cada operación sobre las sumas de Bloch \eqref{eq:sumabloch}. Un átomo contribuye si la operación lo lleva a uno equivalente, y lo hace con la fase correspondiente a la celda de llegada.
+
+En K, bajo el giro de $120^\circ$, la suma de Bloch de los átomos A adquiere la fase $\e^{2\pi\ii/3}$ y la de los B la fase $\e^{-2\pi\ii/3}$. La traza es $2\cos120^\circ=-1$. La reflexión en el plano cambia el signo de los dos $p_z$ y da $-2$. Las operaciones que intercambian A y B dan traza nula. Esos son los caracteres de $E''$ en la tabla de $D_{3h}$, una irrep de \smt{dimensión dos}. Las dos bandas tienen que coincidir en K.
+
+\conexiones
+Es \verc{wigner} aplicado a cada punto de \verc{brillouin}. La predicción se comprueba en \verc{grafeno}, y la ruptura de la degeneración en \verc{hbn}. Aquí termina la teoría. En las partes siguientes la aplicamos a materiales, empezando por el caso con una sola banda.
+
+\preguntas
+\preg{¿Por qué basta calcular un trozo de la zona?}{Porque las operaciones del cristal relacionan las energías, $\varepsilon(R\bk)=\varepsilon(\bk)$. El resto se obtiene girando o reflejando ese trozo.}
+
+\anexo
+\ejer{1. Orbitales $d$ en el cuadrado.} \emph{Clasificar $d_{xy}$ y $d_{x^2-y^2}$ en $C_{4v}$.} Se comportan como los productos $xy$ y $x^2-y^2$. Al girar $90^\circ$ ambos cambian de signo. Al reflejar por un eje, $xy$ cambia y $x^2-y^2$ no. Son $B_2$ y $B_1$.
+
+\ejer{2. Rectángulo.} \emph{¿Siguen siendo degenerados $p_x$ y $p_y$ si el cuadrado se estira?} No. Desaparece el giro de $90^\circ$ que los intercambiaba. Quedan dos espejos y el giro de $180^\circ$, un grupo con irreps de una sola dimensión.
+
+\ejer{3. Orbitales $d$ en un cubo.} \emph{Los caracteres de los cinco orbitales $d$ en las clases $E,8C_3,3C_2,6C_4,6C_2'$ son $5,-1,1,-1,1$. Reducir con $E:(2,-1,2,0,0)$ y $T_2:(3,0,-1,-1,1)$.} Con $h=24$, $n_E=\frac{10+8+6}{24}=1$ y $n_{T_2}=\frac{15-3+6+6}{24}=1$. Los cinco orbitales se separan en un doblete y un triplete.
+\end{multicols}

@@ -1,0 +1,217 @@
+\parte{4}{Método tight-binding}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-2.75);
+\begin{scope}[every node/.style={caja=pc,fill=pc!6,text width=5.55cm,minimum height=1.9cm,anchor=north west}]
+\node (a) at (0,-.4) {\key{1.} \key{Elegir orbitales}\\los de valencia de cada átomo\\[2pt]$\phi_\alpha(\br-\bR-\bt_i)$};
+\node (b) at (7.2,-.4) {\key{2.} \key{Dar energías y saltos}\\calculados o ajustados\\[2pt]$\varepsilon_\alpha,\quad t_{ij}(\bR)$};
+\node (c) at (14.4,-.4) {\key{3.} \key{Sumar con fases}\\una matriz pequeña por cada $\bk$\\[2pt]$H_{ij}(\bk)=\sum_\bR\e^{\ii\bk\cdot\bR}t_{ij}(\bR)$};
+\node (d) at (21.6,-.4) {\key{4.} \key{Diagonalizar y llenar}\\bandas y nivel de Fermi\\[2pt]$H(\bk)\,C=\varepsilon(\bk)\,C$};
+\end{scope}
+\draw[fl=pc](a)--(b);\draw[fl=pc](b)--(c);\draw[fl=pc](c)--(d);
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{1}{Combinación lineal de orbitales atómicos: idea}
+Cerca de cada núcleo el electrón se comporta como en el átomo aislado. Se busca la solución como suma de orbitales atómicos, $\psi=\sum_ic_i\phi_i$.\\
+Resolver una ecuación diferencial se convierte en \key{diagonalizar una matriz}.
+\end{blq}\vfill
+\begin{blq}{2}{Enlace de dos átomos: niveles}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[line width=1.2pt](0,0)--(1.2,0);\draw[line width=1.2pt](5.6,0)--(6.8,0);
+\draw[cdem,line width=1.4pt](2.8,-1.2)--(4,-1.2);\draw[cofe,line width=1.4pt](2.8,1.2)--(4,1.2);
+\foreach \y in {-1.2,1.2}{\draw[gui](1.2,0)--(2.8,\y);\draw[gui](5.6,0)--(4,\y);}
+\node[above] at (.6,0){átomo A};\node[above] at (6.2,0){átomo B};
+\node[text=cdem,below] at (3.4,-1.85){enlazante, $\varepsilon_0-|t|$};\node[text=cofe,above] at (3.4,1.2){antienlazante, $\varepsilon_0+|t|$};
+\draw[->,cdem,line width=1pt](3.2,-1.7)--(3.2,-.65);\draw[<-,cdem,line width=1pt](3.6,-1.75)--(3.6,-.7);
+\end{tikzpicture}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{3}{Salto: definición}
+$t=\mel{\phi_A}{\hat h}{\phi_B}$ mide la facilidad con que un electrón pasa de un átomo a otro. Decae muy deprisa con la distancia. Por eso basta contar los \cri{primeros vecinos}.
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.335}{%
+\begin{blq}{4}{Suma de Bloch: construcción}
+\[\chi_{i\alpha,\bk}(\br)=\frac1{\sqrt{N_c}}\sum_\bR\e^{\ii\bk\cdot\bR}\,\phi_\alpha(\br-\bR-\bt_i)\]
+Cada orbital se repite en todas las celdas con la fase de Bloch. Por construcción cumple el teorema de Bloch. Hay \textbf{una por orbital de la celda}.
+\end{blq}\vfill
+\begin{blq}{5}{Hamiltoniano tight-binding: tamaño}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+material&orbitales por celda&matriz\\\hline
+cadena, sodio&1&$1\times1$\\
+grafeno, h-BN ($p_z$)&2&$2\times2$\\
+red cuadrada $s,p$&4&$4\times4$\\
+perovskita ($d$)&5&$5\times5$\\
+silicio ($sp^3s^*$)&10&$10\times10$\\
+\end{tabular}\end{adjustbox}\par\raggedright
+Número de bandas = número de orbitales por celda.
+\end{blq}\vfill
+\begin{blq}{6}{Hamiltoniano tight-binding: caso más simple}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\foreach \i in {0,...,5}{\fill[cdem!30](\i,0)circle(2.4mm);\draw[cdem](\i,0)circle(2.4mm);}
+\foreach \i in {0,...,4}\draw[<->,tinta,line width=.7pt](\i+.27,0)--(\i+.73,0)node[midway,above,inner sep=1pt]{$t$};
+\end{tikzpicture}\end{adjustbox}\\[2pt]
+$H(k)=\varepsilon_0+t\,\e^{\ii ka}+t\,\e^{-\ii ka}$\quad\fm{\varepsilon(k)=\varepsilon_0+2t\cos ka}
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{7}{Integrales de Slater-Koster: tipos de enlace}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,o/.style={fill=cdem!45,draw=cdem},v/.style={fill=cofe!40,draw=cofe}]
+\path[o](0,0)circle(.26);\path[o](1.1,0)circle(.26);\node at (.55,-.75){$V_{ss\sigma}$};
+\begin{scope}[shift={(2.2,0)}]\path[o](0,0)circle(.26);\path[v](.87,0)ellipse(.23 and .15);\path[o](1.33,0)ellipse(.23 and .15);\node at (.55,-.75){$V_{sp\sigma}$};\end{scope}
+\begin{scope}[shift={(4.6,0)}]\path[v](-.23,0)ellipse(.23 and .15);\path[o](.23,0)ellipse(.23 and .15);\path[v](.87,0)ellipse(.23 and .15);\path[o](1.33,0)ellipse(.23 and .15);\node at (.55,-.75){$V_{pp\sigma}$};\end{scope}
+\begin{scope}[shift={(6.9,0)}]\foreach \x in {0,.9}{\path[o](\x,.23)ellipse(.15 and .23);\path[v](\x,-.23)ellipse(.15 and .23);}\node at (.45,-.75){$V_{pp\pi}$};\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\ocu{Azul} y \vac{rojo}: signos opuestos de la función. \key{$\sigma$}: lóbulos a lo largo del enlace, salto grande. \key{$\pi$}: lóbulos perpendiculares, salto menor.
+\end{blq}\vfill
+\begin{blq}{8}{Integrales de Slater-Koster: orientación}
+Con cosenos directores $(l,m,n)$ del enlace,
+\[\begin{aligned}\langle s|\hat h|p_x\rangle&=l\,V_{sp\sigma}\\\langle p_x|\hat h|p_x\rangle&=l^2V_{pp\sigma}+(1-l^2)V_{pp\pi}\\\langle p_x|\hat h|p_y\rangle&=lm\,(V_{pp\sigma}-V_{pp\pi})\end{aligned}\]
+Cuatro números bastan para cualquier geometría con orbitales $s$ y $p$.
+\end{blq}\vfill
+\begin{blq}{9}{Base no ortogonal: efecto}
+Si $S=\braket{\phi_A}{\phi_B}\neq0$, los dos niveles no se separan lo mismo.
+\[\varepsilon_\pm=\frac{\varepsilon_0\pm t}{1\pm S}\]
+El antienlazante sube \textbf{más} de lo que baja el enlazante.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{lcao}{Combinación lineal de orbitales atómicos}
+\definicion
+La \key{combinación lineal de orbitales atómicos} es una aproximación que escribe el estado de un electrón en una molécula o en un sólido como suma de orbitales de los átomos que lo forman. Se justifica porque, cerca de un núcleo, el potencial se parece mucho al del átomo aislado.
+
+\elementos{Base, matriz del hamiltoniano y solapamiento}
+Elegimos $M$ orbitales $\phi_1,\dots,\phi_M$ y proponemos $\psi=\sum_jc_j\phi_j$. Los coeficientes $c_j$ son la nueva incógnita. Al llevar $\psi$ a $\hat h\psi=\varepsilon\psi$ y multiplicar por cada $\phi_i^*$ e integrar, resulta
+\begin{equation}\sum_jH_{ij}c_j=\varepsilon\sum_jS_{ij}c_j,\label{eq:gen}\end{equation}
+con $H_{ij}=\mel{\phi_i}{\hat h}{\phi_j}$ y $S_{ij}=\braket{\phi_i}{\phi_j}$. Los $H_{ii}$ son las \key{energías de sitio}. Los $H_{ij}$ entre átomos distintos son los \key{saltos}, y se denotan con $t$. La matriz $S$ es el \key{solapamiento}.
+
+Si los orbitales son ortonormales, $S$ es la identidad y \eqref{eq:gen} es un problema ordinario de autovalores. Lo suponemos así salvo aviso.
+
+\propiedades{Principio variacional}
+Los autovalores que se obtienen son cotas superiores de los exactos, porque la suma de unos pocos orbitales no puede tener menos energía que el verdadero estado fundamental. Añadir orbitales a la base mejora el resultado o lo deja igual.
+
+\conexiones
+Es el método para resolver $\hat h\psi=\varepsilon\psi$, la ecuación a la que llevó \verc{nointer}. El primer ejemplo es el más pequeño posible, con dos orbitales.
+
+\preguntas
+\preg{¿Cuántos niveles se obtienen?}{Tantos como orbitales se incluyen. Con pocos orbitales solo se describen los niveles próximos en energía a los que se han elegido.}
+
+\concepto{enlace}{Enlace de dos átomos}
+\definicion
+El \key{enlace de dos átomos} es el descenso de energía que se produce cuando un electrón puede ocupar dos orbitales vecinos. Contiene ya el mecanismo que forma las bandas de un sólido.
+
+\elementos{Matriz de dos por dos}
+Dos átomos iguales aportan un orbital cada uno, con energía $\varepsilon_0$ y salto $t<0$. Las soluciones son la suma y la resta
+\begin{equation}\begin{pmatrix}\varepsilon_0&t\\t&\varepsilon_0\end{pmatrix}:\quad\varepsilon_{\pm}=\varepsilon_0\pm t,\quad\psi_\pm=\frac{\phi_A\pm\phi_B}{\sqrt2}.\label{eq:dos2}\end{equation}
+La suma, con energía $\varepsilon_0-|t|$, es el orbital \ocu{enlazante} y acumula densidad entre los núcleos. La resta, con $\varepsilon_0+|t|$, es el \vac{antienlazante} y se anula en el punto medio.
+
+\ejemplo{Átomos distintos}
+Si las energías de sitio son $\pm\Delta/2$, los niveles son
+\begin{equation}\varepsilon_\pm=\pm\sqrt{(\Delta/2)^2+t^2}.\label{eq:dosdist}\end{equation}
+El estado inferior se concentra en el átomo de menor energía. Si $\Delta\gg|t|$, el electrón queda casi por completo en él y el enlace es \key{iónico}. Si $\Delta=0$, se reparte por igual y es \key{covalente}.
+
+\propiedades{Molécula de hidrógeno ionizada}
+En H$_2^+$ las integrales se calculan exactamente. El término diagonal por sí solo no tiene mínimo. La energía baja gracias al salto.
+\graf{h2plus}{Energía de H$_2^+$ con un orbital $1s$ en cada protón, medida desde los átomos separados. El mínimo está en $1.32\,$Å con una energía de enlace de $1.76\eV$. El experimento da $1.06\,$Å y $2.79\eV$.}
+La descripción es correcta y las cifras se quedan cortas, porque dos orbitales son una base muy pequeña.
+
+\conexiones
+La energía de la curva hace de potencial para los núcleos, como se vio en \verc{bo}. La ecuación \eqref{eq:dosdist} reaparece casi sin cambios en el grafeno y en el h-BN \ver{hbn}. Para pasar de dos átomos a un cristal necesitamos una base adaptada a la periodicidad.
+
+\preguntas
+\preg{¿Por qué $t$ es negativo?}{Entre los dos núcleos el electrón nota la atracción de ambos. Si los orbitales tienen el mismo signo en esa región, la integral de $\hat h$ es negativa. Entre orbitales $p$ el signo depende de cómo se orienten.}
+
+\concepto{sumabloch}{Suma de Bloch}
+\definicion
+Una \key{suma de Bloch} es la combinación de un mismo orbital repetido en todas las celdas del cristal, con las fases que exige el teorema de Bloch
+\begin{equation}\chi_{i\alpha,\bk}(\br)=\frac1{\sqrt{N_c}}\sum_{\bR}\e^{\ii\bk\cdot\bR}\phi_\alpha(\br-\bR-\bt_i).\label{eq:sumabloch}\end{equation}
+
+\elementos{Índices}
+El índice $i$ señala el átomo del motivo, $\alpha$ el orbital ($s$, $p_x$\dots) y $\bk$ el vector de onda. $N_c$ es el número de celdas. En adelante, $i$ y $\alpha$ se agrupan en un solo índice que numera los orbitales de la celda.
+
+\propiedades{Separación por k}
+Al trasladar \eqref{eq:sumabloch} un vector de la red sale el factor $\e^{\ii\bk\cdot\bR}$, así que cumple \eqref{eq:bloch}. Dos sumas con $\bk$ distinto tienen autovalores de traslación distintos. Como $\hat h$ conmuta con las traslaciones, no puede mezclarlas.
+
+Un cristal de $N_c$ celdas y $M$ orbitales por celda tendría una matriz de $N_cM\times N_cM$. En esta base se separa en $N_c$ matrices de $M\times M$, una para cada $\bk$.
+
+\conexiones
+Une el teorema \ver{bloch} con \verc{lcao}. El paso siguiente es calcular los elementos de esas matrices pequeñas.
+
+\preguntas
+\preg{¿Puede usarse la fase $\e^{\ii\bk\cdot(\bR+\bt_i)}$?}{Sí, y es otra convención habitual, llamada gauge atómico. La de \eqref{eq:sumabloch} es el gauge de red. Cambian los coeficientes, pero no las energías ni ninguna magnitud medible.}
+
+\concepto{htb}{Hamiltoniano tight-binding}
+\definicion
+El \key{hamiltoniano tight-binding} es la matriz $H(\bk)$ del hamiltoniano de un electrón en la base de sumas de Bloch. El nombre, enlace fuerte, indica que se parte de electrones ligados a los átomos.
+
+\elementos{Suma de saltos con sus fases}
+Insertamos \eqref{eq:sumabloch} en $\mel{\chi_i}{\hat h}{\chi_j}$. Aparecen dos sumas sobre celdas, pero por periodicidad el resultado solo depende de la distancia entre ellas. Una de las sumas da $N_c$, que cancela la normalización, y queda
+\begin{formula}{Hamiltoniano tight-binding}
+\begin{equation}H_{ij}(\bk)=\sum_\bR\e^{\ii\bk\cdot\bR}\,t_{ij}(\bR)\label{eq:htb}\end{equation}
+$t_{ij}(\bR)$ es el salto entre el orbital $i$ de la celda origen y el orbital $j$ de la celda $\bR$. El término $i=j$, $\bR=0$ es la energía de sitio.
+\end{formula}
+La regla práctica es dibujar la celda, localizar los vecinos de cada átomo, anotar en qué celda está cada uno y sumar un término por vecino.
+
+\ejemplo{Cadena con dos átomos por celda}
+Los átomos A y B están unidos por $t_1$ dentro de la celda. El siguiente átomo A está unido a B por $t_2$ y pertenece a la celda contigua. Con parámetro de red $L$
+\[H(k)=\begin{pmatrix}\varepsilon_A&t_1+t_2\,\e^{-\ii kL}\\t_1+t_2\,\e^{\ii kL}&\varepsilon_B\end{pmatrix}.\]
+
+\propiedades{Aproximaciones del método}
+La matriz es hermítica y periódica en la red recíproca. Hacemos tres simplificaciones. La base contiene solo los orbitales de valencia. Incluimos solo los saltos a vecinos próximos, porque las integrales decaen de manera exponencial con la distancia. Los valores de $\varepsilon_\alpha$ y $t$ se ajustan a experimentos o a cálculos más completos.
+
+El potencial $V(\br)$ de campo medio no se calcula nunca de forma explícita. Queda incorporado en los parámetros.
+
+\conexiones
+Es la versión discreta del hamiltoniano de Bloch \eqref{eq:hk}. Para cristales con orbitales $p$ o $d$ harían falta muchos saltos distintos. El método siguiente los reduce a unos pocos.
+
+\preguntas
+\preg{¿Qué relación hay entre anchura de banda y salto?}{Son proporcionales. Con $z$ vecinos y un orbital por átomo, la anchura es del orden de $2z|t|$. Si los átomos se alejan, $t\to0$ y la banda se reduce al nivel atómico.}
+
+\concepto{sk}{Integrales de Slater-Koster}
+\definicion
+Las \key{integrales de Slater-Koster} son los pocos números independientes con los que se expresan todos los saltos entre orbitales $s$, $p$ y $d$, para cualquier dirección del enlace.
+
+\elementos{Enlaces sigma, pi y delta}
+Tomamos como eje la recta que une los dos átomos y clasificamos los orbitales según su momento angular alrededor de ella, $0$ para $\sigma$, $\pm1$ para $\pi$ y $\pm2$ para $\delta$. Si el potencial es simétrico alrededor de esa recta, solo hay salto entre orbitales del mismo tipo. Con $s$ y $p$ quedan cuatro integrales, $V_{ss\sigma}$, $V_{sp\sigma}$, $V_{pp\sigma}$ y $V_{pp\pi}$. Con $d$ se añaden, entre orbitales $d$, $V_{dd\sigma}$, $V_{dd\pi}$ y $V_{dd\delta}$.
+
+\ejemplo{Salto nulo}
+Un orbital $s$ y un $p$ perpendicular al enlace no se conectan. La contribución del lóbulo positivo cancela la del negativo.
+
+\propiedades{Dependencia con la dirección}
+Un orbital $p$ se transforma como un vector. Si el enlace lleva la dirección $\hat{\bd}=(l,m,n)$, el orbital $p_x$ se descompone en una parte de peso $l$ a lo largo del enlace y otra perpendicular. Cada parte aporta su integral
+\begin{formula}{Reglas de Slater-Koster para s y p}
+\begin{equation}\begin{aligned}E_{s,s}&=V_{ss\sigma},\qquad E_{s,x}=l\,V_{sp\sigma}\\E_{x,x}&=l^2V_{pp\sigma}+(1-l^2)V_{pp\pi}\\E_{x,y}&=lm\,(V_{pp\sigma}-V_{pp\pi})\end{aligned}\label{eq:sk}\end{equation}
+Las demás se obtienen permutando $x,y,z$ y $l,m,n$.
+\end{formula}
+
+\ejemplo{Enlace a 45 grados}
+Con $l=m=1/\sqrt2$ y $n=0$, tenemos $E_{x,x}=\frac12(V_{pp\sigma}+V_{pp\pi})$ y $E_{x,y}=\frac12(V_{pp\sigma}-V_{pp\pi})$. En cambio $E_{z,z}=V_{pp\pi}$, porque $p_z$ es perpendicular al enlace.
+
+\conexiones
+Proporcionan los $t_{ij}(\bR)$ de \eqref{eq:htb}. Los saltos que se anulan por orientación son un primer caso de regla de simetría, que se generaliza en \verc{wigner}.
+
+\preguntas
+\preg{¿Qué se desprecia?}{Las integrales de tres centros, en las que dos orbitales situados en átomos distintos notan el potencial de un tercero.}
+
+\concepto{noorto}{Base no ortogonal}
+\definicion
+Una \key{base no ortogonal} es aquella en que los orbitales de átomos vecinos tienen un solapamiento distinto de cero. Es lo que ocurre con los orbitales atómicos reales.
+
+\elementos{Problema generalizado}
+La matriz de solapamiento se construye igual que la del hamiltoniano, sumando con fases, y resolvemos
+\begin{equation}H(\bk)\,C=\varepsilon(\bk)\,S(\bk)\,C.\end{equation}
+
+\propiedades{Asimetría entre bandas}
+Con dos orbitales iguales de solapamiento $S$ los niveles son
+\begin{equation}\varepsilon_\pm=\frac{\varepsilon_0\pm t}{1\pm S}.\label{eq:nosim}\end{equation}
+Con $\varepsilon_0=0$ y $t<0$, el enlazante baja $|t|/(1+S)$ y el antienlazante sube $|t|/(1-S)$. Las bandas vacías resultan más anchas que las ocupadas.
+
+\conexiones
+Se usa en las bandas completas del grafeno \ver{sigmapi}. En los demás materiales se trabaja con base ortogonal \ver{lcao}, y el efecto del solapamiento queda absorbido en los parámetros ajustados. La parte siguiente muestra qué se sabe de $H(\bk)$ antes de diagonalizarla.
+
+\preguntas
+\preg{¿Es menos correcta la base ortogonal?}{No necesariamente. Siempre se puede pasar a orbitales ortogonales combinando los originales. Son algo más extendidos, y los saltos a segundos vecinos cobran más importancia.}
+
+\anexo
+\ejer{1. Dos sitios desiguales.} \emph{Deducir \eqref{eq:dosdist}.} El determinante $\begin{vmatrix}\Delta/2-\varepsilon&t\\t&-\Delta/2-\varepsilon\end{vmatrix}=\varepsilon^2-(\Delta/2)^2-t^2$ se anula en $\varepsilon=\pm\sqrt{(\Delta/2)^2+t^2}$.
+
+\ejer{2. Red cuadrada con un orbital s.} \emph{Escribir $\varepsilon(\bk)$ con saltos $t$ a primeros vecinos.} Los cuatro vecinos están en $\bR=\pm a\hat x,\pm a\hat y$. De \eqref{eq:htb}, $\varepsilon=\varepsilon_0+2t(\cos k_xa+\cos k_ya)$, con anchura $8|t|$.
+
+\ejer{3. Orbitales $p_x$ a lo largo de $x$ y de $y$.} \emph{Hallar $\varepsilon_{p_x}(\bk)$ en la red cuadrada, sin mezcla con $s$.} En la dirección $x$ el enlace es $\sigma$ y en la $y$ es $\pi$. Obtenemos $\varepsilon=\varepsilon_p+2V_{pp\sigma}\cos k_xa+2V_{pp\pi}\cos k_ya$.
+\end{multicols}

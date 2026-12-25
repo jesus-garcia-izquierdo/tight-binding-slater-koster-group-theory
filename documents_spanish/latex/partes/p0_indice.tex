@@ -1,0 +1,40 @@
+\noindent{\sffamily\bfseries\fontsize{13.5}{16}\selectfont\color{tinta}Jesús García Izquierdo - https://github.com/jesus-garcia-izquierdo/tight-binding-slater-koster-group-theory}\par\vspace{1mm}
+\noindent{\sffamily\bfseries\fontsize{19}{22}\selectfont\color{t1}Estructura electrónica de sólidos: de N electrones a los materiales}\par\vspace{1mm}\noindent\textcolor{grisc}{\rule{\linewidth}{.8pt}}\par\vspace{1mm}
+\noindent\begin{minipage}[t][166mm][t]{.535\linewidth}\vspace{0pt}
+\begin{multicols}{2}\indicegeneral\end{multicols}
+\end{minipage}\hfill\begin{minipage}[t][166mm][t]{.44\linewidth}\vspace{0pt}
+{\sffamily\bfseries\large Qué estudia cada parte}\par\vspace{2mm}
+{\hyphenpenalty=10000\sffamily\footnotesize
+\begin{tikzpicture}[x=1cm,y=1.02cm,tt/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.9pt,text width=4.1cm,align=center,inner sep=1.4mm,minimum height=1.3cm}]
+\node[tt=t1] (a) at (0,0) {\textbf{\textcolor{t1}{1 Sistema de N electrones}}\\cómo se reduce a un solo electrón};
+\node[tt=t2] (b) at (0,-2.4) {\textbf{\textcolor{t2}{2 Electrón en un cristal}}\\qué impone la \cri{periodicidad}};
+\node[tt=t3] (c) at (7.4,0) {\textbf{\textcolor{t3}{3 Ocupación de las bandas}}\\metal, semimetal o aislante};
+\node[tt=t4] (d) at (0,-4.8) {\textbf{\textcolor{t4}{4 Método tight-binding}}\\cómo se calculan las bandas};
+\node[tt=t5] (e) at (7.4,-4.8) {\textbf{\textcolor{t5}{5 Simetría y degeneración}}\\qué se sabe sin calcular};
+\node[tt=t6] (f) at (3.7,-7) {\textbf{\textcolor{t6}{6 Cadenas y metales}}\\pocos orbitales por celda};
+\node[tt=t7] (g) at (0,-9.6) {\textbf{\textcolor{t7}{7 Grafeno y h-BN}}\\dos átomos por celda};
+\node[tt=t8] (h) at (7.4,-9.6) {\textbf{\textcolor{t8}{8 Semiconductores, perovskitas}}\\varios orbitales por átomo};
+\begin{scope}[every node/.style={font=\sffamily\scriptsize,align=center,fill=white,inner sep=1pt}]
+\draw[fl](a)--node{potencial efectivo periódico}(b);
+\draw[fl](a)--node{dos electrones\\por nivel}(c);
+\draw[fl](b.east)-|node[pos=.25]{bandas $\varepsilon_n(\bk)$}(c.south);
+\draw[fl](b)--node{sumas de Bloch}(d);
+\draw[fl](d)--node{$H(\bk)$}(e);
+\draw[fl](d.south)|-(f.west);\draw[fl](e.south)|-(f.east);
+\draw[fl](f.south)--++(0,-.45)-|node[pos=.25]{más átomos}(g.north);\draw[fl](f.south)--++(0,-.45)-|node[pos=.25]{más orbitales}(h.north);
+\end{scope}
+\node[font=\sffamily\bfseries\scriptsize,text=gris,rotate=90] at (-2.75,-2.4){TEORÍA};\node[font=\sffamily\bfseries\scriptsize,text=gris,rotate=90] at (-2.75,-8.4){RESULTADOS};
+\draw[gris!50,densely dotted,line width=.8pt](-2.9,-5.9)--(9.8,-5.9);
+\end{tikzpicture}}\par\vspace{2mm}
+{\sffamily\bfseries\large Código de colores}\par\vspace{1mm}
+{\sffamily\small\renewcommand\arraystretch{1.15}\begin{tabular}{@{}l@{\hspace{3mm}}l@{\hspace{7mm}}l@{\hspace{3mm}}l@{}}
+\tikz\fill[cdem](0,0)rectangle(.5,.25);&\ocu{Enlazante}, ocupado, atracción&\tikz\fill[cpre](0,0)rectangle(.5,.25);&\fer{Nivel de Fermi} y gap\\
+\tikz\fill[cofe](0,0)rectangle(.5,.25);&\vac{Antienlazante}, vacío, repulsión&\tikz\fill[cest](0,0)rectangle(.5,.25);&\smt{Simetría}, irreps\\
+\tikz\fill[cing](0,0)rectangle(.5,.25);&\cri{Cristal}, red y referencias&&\\
+\end{tabular}}\par\vspace{2mm}
+{\sffamily\bfseries\large Recorrido de cada concepto}\par\vspace{1mm}
+{\sffamily\fontsize{7.3}{9}\selectfont\setlength\tabcolsep{0pt}\begin{tabular}{@{}*{4}{l@{\hspace{1.3mm}$\rightarrow$\hspace{1.3mm}}}l@{}}
+\etiq{Concepto}&\etiq{Elementos}&\etiq{Propiedades}&\etiq{Conexiones}&\etiq{Preguntas}\\[1pt]
+qué es&de qué se compone&qué se deduce&con qué enlaza&dudas y respuesta\\
+\end{tabular}}
+\end{minipage}

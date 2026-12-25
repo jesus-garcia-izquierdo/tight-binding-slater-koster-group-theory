@@ -1,0 +1,199 @@
+\parte{8}{Resultados: semiconductores y perovskitas}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Enlace tetraédrico: de cuatro orbitales a cuatro enlaces}
+\begin{minipage}{.36\linewidth}\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \p in {(0,1.1),(-1,-.55),(1,-.45),(.25,-.95)}{\draw[line width=1.6pt,gris!70](0,0)--\p;\fill[cofe!75]\p circle(4pt);}
+\fill[cdem](0,0)circle(5pt);
+\end{tikzpicture}\end{adjustbox}\end{minipage}\hfill\begin{minipage}{.62\linewidth}\raggedright
+$s+3p$ dan cuatro híbridos $sp^3$, a $109.5^\circ$. Cada uno apunta a un vecino.\\[2pt]
+8 electrones por celda llenan los 4 orbitales \ocu{enlazantes}. Los 4 \vac{antienlazantes} quedan vacíos.\end{minipage}
+\end{blq}\vfill
+\begin{blq}{2}{Semiconductores del grupo IV: gap}
+\grafesq[.92]{gaps}
+Átomos mayores \flecha enlaces más largos \flecha saltos menores \flecha \fer{gap} menor.
+\end{blq}\vfill
+\begin{blq}{3}{Semiconductores del grupo IV: gap indirecto}
+El máximo de la valencia está en $\Gamma$. El mínimo de la conducción está hacia X en C y Si, y en L en Ge. Un fotón no aporta casi momento, y por eso emiten luz mal.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Bandas del silicio: lectura}
+\grafesq[.93]{si}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\ \ }l@{}}
+\smt{$A_1$}&fondo, orbital $s$ enlazante, un estado\\
+\smt{$T_2$}&máximo de valencia, orbitales $p$, tres estados\\
+\fer{franja}&gap de $1.17\eV$, sin estados\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{5}{Campo cristalino: orbitales $d$ en un octaedro}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.55cm]
+\foreach \i in {0,...,4}\draw[line width=1.2pt](.34*\i,0)--++(.27,0);
+\foreach \i in {0,1}\draw[line width=1.2pt,cofe](3.3+.34*\i,1.2)--++(.27,0);
+\foreach \i in {0,1,2}\draw[line width=1.2pt,cdem](3.1+.34*\i,-.8)--++(.27,0);
+\draw[gui](1.65,0)--(3.2,1.2);\draw[gui](1.65,0)--(3.05,-.8);
+\node[right,text=cofe] at (4.2,1.2){$e_g$: apuntan a los oxígenos};\node[right,text=cdem] at (4.2,-.8){$t_{2g}$: apuntan entre ellos};
+\node[below] at (.8,-.1){átomo: 5};\draw[<->](4.35,-.35)--(4.35,.8)node[midway,right]{$10Dq$};
+\end{tikzpicture}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Perovskita cúbica: bandas $d$}
+\grafesq[.95]{perovskita}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\ \ }l@{}}
+SrTiO$_3$&$d^0$: bandas $d$ vacías, \key{aislante}\\
+SrVO$_3$&$d^1$: \ocu{$t_{2g}$} ocupadas en parte, \key{metal}\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{7}{Comparación con el experimento: balance}
+\centering\renewcommand\arraystretch{1.2}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+magnitud&modelo&medida\\\hline
+gap del poliacetileno&1,4 eV&$\sim$1,5 eV\\
+$v_F$ del grafeno&$8.7\cdot10^5$ m/s&$\sim10^6$ m/s\\
+gap del silicio&1,17 eV&1,17 eV\\
+gap del germanio&0,76 eV&0,74 eV\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1pt}
+Varios parámetros \textbf{están ajustados} a estos datos. Lo que el modelo explica es la forma de las bandas y por qué hay gap o no lo hay.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{tetra}{Enlace tetraédrico}
+\definicion
+El \key{enlace tetraédrico} es la disposición en que cada átomo se une a cuatro vecinos situados en los vértices de un tetraedro. Es la estructura del diamante, el silicio y el germanio.
+
+\elementos{Híbridos sp3}
+Un orbital $s$ no apunta a ningún sitio y los $p$ apuntan según los ejes. Sumados forman cuatro \key{híbridos}, uno hacia cada vecino. Por ejemplo, el que apunta en la dirección $(1,1,1)$ es
+\begin{equation}h_1=\tfrac12\left(\phi_s+\phi_{p_x}+\phi_{p_y}+\phi_{p_z}\right).\end{equation}
+Los otros tres se obtienen cambiando el signo a dos de los $p$. Son ortogonales y forman ángulos de $109.5^\circ$. Es un cambio de base que hace visibles los enlaces.
+
+\propiedades{Origen del gap}
+Los dos híbridos enfrentados de una pareja de átomos forman un orbital enlazante y otro antienlazante, como en \eqref{eq:dos2}. La celda tiene dos átomos, cuatro enlaces y ocho electrones de valencia, que llenan justo los cuatro enlazantes.
+
+En el cristal los enlaces vecinos se conectan entre sí y cada nivel se ensancha en bandas. Si el ensanchamiento es menor que la separación entre enlazante y antienlazante, queda un \fer{gap}. El de estos materiales es, en esencia, la separación entre los dos niveles reducida por la anchura de las bandas.
+
+\conexiones
+Extiende \verc{enlace} a tres dimensiones. Los $sp^2$ de \verc{sigmapi} son el caso plano. Para obtener cifras volvemos a los orbitales originales y a la matriz $H(\bk)$.
+
+\preguntas
+\preg{¿Por qué el carbono puede ser también grafito o grafeno?}{Porque ambas combinaciones, $sp^2$ y $sp^3$, dan energías muy parecidas. En el silicio los enlaces $\pi$ son mucho más débiles, por la mayor distancia, y solo es estable la forma tetraédrica.}
+
+\concepto{grupoiv}{Semiconductores del grupo IV}
+\definicion
+Los \key{semiconductores del grupo IV} son los cristales de carbono, silicio y germanio con estructura de diamante. Tienen la misma red y el mismo número de electrones. Sus diferencias se deben al tamaño del átomo.
+
+\elementos{Modelo sp3s*}
+La base contiene $s,p_x,p_y,p_z$ y un orbital excitado $s^*$, cinco por átomo y diez por celda. El $s^*$ representa de manera efectiva los orbitales más altos y corrige la forma de la conducción. Los parámetros son los de Vogl, Hjalmarson y Dow, ajustados a las bandas conocidas de cada material.
+
+\begin{center}\small\begin{tabular}{l|ccc}
+&C&Si&Ge\\\hline
+distancia de enlace (Å)&1,54&2,35&2,45\\
+$V_{ss\sigma}$ (eV)&$-5.68$&$-2.08$&$-1.70$\\
+$V_{pp\sigma}$ (eV)&$6.79$&$2.72$&$2.85$\\
+\end{tabular}\end{center}
+
+\propiedades{Bandas del silicio}
+\graf{si}{Bandas del silicio, con el cero en el máximo de la valencia. Los triángulos señalan los extremos del gap indirecto.}
+En $\Gamma$ el estado inferior, a $-12.5\eV$, es de tipo $s$ y tiene simetría $A_1$. El máximo de la valencia es un triplete $T_2$, porque los tres orbitales $p$ son equivalentes bajo las rotaciones del tetraedro.
+
+El mínimo de la conducción no está en $\Gamma$, sino al 73\porc\ del camino hacia X. El gap indirecto es de $1.17\eV$, mientras que la separación en $\Gamma$ es de $3.4\eV$.
+
+\ejemplo{Tendencia en la columna}
+El mismo cálculo se repite con los parámetros de cada elemento.
+\graf{gaps}{Gap calculado y medido a baja temperatura.}
+Al bajar en la tabla periódica la distancia aumenta, los saltos disminuyen y el gap se reduce de $5.3$ a $0.8\eV$. El diamante es transparente porque la luz visible, de unos 2 a 3 eV, no tiene energía suficiente para excitar sus electrones.
+
+\ejemplo{Germanio}
+La forma general de las bandas es la del silicio, pero cambia la posición del mínimo.
+\graf{ge}{Bandas del germanio. El mínimo de la conducción está en L y el gap es de $0.76\eV$. En $\Gamma$ la separación es de $0.90\eV$, muy próxima.}
+
+\conexiones
+Son el caso par con gap de \verc{clasificacion}. El triplete $T_2$ es un ejemplo de \verc{wigner} con dimensión tres. En los tres materiales dominan los orbitales $s$ y $p$. Los metales de transición añaden los $d$.
+
+\preguntas
+\preg{¿Qué supone que el gap sea indirecto?}{Para pasar de un extremo a otro hay que cambiar $\bk$, y un fotón visible casi no lo cambia. Tiene que intervenir una vibración de la red. El proceso es poco probable, y por eso los LED no se hacen de silicio.}
+
+\concepto{campo}{Campo cristalino}
+\definicion
+El \key{campo cristalino} es el efecto de los átomos vecinos sobre los orbitales $d$ de un ion, que separa niveles que en el átomo libre tenían la misma energía.
+
+\elementos{Octaedro de oxígenos}
+Consideramos un ion metálico rodeado por seis oxígenos situados en $\pm x$, $\pm y$ y $\pm z$. Los lóbulos de $d_{x^2-y^2}$ y $d_{3z^2-r^2}$ apuntan hacia ellos. Los de $d_{xy}$, $d_{yz}$ y $d_{zx}$ apuntan entre ellos. Los primeros se combinan más con los orbitales del oxígeno y, al ser la parte antienlazante, quedan a mayor energía.
+
+\propiedades{Separación en triplete y doblete}
+La simetría indica cuántos niveles hay. La reducción de los cinco orbitales con el grupo del octaedro \ver{irrep} da
+\begin{equation}\Gamma_d=E_g\oplus T_{2g}.\end{equation}
+Son un doblete y un triplete. La diferencia de energía se llama $10Dq$ y vale unos pocos eV. La simetría no proporciona ese valor. En el modelo la fijamos en $3\eV$.
+
+\conexiones
+Usa el mismo razonamiento de \verc{wigner}, ahora con un solo ion. Al colocar los iones en una red, cada nivel forma bandas.
+
+\preguntas
+\preg{¿Por qué suele escribirse $t_{2g}$ y otras veces $T_{2g}$?}{La mayúscula designa la representación irreducible y la minúscula, los orbitales que se transforman según ella.}
+
+\concepto{perovskita}{Perovskita cúbica}
+\definicion
+Una \key{perovskita cúbica} es un cristal de fórmula ABO$_3$ en el que cada ion metálico B ocupa un punto de una red cúbica simple y está rodeado por un octaedro de oxígenos. Los ejemplos son SrTiO$_3$ y SrVO$_3$.
+
+\elementos{Cinco orbitales d por celda}
+El modelo incluye solo los orbitales $d$ de B. El salto entre dos metales pasa en realidad a través del oxígeno intermedio, y se resume en valores efectivos $V_{dd\sigma}=-0.60$, $V_{dd\pi}=-0.27$ y $V_{dd\delta}=0.03\eV$. Son valores representativos, no un ajuste a un material.
+
+\ejemplo{Banda de $d_{xy}$}
+Los enlaces según $x$ y según $y$ son de tipo $\pi$ y el de $z$ es $\delta$. Con energía de sitio nula
+\begin{equation}\varepsilon_{xy}=2V_{dd\pi}(c_x+c_y)+2V_{dd\delta}\,c_z.\end{equation}
+El último salto es casi nulo. El electrón se mueve en el plano $xy$ y apenas en la dirección $z$, aunque el cristal sea cúbico.
+
+\propiedades{Bandas y llenado}
+\graf{perovskita}{Bandas de los orbitales $d$. El color indica el carácter, azul para $t_{2g}$ y rojo para $e_g$. La línea a trazos es el nivel de Fermi con un electrón por celda.}
+En $\Gamma$ los niveles son $T_{2g}$, a $-1.02\eV$, y $E_g$, a $1.29\eV$. En X el eje de $\bk$ deja de ser equivalente a los otros dos y cada nivel múltiple se separa. En R se recupera la simetría completa.
+
+Las bandas son las mismas para los dos materiales. Lo que cambia es el número de electrones. En SrTiO$_3$ el titanio no conserva electrones $d$ y todas quedan vacías. Es aislante, con un gap de unos $3.2\eV$ entre las bandas del oxígeno, ausentes en este modelo, y las $t_{2g}$. En SrVO$_3$ el vanadio conserva uno y las $t_{2g}$ se ocupan en parte. Es un metal.
+
+\conexiones
+Es la regla de \verc{clasificacion} aplicada a dos cristales casi idénticos. También es el sistema de este documento en que más importa la repulsión $U$ de \verc{campomedio}. Conviene revisar qué puede y qué no puede dar el modelo.
+
+\preguntas
+\preg{¿Es realista tratar SrVO$_3$ con electrones independientes?}{Acierta en que es un metal con bandas $t_{2g}$. Falla en la anchura. La medida es bastante menor que la calculada, porque la repulsión dificulta que los electrones se muevan.}
+
+\concepto{comparacion}{Comparación con el experimento}
+\definicion
+La \key{comparación con el experimento} es el contraste de cada resultado con una medida, separando lo que el modelo predice de lo que se le ha introducido como dato.
+
+\elementos{Tres clases de resultados}
+Hay resultados que dependen solo de la \smt{simetría} y del número de electrones, como el contacto en K, el triplete $T_2$ o la separación $E_g\oplus T_{2g}$. Son exactos dentro de la aproximación de electrones independientes. Otros dependen de la forma de la red, como la asimetría de la banda FCC. Por último están las cifras, que dependen de los parámetros.
+
+\propiedades{Alcance de cada modelo}
+\begin{center}\footnotesize\begin{tabular}{@{}p{.24\linewidth}|p{.33\linewidth}|p{.31\linewidth}@{}}
+material&lo que explica&lo que falta\\\hline
+poliacetileno&el gap, por alternancia&el valor de $K$, elegido a mano\\\hline
+sodio&metal, parábola en $\Gamma$&orbitales $p$, anchura\\\hline
+grafeno&semimetal, energía lineal&repulsión, que aumenta $v_F$\\\hline
+h-BN&aislante, gap en K&$\Delta$ es un dato; el gap medido ronda 6 eV\\\hline
+C, Si, Ge&tendencia, gap indirecto&masas efectivas transversales\\\hline
+SrTiO$_3$, SrVO$_3$&aislante o metal&bandas del oxígeno, correlación\\
+\end{tabular}\end{center}
+El acuerdo del silicio con el experimento no es una predicción, porque los parámetros se ajustaron para reproducir sus bandas. Lo que sí comprueba es que diez orbitales con saltos a primeros vecinos bastan para describirlas.
+
+\conexiones
+Con esto cerramos el recorrido iniciado en \verc{hsolido}. Las limitaciones de la tabla se corresponden con las aproximaciones realizadas. La repulsión se promedió en \verc{campomedio}, la base se redujo en \verc{lcao} y los vecinos se limitaron en \verc{htb}.
+
+\begin{cadena}[Recorrido completo]
+$\hat H$ de núcleos y electrones \flecha electrones con núcleos fijos \flecha electrones independientes en $V(\br)$ \flecha $V$ periódico y $\bk$ \flecha orbitales atómicos y $H(\bk)$ \flecha bandas \flecha llenado \flecha metal, semimetal o aislante.
+\end{cadena}
+
+\preguntas
+\preg{¿Cómo se mejora un modelo que falla?}{Depende de la causa. Si faltan orbitales, se añaden. Si faltan saltos, se incluyen más vecinos. Si el problema es la correlación, tenemos que recuperar la repulsión, por ejemplo con el modelo de Hubbard, y abandonamos la descripción de electrones independientes.}
+
+\anexo
+\ejer{1. Híbridos.} \emph{Comprobar que $h_1$ y $h_2=\frac12(\phi_s+\phi_{p_x}-\phi_{p_y}-\phi_{p_z})$ son ortogonales y hallar su ángulo.} El producto es $\frac14(1+1-1-1)=0$. Las direcciones son $(1,1,1)$ y $(1,-1,-1)$, con $\cos\theta=-\frac13$ y $\theta=109.5^\circ$.
+
+\ejer{2. Nivel $T_{2g}$ en $\Gamma$.} \emph{Obtener $-1.02\eV$.} Con $c_x=c_y=c_z=1$, $\varepsilon_{xy}=4V_{dd\pi}+2V_{dd\delta}=-1.08+0.06=-1.02\eV$.
+
+\ejer{3. Transparencia.} \emph{¿Absorbe el silicio la luz visible? ¿Y el diamante?} El rojo tiene unos $1.8\eV$ y el violeta $3.1\eV$. Ambos superan $1.17\eV$, y el silicio es opaco. Ninguno llega a $5.5\eV$, y el diamante es transparente.
+
+\par\addvspace{10pt}\noindent{\sffamily\bfseries\large\color{pc}Bibliografía}\par\vspace{2pt}
+{\small\setlength\parindent{0pt}\setlength\parskip{2pt}\raggedright
+N. W. Ashcroft y N. D. Mermin, \emph{Solid State Physics} (1976).\par
+E. Kaxiras, \emph{Atomic and Electronic Structure of Solids} (Cambridge, 2003).\par
+M. S. Dresselhaus, G. Dresselhaus y A. Jorio, \emph{Group Theory} (Springer, 2008).\par
+J. C. Slater y G. F. Koster, Phys. Rev. \textbf{94}, 1498 (1954).\par
+C. Bena y G. Montambaux, New J. Phys. \textbf{11}, 095003 (2009).\par
+A. H. Castro Neto y otros, Rev. Mod. Phys. \textbf{81}, 109 (2009).\par
+R. Saito, G. Dresselhaus y M. S. Dresselhaus, \emph{Physical Properties of Carbon Nanotubes} (1998).\par
+P. Vogl, H. P. Hjalmarson y J. D. Dow, J. Phys. Chem. Solids \textbf{44}, 365 (1983).\par}
+\end{multicols}

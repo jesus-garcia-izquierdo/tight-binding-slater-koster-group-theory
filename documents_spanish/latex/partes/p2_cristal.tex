@@ -1,0 +1,215 @@
+\parte{2}{Electrón en un cristal}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Cristal: red y motivo}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \i in {0,...,4}\foreach \j in {0,...,2}{\fill[cing](\i,\j)circle(1.6pt);}
+\draw[->,cing,line width=1pt](0,0)--(1,0)node[below,midway,inner sep=1.5pt]{$\ba_1$};\draw[->,cing,line width=1pt](0,0)--(0,1)node[left,midway,inner sep=1.5pt]{$\ba_2$};
+\node at (5,1){$+$};\fill[cdem](5.8,1)circle(3pt);\fill[cofe](6.2,1.35)circle(2.2pt);\node at (7,1){$=$};
+\foreach \i in {0,...,4}\foreach \j in {0,...,2}{\fill[cdem](7.7+\i,\j)circle(3pt);\fill[cofe](8.1+\i,\j+.35)circle(2.2pt);}
+\node[below] at (2,-.35){\cri{red de Bravais}};\node[below] at (6,.6){motivo};\node[below] at (9.8,-.35){cristal};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Los vectores de la red son $\bR=n_1\ba_1+n_2\ba_2+n_3\ba_3$, con $n_i$ enteros.
+\end{blq}\vfill
+\begin{blq}{2}{Potencial periódico: consecuencia}
+\[V(\br+\bR)=V(\br)\ \Rightarrow\ [\hat h,\hat T_{\bR}]=0\]
+El hamiltoniano no distingue una celda de otra. Por eso conmuta con las \smt{traslaciones} y los dos operadores comparten autoestados.
+\end{blq}\vfill
+\begin{blq}{3}{Teorema de Bloch: enunciado}
+\centering\fm{\psi_{n\bk}(\br)=\e^{\ii\bk\cdot\br}\,u_{n\bk}(\br)}\par\vspace{2pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.62cm,y=.55cm]
+\draw[gris!60,line width=.5pt](0,0)--(12,0);
+\foreach \i in {0,...,12}\fill[cing](\i,0)circle(1.6pt);
+\draw[gris,densely dashed,line width=.7pt,domain=0:12,samples=80] plot(\x,{1.25*cos(\x*30)});
+\draw[cdem,line width=1pt,domain=0:12,samples=260] plot(\x,{1.25*cos(\x*30)*(.45+.55*cos(\x*360))});
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\textcolor{gris}{\textbf{Fase}} $\e^{\ii\bk\cdot\br}$, que varía de celda en celda, por una \ocu{parte periódica} $u$, igual en todas.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Teorema de Bloch: significado de $\bk$}
+Entre una celda y otra, el estado solo cambia en una fase,
+\[\psi_{\bk}(\br+\bR)=\e^{\ii\bk\cdot\bR}\,\psi_{\bk}(\br).\]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\ \ }l@{}}
+$k=0$&todas las celdas en fase: $+\,+\,+\,+\,+\,+$\\
+$k=\pi/a$&celdas vecinas en oposición: $+\,-\,+\,-\,+\,-$\\
+\end{tabular}\end{adjustbox}\\
+La densidad $|\psi_\bk|^2$ es igual en todas las celdas. El electrón está \textbf{extendido} por todo el cristal.
+\end{blq}\vfill
+\begin{blq}{5}{Zona de Brillouin: red cuadrada y hexagonal}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[pc,fill=pc!8,line width=1pt](-1,-1)rectangle(1,1);
+\fill(0,0)circle(1.4pt)node[below left,inner sep=1pt]{$\Gamma$};\fill(1,0)circle(1.4pt)node[right]{X};\fill(1,1)circle(1.4pt)node[right]{M};
+\draw[cest,line width=1.1pt](0,0)--(1,0)--(1,1)--cycle;\node[below] at (0,-1){lado $2\pi/a$};
+\begin{scope}[shift={(4.3,0)}]
+\draw[pc,fill=pc!8,line width=1pt](0:1.15)\foreach \a in {60,120,...,300}{--(\a:1.15)}--cycle;
+\fill(0,0)circle(1.4pt)node[below left,inner sep=1pt]{$\Gamma$};\fill(0:1.15)circle(1.4pt)node[right]{K};\fill(60:1.15)circle(1.4pt)node[right]{K$'$};\fill(30:.996)circle(1.4pt)node[right]{M};
+\draw[cest,line width=1.1pt](0,0)--(0:1.15)--(30:.996)--cycle;
+\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+$\bk$ y $\bk+\bG$ son el mismo estado, con $\e^{\ii\bG\cdot\bR}=1$. Basta una celda del espacio de $\bk$. Las bandas se dibujan a lo largo del \smt{camino morado}.
+\end{blq}\vfill
+\begin{blq}{6}{Número de estados: recuento}
+\centering\fm{\text{número de }\bk=\text{número de celdas}}\par\raggedright\vspace{2pt}
+Cada banda admite \textbf{2 electrones por celda}, uno por espín.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{7}{Banda de energía: definición}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1.15cm,y=.62cm]
+\draw[eje](-2.2,-1.5)--(2.4,-1.5)node[below]{$k$};\draw[eje](-2.2,-1.5)--(-2.2,3.5)node[left]{$\varepsilon$};
+\draw[cur,cdem,domain=-2:2,samples=60]plot(\x,{-.95*cos(\x*90)*.45-.6});
+\draw[cur,cofe,domain=-2:2,samples=60]plot(\x,{.95*cos(\x*90)*.9+2.1});
+\fill[cpre!18](-2,-.12)rectangle(2,1.2);\node[text=cpre] at (0,.54){\textbf{gap}: ningún estado};
+\node[text=cdem,right] at (2,-.3){$n=1$};\node[text=cofe,right] at (2,1.4){$n=2$};
+\node[below] at (-2,-1.5){\scriptsize$-\pi/a$};\node[below] at (2,-1.5){\scriptsize$\pi/a$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+A cada $\bk$ le corresponde una lista de energías $\varepsilon_1(\bk),\varepsilon_2(\bk),\dots$ Al variar $\bk$, cada una recorre una \key{banda}.
+\end{blq}\vfill
+\begin{blq}{8}{Banda de energía: velocidad y masa efectiva}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\ \ }l@{}}
+\key{Pendiente}&$v=\dfrac1\hbar\dfrac{\dd\varepsilon}{\dd k}$\quad velocidad del electrón\\[6pt]
+\key{Curvatura}&$\dfrac1{m^*}=\dfrac1{\hbar^2}\dfrac{\dd^2\varepsilon}{\dd k^2}$\quad inversa de la masa\\
+\end{tabular}\end{adjustbox}\\[2pt]
+Banda plana: electrón lento y pesado. Banda empinada: electrón rápido.
+\end{blq}\vfill
+\begin{blq}{9}{Problema de un electrón: reducción}
+Sin periodicidad hay que resolver $\hat h$ en todo el sólido, con $10^{23}$ átomos.\\Con periodicidad basta resolverlo \textbf{en una celda}, una vez para cada $\bk$.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{cristal}{Cristal}
+\definicion
+Un \key{cristal} es un sólido formado por la repetición periódica de un mismo grupo de átomos. La repetición es lo que hace tratable el problema de un electrón en un potencial creado por $10^{23}$ iones, porque todas las celdas son equivalentes.
+
+\elementos{Red de Bravais y motivo}
+La \cri{red de Bravais} es el conjunto de puntos
+\begin{equation}\bR=n_1\ba_1+n_2\ba_2+n_3\ba_3,\qquad n_i\ \text{enteros},\end{equation}
+donde los \key{vectores primitivos} $\ba_i$ generan toda la red. El \key{motivo} es el grupo de átomos que se coloca en cada punto, en posiciones $\bt_i$ respecto a él. Un átomo cualquiera está en $\bR+\bt_i$. La \key{celda primitiva} es la región que, repetida según los $\bR$, llena el espacio sin huecos y contiene un solo motivo.
+
+\ejemplo{Red de panal}
+Los átomos del grafeno forman hexágonos, pero los vértices del panal no son una red de Bravais. Un átomo tiene un vecino encima y el de al lado lo tiene debajo, de modo que sus entornos no son iguales por traslación. Se describe con una red triangular y un motivo de dos átomos, A y B.
+
+\propiedades{Periodicidad del potencial}
+Los iones ocupan posiciones periódicas y la densidad electrónica media adopta la misma periodicidad. El potencial efectivo \eqref{eq:heff} cumple entonces
+\begin{equation}V(\br+\bR)=V(\br)\quad\text{para todo }\bR.\label{eq:vper}\end{equation}
+
+\conexiones
+Es la única información del cristal que se usa en esta parte. No importa el valor de $V$, que procede de \verc{campomedio}, sino su simetría. Para aprovecharla necesitamos un operador que traslade funciones.
+
+\preguntas
+\preg{¿Existen cristales perfectos?}{No. Hay superficies, defectos y vibraciones. El cristal perfecto es el punto de partida, y lo demás se añade como corrección.}
+
+\concepto{traslacion}{Operador de traslación}
+\definicion
+El \key{operador de traslación} $\hat T_\bR$ desplaza una función un vector de la red
+\begin{equation}\hat T_\bR f(\br)=f(\br-\bR).\end{equation}
+Permite expresar que «todas las celdas son iguales» como una relación entre operadores, que es la forma en que la mecánica cuántica utiliza las simetrías.
+
+\elementos{Composición}
+Trasladar dos veces equivale a trasladar la suma, $\hat T_{\bR}\hat T_{\bR'}=\hat T_{\bR+\bR'}$, y el orden no importa. Todas las traslaciones conmutan entre sí. Además conservan la norma, porque desplazar una función no cambia su integral.
+
+\propiedades{Conmutación con el hamiltoniano y autovalores}
+La energía cinética solo contiene derivadas, que no cambian al desplazar, y el potencial es periódico por \eqref{eq:vper}. Por tanto
+\begin{equation}[\hat h,\hat T_\bR]=0.\end{equation}
+Dos operadores que conmutan tienen una base común de autoestados. Podemos buscar los estados de energía definida entre los que tienen traslación definida.
+
+Los autovalores de $\hat T_\bR$ quedan casi determinados. Como la norma se conserva, son números de módulo uno, $\e^{-\ii\theta(\bR)}$. Como las traslaciones se componen sumando vectores, las fases también se suman, $\theta(\bR+\bR')=\theta(\bR)+\theta(\bR')$. La única posibilidad es que la fase sea lineal, $\theta(\bR)=\bk\cdot\bR$, con $\bk$ un vector.
+
+\conexiones
+El vector $\bk$ ha aparecido como la etiqueta del autovalor de traslación. Con él se escribe el teorema de Bloch.
+
+\preguntas
+\preg{¿Es $\hbar\bk$ el momento del electrón?}{No. El momento se conserva cuando el sistema es invariante bajo cualquier desplazamiento. Aquí solo lo es bajo los $\bR$. Por eso $\hbar\bk$ se llama \key{momento cristalino}.}
+
+\concepto{bloch}{Teorema de Bloch}
+\definicion
+El \key{teorema de Bloch} afirma que los estados de un electrón en un potencial periódico se pueden elegir de forma que, al pasar de una celda a otra, solo cambien en una fase.
+
+\begin{formula}{Teorema de Bloch}
+\begin{equation}\psi_{n\bk}(\br+\bR)=\e^{\ii\bk\cdot\bR}\psi_{n\bk}(\br)\ \Leftrightarrow\ \psi_{n\bk}=\e^{\ii\bk\cdot\br}u_{n\bk}(\br)\label{eq:bloch}\end{equation}
+con $u_{n\bk}(\br+\bR)=u_{n\bk}(\br)$.
+\end{formula}
+
+\elementos{Fase y función periódica}
+La primera forma es la condición de autoestado de $\hat T_\bR$. La segunda se obtiene definiendo $u=\e^{-\ii\bk\cdot\br}\psi$. Al trasladarla, las fases $\e^{-\ii\bk\cdot\bR}$ y $\e^{\ii\bk\cdot\bR}$ se cancelan, y $u$ resulta periódica. El índice $n$ distingue las distintas soluciones con el mismo $\bk$.
+
+\ejemplo{Electrón libre}
+Si $V=0$, la función $u$ es constante y $\psi$ es una onda plana. El cristal modula esa onda dentro de cada celda.
+
+\propiedades{Estados extendidos y ecuación en una celda}
+Como $|\e^{\ii\bk\cdot\bR}|=1$, la probabilidad de encontrar el electrón es la misma en todas las celdas. En un cristal perfecto los electrones no están ligados a un átomo.
+
+Al introducir \eqref{eq:bloch} en la ecuación de Schrödinger, el operador $\hat{\mathbf p}$ actúa también sobre la fase y añade $\hbar\bk$,
+\begin{equation}\left[\frac{(\hat{\mathbf p}+\hbar\bk)^2}{2m}+V(\br)\right]u_{n\bk}=\varepsilon_n(\bk)\,u_{n\bk}.\label{eq:hk}\end{equation}
+El corchete es el \key{hamiltoniano de Bloch} $\hat h(\bk)$. La incógnita $u$ es periódica, así que basta resolver la ecuación en una celda.
+
+\conexiones
+Un problema en todo el sólido se ha convertido en uno por cada $\bk$. Necesitamos saber qué valores de $\bk$ dan estados distintos \ver{brillouin} y cuántos hay \ver{bvk}.
+
+\preguntas
+\preg{Si el electrón no se frena con los iones, ¿por qué hay resistencia?}{Porque el cristal real no es perfecto. Lo que dispersa a los electrones son las vibraciones, las impurezas y los defectos, no la red periódica.}
+
+\concepto{brillouin}{Zona de Brillouin}
+\definicion
+La \key{primera zona de Brillouin} es el conjunto de vectores $\bk$ más próximos al origen que contiene una sola vez cada estado. Surge de que valores distintos de $\bk$ pueden dar las mismas fases en todos los puntos de la red.
+
+\elementos{Red recíproca}
+Si $\e^{\ii\bG\cdot\bR}=1$ para todo $\bR$, los vectores $\bk$ y $\bk+\bG$ dan el mismo autovalor de traslación y describen los mismos estados. Los $\bG$ que lo cumplen forman la \cri{red recíproca}. Se generan con vectores $\bb_j$ definidos por
+\begin{equation}\ba_i\cdot\bb_j=2\pi\,\delta_{ij},\qquad\bG=m_1\bb_1+m_2\bb_2+m_3\bb_3.\end{equation}
+La zona de Brillouin contiene los puntos más cercanos a $\bG=0$ que a cualquier otro $\bG$.
+
+\ejemplo{Cadena de átomos}
+Con separación $a$, los vectores recíprocos son múltiplos de $2\pi/a$ y la zona es $-\pi/a<k\leq\pi/a$. Un estado con $k=2\pi/a$ tiene la misma fase en todos los átomos y coincide con el de $k=0$.
+
+\propiedades{Puntos de alta simetría}
+Algunos puntos quedan fijos, salvo un $\bG$, bajo rotaciones o reflexiones del cristal. Se designan con letras. $\Gamma$ es siempre $\bk=0$. En la red cuadrada, X es el centro de un lado y M la esquina. En la hexagonal, M es el centro de un lado y K, K$'$ son las esquinas. Los máximos, mínimos y contactos entre bandas suelen estar en ellos, y por eso las bandas se dibujan a lo largo de las líneas que los unen.
+
+\conexiones
+La equivalencia de $\bk$ y $\bk+\bG$ completa el teorema \ver{bloch}. La simetría de los puntos especiales se estudia en \verc{grupok}. Para contar estados nos falta considerar que el cristal es finito.
+
+\preguntas
+\preg{¿Cómo se lee un dibujo de bandas $\Gamma$, X, M, $\Gamma$?}{El eje horizontal es la distancia recorrida en el espacio de $\bk$ por ese camino. No es una única dirección, y por eso hay esquinas en las letras.}
+
+\concepto{bvk}{Condiciones de Born-von Kármán}
+\definicion
+Las \key{condiciones de Born-von Kármán} consisten en suponer que el cristal se cierra sobre sí mismo, de forma que tras recorrer $N_i$ celdas en la dirección $\ba_i$ se vuelve al punto de partida. Eliminan los bordes, que afectan a una fracción insignificante de los átomos de una muestra macroscópica.
+
+\elementos{Valores permitidos de k}
+La condición $\psi(\br+N_i\ba_i)=\psi(\br)$ exige, por \eqref{eq:bloch}, que $\e^{\ii N_i\bk\cdot\ba_i}=1$. Los valores permitidos son
+\begin{equation}\bk=\frac{m_1}{N_1}\bb_1+\frac{m_2}{N_2}\bb_2+\frac{m_3}{N_3}\bb_3,\qquad m_i=0,\dots,N_i-1.\end{equation}
+
+\propiedades{Recuento de estados}
+Hay $N_1N_2N_3$ valores de $\bk$ en la zona, tantos como celdas en el cristal. Con los dos espines
+\begin{formula}{Capacidad de una banda}
+\begin{equation}\text{una banda completa}=2\ \text{electrones por celda}\label{eq:cap}\end{equation}
+\end{formula}
+En un cristal macroscópico los valores están tan juntos que $\bk$ se trata como continuo, y las sumas se convierten en integrales.
+
+\conexiones
+Las simulaciones usan esta misma malla con unos cientos de puntos por dirección. La relación \eqref{eq:cap} decide después si un sólido conduce \ver{clasificacion}.
+
+\preguntas
+\preg{¿Cambia el resultado si el cristal tiene bordes?}{Los niveles del interior no cambian de forma apreciable. Pueden aparecer estados propios de la superficie, que este modelo no describe.}
+
+\concepto{banda}{Banda de energía}
+\definicion
+Una \key{banda de energía} es la función $\varepsilon_n(\bk)$ que da la energía del estado $n$ para cada $\bk$ de la zona de Brillouin. Para cada $\bk$ la ecuación \eqref{eq:hk} tiene una lista discreta de energías. Como $\hat h(\bk)$ varía con continuidad, cada energía de la lista traza una curva.
+
+\elementos{Anchura, gap, velocidad y masa}
+La \key{anchura de banda} $W$ es la diferencia entre su máximo y su mínimo. Un \fer{gap} es un intervalo de energías sin ningún estado. El gap es \key{directo} si el máximo de una banda y el mínimo de la siguiente están en el mismo $\bk$, e \key{indirecto} en caso contrario.
+
+\propiedades{Movimiento del electrón}
+Un paquete formado con estados próximos a $\bk$ se mueve con la velocidad de grupo $\mathbf v=\frac1\hbar\nabla_\bk\varepsilon$. Cerca de un mínimo en $k_0$, el desarrollo de Taylor no tiene término lineal
+\begin{equation}\varepsilon(k)\approx\varepsilon(k_0)+\frac{\hbar^2(k-k_0)^2}{2m^*},\qquad\frac1{m^*}=\frac1{\hbar^2}\frac{\dd^2\varepsilon}{\dd k^2}.\label{eq:masa}\end{equation}
+Es la energía de una partícula libre con otra masa, la \key{masa efectiva}. Toda la influencia de los iones queda recogida en $m^*$. En un máximo la curvatura es negativa y también lo es $m^*$.
+
+\conexiones
+Las bandas son los niveles $\varepsilon_n$ de \verc{nointer} para un cristal. Siguiendo el mismo procedimiento, en el paso siguiente las llenamos de electrones.
+
+\preguntas
+\preg{¿Qué indica una banda estrecha?}{Que la energía casi no depende de $\bk$. El electrón apenas gana energía al extenderse, se mueve despacio y recuerda a un nivel atómico.}
+
+\anexo
+\ejer{1. Red recíproca hexagonal.} \emph{Para $\ba_1=a(-\frac{\sqrt3}2,\frac32)$ y $\ba_2=a(\frac{\sqrt3}2,\frac32)$, hallar $\bb_1$ y $\bb_2$.} Con $\bb_1=(x,y)$ exigimos $\ba_1\cdot\bb_1=2\pi$ y $\ba_2\cdot\bb_1=0$. La segunda da $y=-x/\sqrt3$, y la primera $x=-\frac{2\pi}{\sqrt3a}$. Obtenemos $\bb_1=\frac{2\pi}{3a}(-\sqrt3,1)$ y, por simetría, $\bb_2=\frac{2\pi}{3a}(\sqrt3,1)$.
+
+\ejer{2. Masa efectiva.} \emph{Una banda es $\varepsilon=-2|t|\cos ka$ con $|t|=1\eV$ y $a=3\AAA$. Hallar $m^*$ en $k=0$.} La segunda derivada es $2|t|a^2=18\eV\AAA^2$. Como $\hbar^2/m=7.62\eV\AAA^2$, obtenemos $m^*/m=7.62/18=0.42$.
+
+\ejer{3. Fase entre celdas.} \emph{¿Qué signo tiene $\psi$ en átomos consecutivos si $k=\pi/2a$?} La fase es $\e^{\ii\pi n/2}$, es decir $1,\ii,-1,-\ii,1$. El periodo es de cuatro átomos.
+\end{multicols}

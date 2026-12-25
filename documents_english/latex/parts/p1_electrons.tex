@@ -1,0 +1,233 @@
+\parte{1}{System of N electrons}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-2.9);
+\begin{scope}[every node/.style={caja=pc,fill=pc!6,text width=4.35cm,minimum height=2.1cm,anchor=north west}]
+\node (a) at (0,0) {\key{Complete solid}\\nuclei and electrons, all coupled\\[2pt]$\hat H=\hat T_n+\hat T_e+\hat V_{nn}+\hat V_{ne}+\hat V_{ee}$};
+\node (b) at (5.75,0) {\key{N electrons}\\nuclei at rest at $\{\bR\}$\\[2pt]$\hat H_e=\sum_i\hat h_0(i)+\hat V_{ee}$};
+\node (c) at (11.5,0) {\key{N independent}\\each one in an effective potential\\[2pt]$\hat H\approx\sum_i\hat h(i)$};
+\node (d) at (17.25,0) {\key{One electron}\\equation for a single particle\\[2pt]$\hat h\,\psi_n=\varepsilon_n\psi_n$};
+\node (e) at (23,0) {\key{Back to N}\\levels are filled from the bottom up\\[2pt]$E_0=\sum_{n\ \text{occ.}}\varepsilon_n$};
+\end{scope}
+\draw[fl=pc] (a)--(b);\draw[fl=pc] (b)--(c);\draw[fl=pc] (c)--(d);\draw[fl=pc] (d)--(e);
+\begin{scope}[every node/.style={font=\sffamily\scriptsize,align=center,text=pc}]
+\node at (5.25,-2.5) {Born-Oppenheimer\\$m\ll M$};\node at (11,-2.5) {mean field\\averaged repulsion};
+\node at (16.75,-2.5) {sum of\\separable parts};\node at (22.5,-2.5) {exclusion\\principle};
+\end{scope}
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{1}{Hamiltonian of a solid: terms}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}ll@{}}
+$\hat T_n,\ \hat T_e$&kinetic energy of nuclei and electrons\\
+$\hat V_{nn}$&repulsion between nuclei\\
+$\hat V_{ne}$&\ocu{attraction} nucleus-electron, binds the solid\\
+$\hat V_{ee}$&\vac{repulsion} electron-electron, couples them\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{2}{Hamiltonian of a solid: difficulty}
+The wave function $\Psi(\br_1,\dots,\br_N)$ depends on $3N$ coordinates. With 10 points per coordinate, $10^{3N}$ numbers are needed. For \textbf{10 electrons} that is already $10^{30}$. It cannot be stored, and therefore it cannot be computed.
+\end{blq}\vfill
+\begin{blq}{3}{Born-Oppenheimer approximation: scales}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&mass&typical energy\\\hline
+\ocu{electron}&$m$&$\sim1$ to $10\eV$\\
+C nucleus&$22\,000\,m$&$\sim0.1\eV$\\
+\end{tabular}\end{adjustbox}\par\raggedright
+The electrons readjust to every position of the nuclei. The electronic problem is solved with the \textbf{nuclei at rest}.
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.335}{%
+\begin{blq}{4}{Identical electrons: antisymmetry}
+When two electrons are exchanged, the wave function changes sign.
+\[\Psi(1,2)=-\Psi(2,1)\ \Rightarrow\ \Psi(1,1)=0\]
+Two electrons cannot occupy the same state. This is the \key{exclusion principle}. Counting spin, each orbital holds \textbf{2 electrons}.
+\end{blq}\vfill
+\begin{blq}{5}{Non-interacting electrons: solution}
+\begin{minipage}{.6\linewidth}\raggedright
+If $\hat H=\sum_i\hat h(i)$, it is enough to solve $\hat h\psi_n=\varepsilon_n\psi_n$.\\[2pt]
+The state of $N$ electrons is a \key{Slater determinant} and its energy is a sum,
+\[E=\sum_n n_n\,\varepsilon_n,\quad n_n\in\{0,1\}.\]
+\end{minipage}\hfill\begin{tikzpicture}[x=.8cm,y=.42cm,baseline=(current bounding box.center)]
+\foreach \y in {0,1.2,2.2,3.4,4.2}\draw[line width=.8pt,gris] (0,\y)--(1.5,\y);
+\foreach \y in {0,1.2,2.2}{\draw[->,cdem,line width=1pt](.5,\y-.45)--(.5,\y+.5);\draw[<-,cdem,line width=1pt](1,\y-.45)--(1,\y+.5);}
+\draw[cpre,dashed,line width=.8pt](-.2,2.8)--(1.8,2.8)node[right,inner sep=1pt]{$\eF$};
+\end{tikzpicture}
+\end{blq}\vfill
+\begin{blq}{6}{Size of the calculation: comparison}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&interacting&non-interacting\\\hline
+variables per function&$3N$&$3$\\
+equations&one, intractable&one, solvable\\
+energy&not a sum&sum of $\varepsilon_n$\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{7}{Mean-field approximation: idea}
+Each electron feels the \textbf{average} repulsion of the others, not the instantaneous one.
+\[\hat h=\frac{\hat{\mathbf p}^2}{2m}+\underbrace{V_{\text{ion}}(\br)+v_H(\br)+v_{x}}_{V(\br)}\]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}ll@{}}
+$V_{\text{ion}}$&\ocu{attraction} of the nuclei\\
+$v_H$&\vac{repulsion} of the mean electron density\\
+$v_x$&exchange, a consequence of antisymmetry\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{8}{Mean-field approximation: self-consistency}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[every node/.style={caja=pc,font=\sffamily\scriptsize,inner sep=1.2mm},x=1cm,y=1cm]
+\node (n) at (0,0) {density $n(\br)$};\node (v) at (3.1,0) {potential $V(\br)$};\node (p) at (6.1,0) {orbitals $\psi_n$};
+\draw[fl] (n)--(v);\draw[fl] (v)--(p);\draw[fl] (p.south)--++(0,-.35)-|(n.south);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+The cycle is repeated until the output density equals the input density.
+\end{blq}\vfill
+\begin{blq}{9}{Mean-field approximation: validity}
+The repulsion within one atom, $U$, is compared with the bandwidth, $W$.\\
+$U\ll W$: \ocu{it works}. Simple metals, graphene, silicon.\\
+$U\gtrsim W$: \vac{it fails}. Mott oxides, correlated systems.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{hsolido}{Hamiltonian of a solid}
+\definicion
+The \key{Hamiltonian of a solid} is the energy operator of all the nuclei and all the electrons in a piece of matter. A solid contains nothing but those particles, and the only relevant force between them is electric. The starting point is therefore the same for copper, silicon or graphene. What changes from one material to another is the charge of the nuclei and their positions.
+
+\elementos{Kinetic energies and Coulomb energies}
+Let $\br_i$ be the positions of the $N$ electrons and $\bR_I$ those of the nuclei, with mass $M_I$ and charge $Z_Ie$. The repulsion between two elementary charges at distance $r$ is $e^2/4\pi\epsilon_0r$. To avoid carrying constants we write $k_e=e^2/4\pi\epsilon_0=14.4\eV\AAA$.
+
+\begin{formula}{Hamiltonian of a solid}
+\begin{equation}\begin{aligned}\hat H=&\underbrace{-\sum_I\frac{\hbar^2\nabla_I^2}{2M_I}}_{\hat T_n}\underbrace{-\sum_i\frac{\hbar^2\nabla_i^2}{2m}}_{\hat T_e}+\underbrace{\sum_{I<J}\frac{k_eZ_IZ_J}{|\bR_I-\bR_J|}}_{\hat V_{nn}}\\&\underbrace{-\sum_{i,I}\frac{k_eZ_I}{|\br_i-\bR_I|}}_{\hat V_{ne}}+\underbrace{\sum_{i<j}\frac{k_e}{|\br_i-\br_j|}}_{\hat V_{ee}}\end{aligned}\label{eq:hsol}\end{equation}
+\end{formula}
+
+The term $\hat V_{ne}$ is negative and holds the solid together. The other two Coulomb terms are positive and tend to pull it apart.
+
+\propiedades{Why it cannot be solved directly}
+The Schrödinger equation $\hat H\Psi=E\Psi$ is exact, but the unknown $\Psi$ depends on the coordinates of all the particles at once. To represent a function of one variable in a computer, its values are stored at a number of points. With 10 points per coordinate, a function of $N$ electrons needs $10^{3N}$ values. For $N=10$ that is $10^{30}$, many orders of magnitude more than all existing memory. One gram of material contains of the order of $10^{23}$ electrons.
+
+The origin of the difficulty is that the variables are coupled. If $\hat H$ were a sum of terms, each with the coordinates of a single particle, it would be enough to solve small problems separately. The terms $\hat V_{ne}$ and $\hat V_{ee}$ prevent this, because each contains two positions at once.
+
+\conexiones
+Everything that follows consists in decoupling \eqref{eq:hsol} step by step and stating what is lost at each step. First the nuclei are separated from the electrons \ver{bo}, and then the electrons from one another \ver{campomedio}.
+
+\preguntas
+\preg{Where is the spin?}{It does not appear in \eqref{eq:hsol} because the Coulomb force does not depend on it. It enters through the form of the wave function and through the number of electrons that fit in each level \ver{exclusion}.}
+
+\concepto{bo}{Born-Oppenheimer approximation}
+\definicion
+The \key{Born-Oppenheimer approximation} consists in solving the electronic problem with the nuclei held fixed. It rests on the difference in mass. A proton is 1836 times heavier than an electron, and a carbon nucleus about 22\,000 times heavier. At comparable energies the nuclei move much more slowly, and the electrons have time to readjust to each nuclear position.
+
+\elementos{Electronic Hamiltonian}
+The term $\hat T_n$ is dropped, and the positions $\{\bR_I\}$ change from variables to parameters. The repulsion $\hat V_{nn}$ becomes a constant that only shifts the origin of energy. What remains is the electronic Hamiltonian
+\begin{equation}\hat H_e=\sum_{i=1}^N\hat h_0(i)+\hat V_{ee},\qquad\hat h_0=\frac{\hat{\mathbf p}^2}{2m}+V_{\text{ion}}(\br),\label{eq:he}\end{equation}
+where $V_{\text{ion}}(\br)=-\sum_Ik_eZ_I/|\br-\bR_I|$ is the attraction of all the nuclei. The inner electrons of each atom hardly change when the solid forms, so they are usually included in the ion and only the \key{valence} electrons are treated.
+
+\propiedades{Error made and energy surface}
+The vibrational energy of the nuclei relative to the electronic energy is of the order of $\sqrt{m/M}$. For carbon, $\sqrt{1/22\,000}\approx0.007$, less than one per cent.
+
+The energy of the electronic ground state depends on the parameters, $E_0(\{\bR_I\})$. Added to $\hat V_{nn}$, it acts as the potential energy of the nuclei. Its minimum gives the equilibrium structure. The bond length \ver{enlace} and the distortion of a chain \ver{dimerizada}, for example, come from it.
+
+\conexiones
+One kind of particle has disappeared from the Hamiltonian \ver{hsolido}. The coupling between electrons remains. Before treating it we need to know which wave functions are allowed for several electrons.
+
+\preguntas
+\preg{Are the lattice vibrations lost?}{They are separated, not lost. They are computed afterwards, with $E_0(\{\bR_I\})$ as potential. What is neglected is that a vibration may cause electronic transitions, which is the origin of part of the electrical resistance.}
+
+\concepto{exclusion}{Exclusion principle}
+\definicion
+The \key{exclusion principle} states that two electrons cannot occupy the same individual state. It is not a force added to the Hamiltonian. It is a consequence of electrons being identical particles with spin $1/2$, that is, fermions.
+
+\elementos{Antisymmetry and Slater states}
+If two particles are indistinguishable, exchanging them cannot change any result, and $|\Psi(1,2)|^2=|\Psi(2,1)|^2$. Here $1$ stands for the position and spin of the first electron. For fermions the wave function changes sign, $\Psi(1,2)=-\Psi(2,1)$.
+
+\ejemplo{Two electrons in two states}
+With two individual states $\phi_a$ and $\phi_b$, the product $\phi_a(1)\phi_b(2)$ is not antisymmetric. This is corrected by subtracting the exchanged product
+\begin{equation}\Psi=\frac{1}{\sqrt2}\left[\phi_a(1)\phi_b(2)-\phi_b(1)\phi_a(2)\right]=\frac1{\sqrt2}\begin{vmatrix}\phi_a(1)&\phi_b(1)\\\phi_a(2)&\phi_b(2)\end{vmatrix}.\label{eq:slater}\end{equation}
+For $N$ electrons an $N\times N$ determinant is written, called a \key{Slater state}.
+
+\propiedades{Exclusion and occupations}
+If $\phi_a=\phi_b$, the two columns of \eqref{eq:slater} are equal and the determinant vanishes. That state does not exist. To describe a Slater state it is therefore enough to say which individual states are occupied, with an occupation number $n_\alpha$ equal to 0 or 1.
+
+An individual state includes the spin. If the energy does not depend on it, each spatial function $\psi_n(\br)$ gives two states, one per spin, and holds \ocu{two electrons}.
+
+\conexiones
+The form of the states is now fixed. We still need a Hamiltonian that can be solved with them. The simplest one is that of electrons that do not interact.
+
+\preguntas
+\preg{Does exclusion affect distant electrons?}{In principle it does, because antisymmetry is global. In practice, if two functions do not overlap, the exchanged term does not alter any local measurement.}
+
+\concepto{nointer}{System of non-interacting electrons}
+\definicion
+A \key{system of non-interacting electrons} is one whose Hamiltonian is a sum of equal terms, each acting on a single electron,
+\begin{equation}\hat H=\sum_{i=1}^N\hat h(i),\qquad\hat h\,\psi_n=\varepsilon_n\,\psi_n.\label{eq:h1}\end{equation}
+This is the case in which the problem of $N$ electrons reduces completely to that of one.
+
+\elementos{Individual levels and occupations}
+The solutions of the second equation are the \key{orbitals} $\psi_n(\br)$ and their energies $\varepsilon_n$, ordered from lowest to highest. They depend on three coordinates only.
+
+To see why they are sufficient, take two electrons and the product $\psi_a(\br_1)\psi_b(\br_2)$. The operator $\hat h(1)$ acts only on the first factor and $\hat h(2)$ only on the second
+\[[\hat h(1)+\hat h(2)]\,\psi_a(\br_1)\psi_b(\br_2)=(\varepsilon_a+\varepsilon_b)\,\psi_a(\br_1)\psi_b(\br_2).\]
+The exchanged product has the same energy, and so does their antisymmetric combination \eqref{eq:slater}. The argument is repeated in the same way for $N$ electrons.
+
+\propiedades{Total energy and ground state}
+\begin{formula}{Energy of N non-interacting electrons}
+\begin{equation}E=\sum_{n,\sigma}n_{n\sigma}\,\varepsilon_n,\qquad N=\sum_{n,\sigma}n_{n\sigma},\qquad n_{n\sigma}\in\{0,1\}\label{eq:etot}\end{equation}
+\end{formula}
+The state of lowest energy is obtained by placing the electrons from the bottom up, two per orbital. The energy of the last occupied level is the \fer{Fermi level} \ver{fermi}.
+
+\ejemplo{Three sites in a triangle}
+An electron can be on any of three equal atoms and pass from each one to the other two. In the basis of the three sites
+\[\hat h=-t\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},\qquad\varepsilon=-2t,\ t,\ t.\]
+With two electrons, both occupy the lowest level with opposite spins and $E_0=-4t$. With three, the third goes to the double level and $E_0=-3t$.
+
+\fig{\begin{tikzpicture}[x=1cm,y=.55cm]
+\foreach \x/\n in {0/2,3.6/3}{
+\draw[line width=1pt](\x,-2)--(\x+1.6,-2);\draw[line width=1pt](\x-.2,1)--(\x+.7,1);\draw[line width=1pt](\x+.95,1)--(\x+1.85,1);
+\draw[->,cdem,line width=1pt](\x+.6,-2.5)--(\x+.6,-1.4);\draw[<-,cdem,line width=1pt](\x+1,-2.6)--(\x+1,-1.5);
+\node at (\x+.8,-3.4){$N=\n$};}
+\draw[->,cdem,line width=1pt](3.85,.5)--(3.85,1.6);
+\node[left] at (-.25,-2){$-2t$};\node[left] at (-.25,1){$t$};
+\node[right] at (5.6,-2){two electrons};\node[right] at (5.6,1){double level};
+\end{tikzpicture}}{Levels of the triangle and occupation of the ground state with two and three electrons.}
+
+\conexiones
+Exclusion \ver{exclusion} is the only thing that relates the electrons to one another in this model. The whole document uses it. We still have to justify that it applies to real electrons, which do repel each other.
+
+\preguntas
+\preg{How large is the problem now?}{One equation in three dimensions instead of one in $3N$. After that, it only remains to sort energies and count.}
+
+\concepto{campomedio}{Mean-field approximation}
+\definicion
+The \key{mean-field approximation} replaces the repulsion between each pair of electrons by an average potential, the same for all. It does not assume that the repulsion is zero. It assumes that each electron feels the mean distribution of the others and not their instantaneous positions.
+
+\elementos{Hartree and exchange potentials}
+If the electrons occupy the orbitals $\psi_j$, the density is $n(\br)=\sum_{j}|\psi_j(\br)|^2$, with one contribution per electron. That charge creates the electrostatic potential energy
+\begin{equation}v_H(\br)=k_e\int\frac{n(\br')}{|\br-\br'|}\,\dd^3r',\end{equation}
+called the \key{Hartree potential}. When the mean energy of $\hat V_{ee}$ is computed in a Slater state, a second term appears, due to the minus sign in \eqref{eq:slater}. It is the \key{exchange}. Antisymmetry keeps electrons of equal spin apart, and being farther away they repel each other less. Exchange subtracts that energy. The method that keeps both terms is \key{Hartree-Fock}.
+
+\propiedades{Effective one-electron Hamiltonian}
+\begin{formula}{Independent electron in an effective potential}
+\begin{equation}\hat h=\frac{\hat{\mathbf p}^2}{2m}+V(\br),\qquad V=V_{\text{ion}}+v_H+v_x\label{eq:heff}\end{equation}
+\end{formula}
+Here $v_x$ represents the effect of exchange. In Hartree-Fock it is a non-local operator, and in practical calculations it is often replaced by an ordinary potential. Density functional theory arrives at an equation of this same form.
+
+The potential depends on the orbitals and the orbitals depend on the potential. One starts from an assumed density, solves \eqref{eq:heff}, computes the new density and repeats until it stops changing. The solution is called \key{self-consistent}.
+
+What is lost is called \key{correlation}, the tendency of two electrons to avoid each other at every instant. It is small when the energy $U$ needed to put two electrons on one atom is smaller than the width $W$ of the energy range in which they move.
+
+\begin{cuidado}
+The total mean-field energy is not exactly $\sum\varepsilon_n$. The repulsion between electrons $i$ and $j$ is included in $\varepsilon_i$ and also in $\varepsilon_j$, and one of the two must be subtracted. For the bands and their filling, which are the subject here, this correction changes nothing.
+\end{cuidado}
+
+\begin{cadena}
+Complete solid \flecha fixed nuclei \flecha N electrons that repel each other \flecha averaged repulsion \flecha N independent electrons in $V(\br)$ \flecha one equation for one electron \flecha fill levels with two electrons each.
+\end{cadena}
+
+\conexiones
+With \eqref{eq:heff} the form of \verc{nointer} is recovered. In a crystal the ions repeat periodically and so does the mean density, so the effective potential satisfies $V(\br+\bR)=V(\br)$. Part 2 studies the consequences of that single property.
+
+\preguntas
+\preg{So, do the electrons interact or not?}{They do. Their mean effect is inside $V(\br)$. ``Non-interacting'' means that, once $V$ is fixed, each electron is solved separately.}
+\preg{Does $V(\br)$ have to be computed?}{In first-principles calculations, yes. In the method of part 4 it is not. Its effects are summarized in a few numbers that are fitted.}
+
+\anexo
+\ejer{1. Separation of variables.} \emph{Check that $E=\varepsilon_a+\varepsilon_b$ for the state \eqref{eq:slater}.} Applying $\hat h(1)+\hat h(2)$ to the first product gives $(\varepsilon_a+\varepsilon_b)\phi_a(1)\phi_b(2)$, and to the second $(\varepsilon_b+\varepsilon_a)\phi_b(1)\phi_a(2)$. The factor is the same in both and can be taken out of the bracket.
+
+\ejer{2. First excited level of the triangle.} \emph{Two electrons on the three sites. Find the energy and degeneracy of the first excited level.} One electron stays at $-2t$ and the other goes up to $t$, with $E_1=-t$. The one that stays has 2 possible spins, and the one that goes up has 2 orbitals times 2 spins. In total there are $2\times4=8$ states.
+
+\ejer{3. Size of the repulsion.} \emph{Estimate the repulsion between two electrons at $1.4\AAA$ and compare it with the thermal energy at $300$ K.} It is $14.4/1.4\approx10\eV$, against $\kB T\approx0.026\eV$. The repulsion is not negligible, and that is why it must enter the effective potential.
+\end{multicols}

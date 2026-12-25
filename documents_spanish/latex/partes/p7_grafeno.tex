@@ -1,0 +1,173 @@
+\parte{7}{Resultados: grafeno y h-BN}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Red de panal: dos átomos por celda}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.78cm,y=.78cm]
+\clip(-2.5,-1.75)rectangle(5.4,2.35);
+\foreach \i in {-3,...,3}\foreach \j in {-3,...,3}{\pgfmathsetmacro\X{1.732*(\j-\i)/2}\pgfmathsetmacro\Y{1.5*(\i+\j)}
+\draw[gris,line width=.7pt](\X,\Y)--++(0,-1);\draw[gris,line width=.7pt](\X,\Y)--++(.866,.5);\draw[gris,line width=.7pt](\X,\Y)--++(-.866,.5);}
+\foreach \i in {-3,...,3}\foreach \j in {-3,...,3}{\pgfmathsetmacro\X{1.732*(\j-\i)/2}\pgfmathsetmacro\Y{1.5*(\i+\j)}\fill[cdem](\X,\Y)circle(3pt);\fill[cofe](\X,\Y-1)circle(3pt);}
+\draw[->,cing,line width=1.3pt](0,0)--(-.866,1.5)node[left]{$\ba_1$};\draw[->,cing,line width=1.3pt](0,0)--(.866,1.5)node[right]{$\ba_2$};
+\node[fill=white,inner sep=1pt,text=cdem] at (.32,-.12){\textbf A};\node[fill=white,inner sep=1pt,text=cofe] at (.32,-1.05){\textbf B};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Cada \ocu{A} tiene tres vecinos \vac{B}, y cada \vac{B} tres \ocu{A}.
+\end{blq}\vfill
+\begin{blq}{2}{Red de panal: reparto de los electrones}
+El carbono tiene 4 electrones de valencia.\\
+\textbf{3 en enlaces $\sigma$}, con $s,p_x,p_y$, dentro del plano. Son fuertes.\\
+\textbf{1 en el orbital $p_z$}, perpendicular al plano. Forma las bandas $\pi$, próximas a $\eF$.
+\end{blq}\vfill
+\begin{blq}{3}{Bandas $\pi$ del grafeno: construcción}
+\[H(\bk)=\begin{pmatrix}0&f(\bk)\\f^*(\bk)&0\end{pmatrix}\quad f=t\,(1+\e^{-\ii\bk\cdot\ba_1}+\e^{-\ii\bk\cdot\ba_2})\]
+Los tres sumandos son los tres vecinos.\par\centering\fm{\varepsilon_\pm(\bk)=\pm|f(\bk)|}
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Bandas $\pi$ del grafeno: suma de fases}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.95cm,y=.95cm]
+\draw[->,cdem,line width=1.2pt](0,0)--(.8,0);\draw[->,cdem,line width=1.2pt](.8,0)--(1.6,0);\draw[->,cdem,line width=1.2pt](1.6,0)--(2.4,0);
+\node[below] at (1.2,-.1){$\Gamma$: $|f|=3|t|$};
+\begin{scope}[shift={(3.4,-.1)}]\draw[->,cdem,line width=1.2pt](0,0)--(.8,0);\draw[->,cdem,line width=1.2pt](.8,0)--(1.6,0);\draw[->,cofe,line width=1.2pt](1.6,.1)--(.8,.1);\node[below] at (.8,0){M: $|f|=|t|$};\end{scope}
+\begin{scope}[shift={(6.1,-.1)}]\draw[->,cdem,line width=1.2pt](0,0)--(.8,0);\draw[->,cdem,line width=1.2pt](.8,0)--++(120:.8);\draw[->,cdem,line width=1.2pt](60:.8)--(0,0);\node[below] at (.4,0){K: $f=0$};\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\grafesq[.88]{grafeno}
+En K las tres fases forman un triángulo cerrado y las bandas \smt{se tocan}. Con 2 electrones por celda, $\eF$ pasa justo por ahí.
+\end{blq}\vfill
+\begin{blq}{5}{Cono de Dirac: energía cerca de K}
+\centering\fm{\varepsilon=\pm\hbar v_F|\bq|,\quad\hbar v_F=\tfrac32|t|a}\par\raggedright\vspace{2pt}
+$v_F=8.7\times10^5$ m/s, igual para todas las energías bajas. No hay masa efectiva, porque la banda es una recta y no una parábola.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Nitruro de boro: aparición del gap}
+\grafesq[.9]{hbn}
+\centering\fm{\varepsilon_\pm=\pm\sqrt{(\Delta/2)^2+|f(\bk)|^2}}\par\raggedright\vspace{1pt}
+A es boro y B es nitrógeno. En K, $f=0$ y queda $E_g=\Delta$.
+\end{blq}\vfill
+\begin{blq}{7}{Grafeno y nitruro de boro: comparación}
+\centering\renewcommand\arraystretch{1.2}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&grafeno&h-BN\\\hline
+sitios A y B&iguales&distintos\\
+grupo de K&$D_{3h}$&$C_{3h}$\\
+estados en K&\smt{doblete $E''$}&dos simples\\
+gap&0&$\Delta$\\
+tipo&semimetal&aislante\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{8}{Bandas $\sigma$ del grafeno: origen de la rigidez}
+Los orbitales $s,p_x,p_y$ forman los enlaces del plano. Sus bandas quedan a unos 3 eV o más de $\eF$ en $\Gamma$. No conducen, pero sostienen la lámina.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{panal}{Red de panal}
+\definicion
+La \key{red de panal} es la disposición de átomos en los vértices de hexágonos que llenan el plano. Es la estructura del grafeno, una sola capa de carbono, y del nitruro de boro hexagonal.
+
+\elementos{Subredes A y B}
+Es una red triangular con dos átomos por celda, situados en $\bt_A=0$ y $\bt_B=(0,-a)$. La distancia entre vecinos es $a=1.42\AAA$ en el grafeno. Los vectores primitivos son
+\begin{equation}\ba_1=a\left(-\tfrac{\sqrt3}2,\tfrac32\right),\qquad\ba_2=a\left(\tfrac{\sqrt3}2,\tfrac32\right).\end{equation}
+Los átomos A forman una subred y los B otra. Los tres vecinos de un átomo pertenecen siempre a la subred contraria.
+
+\propiedades{Orbitales del plano y orbital perpendicular}
+Los orbitales $s$, $p_x$ y $p_y$ del carbono están en el plano y forman tres enlaces $\sigma$ a $120^\circ$. El $p_z$ es perpendicular y forma enlaces $\pi$ con sus vecinos. Por la reflexión en el plano no se mezclan \ver{wigner}. De los cuatro electrones de valencia, tres ocupan los enlaces $\sigma$ y uno el $p_z$.
+
+\conexiones
+Es el ejemplo de red con motivo de \verc{cristal}. Los estados próximos a $\eF$ son los de $p_z$, por lo que empezamos con un solo orbital por átomo.
+
+\preguntas
+\preg{¿Por qué no se puede usar un átomo por celda?}{Porque el vector que une A con B no es una traslación de la red. Aplicado dos veces no lleva a un átomo, sino al centro de un hexágono.}
+
+\concepto{grafeno}{Bandas pi del grafeno}
+\definicion
+Las \key{bandas $\pi$ del grafeno} son las dos bandas formadas por los orbitales $p_z$ de los átomos A y B. Una combinación es enlazante y la otra antienlazante, como en una molécula de dos átomos, con un salto que ahora depende de $\bk$.
+
+\elementos{Salto efectivo}
+Un átomo A tiene tres vecinos B. Uno está en la misma celda y los otros en las celdas $-\ba_1$ y $-\ba_2$. Al sumar un término por vecino con \eqref{eq:htb}, los tres con el mismo salto $t=V_{pp\pi}=-2.7\eV$, obtenemos
+\begin{equation}f(\bk)=t\left(1+\e^{-\ii\bk\cdot\ba_1}+\e^{-\ii\bk\cdot\ba_2}\right).\end{equation}
+Los átomos son iguales y tomamos nula la energía de sitio. La matriz es la de \eqref{eq:dos2} con $f$ en lugar de $t$.
+\begin{formula}{Bandas pi del grafeno}
+\begin{equation}\begin{aligned}&\varepsilon_\pm=\pm|f(\bk)|=\\&\pm|t|\sqrt{3+2\cos\sqrt3k_xa+4\cos\tfrac{\sqrt3k_xa}2\cos\tfrac{3k_ya}2}\end{aligned}\label{eq:grafeno}\end{equation}
+\end{formula}
+
+\propiedades{Valores en los puntos especiales}
+\graf{grafeno}{Bandas $\pi$ del grafeno. En azul la ocupada y en rojo la vacía.}
+En $\Gamma$ las tres fases valen 1 y $|f|=3|t|=8.1\eV$. En M una de ellas es opuesta a las otras dos y $|f|=|t|=2.7\eV$. En K las fases son $1$, $\e^{2\pi\ii/3}$ y $\e^{-2\pi\ii/3}$, que suman cero. Las dos bandas tienen la misma energía.
+
+Hay dos electrones $p_z$ por celda y llenan la banda inferior. El nivel de Fermi está en $\varepsilon=0$, donde se tocan las bandas. El grafeno es un \key{semimetal}.
+
+\conexiones
+El contacto en K era obligado. El cálculo de caracteres de \verc{grupok} daba la irrep $E''$, de dimensión dos, sin conocer $t$. El resultado numérico lo confirma. La forma de las bandas cerca de ese punto merece un estudio propio.
+
+\preguntas
+\preg{¿Qué ocurre si se añaden saltos a segundos vecinos?}{Conectan A con A y B con B por igual. Añaden el mismo término a los dos elementos diagonales y desplazan ambas bandas. La energía del contacto cambia, pero no se abre un gap.}
+
+\concepto{dirac}{Cono de Dirac}
+\definicion
+Un \key{cono de Dirac} es una región donde dos bandas se tocan en un punto y su energía crece de forma lineal al alejarse de él. En el grafeno hay dos distintos, en K y en K$'$.
+
+\elementos{Desarrollo alrededor de K}
+Escribimos $\bk=\mathbf K+\bq$ con $\bq$ pequeño. El término de orden cero se anula porque $f(\mathbf K)=0$. El primero no nulo es lineal, y su módulo no depende de la dirección
+\begin{formula}{Energía cerca del punto de Dirac}
+\begin{equation}\varepsilon_\pm(\bq)=\pm\hbar v_F|\bq|,\qquad\hbar v_F=\frac32|t|a\label{eq:dirac}\end{equation}
+\end{formula}
+Con $t=-2.7\eV$, $\hbar v_F=5.75\eV\AAA$ y $v_F=8.7\times10^5$ m/s, unas 340 veces menor que la velocidad de la luz. El valor medido ronda $10^6$ m/s.
+
+\propiedades{Densidad de estados y calor específico}
+Los estados con energía menor que $|\varepsilon|$ llenan un círculo de radio $|\varepsilon|/\hbar v_F$. Su área crece como $\varepsilon^2$ y la densidad de estados, que es su derivada, como $|\varepsilon|$. Por celda y con los dos espines y los dos conos
+\begin{equation}\rho_1(\varepsilon)=A|\varepsilon|,\qquad A=\frac{4\sqrt3}{3\pi t^2}=0.101\eV^{-2}.\end{equation}
+\graf{grafeno_dos}{Densidad de estados. Se anula en $\eF$ y tiene picos de van Hove en $\pm|t|$, procedentes de los puntos M.}
+Como $\rho_1(\eF)=0$, la fórmula \eqref{eq:som} daría un calor específico nulo. La estimación de \verc{cv} se adapta con facilidad. Participan los estados de una franja $\kB T$, que son del orden de $A(\kB T)^2$, y cada electrón gana $\kB T$. La energía crece como $T^3$ y $c_V$ como $T^2$. La integral exacta da $c_V=9\zeta(3)A\kB^3T^2$, con $\zeta(3)=1.202$.
+\graf{grafeno_cv}{Calor específico electrónico del grafeno. La fórmula del cono y la suma sobre toda la banda difieren menos de un 2\porc\ hasta 1500 K.}
+
+\conexiones
+Contrasta con la parábola de \verc{metals}, en la que la velocidad se anula en el fondo de la banda. Aquí es constante. Nos queda por ver qué sucede si los átomos A y B dejan de ser iguales.
+
+\preguntas
+\preg{¿Qué significa que los electrones «no tienen masa»?}{Que su energía depende de $|\bq|$ como la de un fotón y no como la de una partícula libre, $q^2$. La masa del electrón en el vacío no ha cambiado.}
+
+\concepto{hbn}{Nitruro de boro hexagonal}
+\definicion
+El \key{nitruro de boro hexagonal}, h-BN, es un cristal laminar con la misma red de panal que el grafeno, en el que las posiciones A están ocupadas por boro y las B por nitrógeno. Tiene además el mismo número de electrones por celda. Es el caso adecuado para aislar el efecto de la simetría.
+
+\elementos{Energías de sitio distintas}
+El nitrógeno atrae más a los electrones y su orbital $p_z$ tiene menor energía. Tomamos el origen en el punto medio y llamamos $\Delta$ a la diferencia
+\begin{equation}H(\bk)=\begin{pmatrix}\Delta/2&f(\bk)\\f^*(\bk)&-\Delta/2\end{pmatrix}.\end{equation}
+Es la matriz de dos átomos distintos \eqref{eq:dosdist}, con solución $\varepsilon_\pm=\pm\sqrt{(\Delta/2)^2+|f|^2}$.
+
+\propiedades{Gap y reparto de la carga}
+\graf{hbn}{Bandas del h-BN con $\Delta=4.6$ y $t=-2.7\eV$. A trazos, el mismo modelo con $\Delta=0$.}
+La raíz es mínima donde $f=0$, es decir, en K. El gap vale $E_g=\Delta=4.6\eV$. Los dos electrones llenan la banda inferior y el sistema es \key{aislante}.
+
+En K, donde los dos sitios quedan desconectados, el estado ocupado está por completo en el nitrógeno y el vacío en el boro. En $\Gamma$ el ocupado tiene un 64\porc\ en el nitrógeno. La carga se desplaza hacia el nitrógeno y el enlace es en parte iónico.
+
+\ejemplo{Argumento de simetría}
+Al distinguir A de B desaparecen las operaciones que los intercambian, y el grupo de K pasa de $D_{3h}$ a $C_{3h}$. Las fases $\e^{\pm2\pi\ii/3}$ que adquieren las dos subredes corresponden ahora a dos irreps de dimensión uno. Nada obliga a que tengan la misma energía.
+
+\conexiones
+Es la contrapartida de \verc{grafeno}, y el mismo mecanismo que en \verc{dimerizada}, donde el gap aparecía al perder una traslación. Comentamos la comparación con el experimento en \verc{comparacion}.
+
+\preguntas
+\preg{¿Se ha deducido el valor de $4.6\eV$?}{No. $\Delta$ es un dato del modelo. Lo deducido es que el gap está en K y que es igual a la diferencia entre las energías de sitio.}
+
+\concepto{sigmapi}{Bandas sigma del grafeno}
+\definicion
+Las \key{bandas $\sigma$ del grafeno} son las formadas por los orbitales $s$, $p_x$ y $p_y$, contenidos en el plano. Completan la descripción y permiten comprobar que era correcto estudiar aparte los orbitales $p_z$.
+
+\elementos{Ocho orbitales y solapamiento}
+Hay cuatro orbitales por átomo y ocho por celda. Los saltos se obtienen con \eqref{eq:sk} para tres enlaces a $120^\circ$, e incluimos el solapamiento de \verc{noorto}. La reflexión en el plano separa la matriz en un bloque $\sigma$ de $6\times6$ y otro $\pi$ de $2\times2$.
+
+\propiedades{Ocupación y asimetría}
+\graf{sigma_pi}{Bandas del grafeno con orbitales $s$ y $p$, incluido el solapamiento. Las $\sigma$ y las $\pi$ se cruzan sin mezclarse.}
+Los ocho electrones por celda ocupan cuatro bandas, tres $\sigma$ y una $\pi$. En $\Gamma$ la última banda $\sigma$ ocupada está $2.9\eV$ por debajo del nivel de Fermi y la primera vacía $3.1\eV$ por encima. A bajas energías solo quedan las $\pi$.
+
+El solapamiento rompe la simetría entre las dos bandas $\pi$. En $\Gamma$ una llega a $-6.6\eV$ y la otra a $14.8\eV$, como indica \eqref{eq:nosim}. El contacto en K se mantiene, porque la simetría no ha cambiado.
+
+\conexiones
+Las bandas $\sigma$ proceden de los tres enlaces del plano, que se describen con orbitales híbridos $sp^2$. La versión en tres dimensiones de esos enlaces da lugar a los semiconductores de la parte siguiente.
+
+\preguntas
+\preg{¿Son fiables las bandas vacías más altas?}{No. A esas energías intervienen orbitales que no están en la base. El modelo es útil en las bandas ocupadas y en las próximas a $\eF$.}
+
+\anexo
+\ejer{1. Contacto en K.} \emph{Comprobar que $f=0$ en $\mathbf K=(\frac{4\pi}{3\sqrt3a},0)$.} Tenemos $\mathbf K\cdot\ba_1=-\frac{2\pi}3$ y $\mathbf K\cdot\ba_2=\frac{2\pi}3$. Entonces $f=t(1+\e^{2\pi\ii/3}+\e^{-2\pi\ii/3})=t(1-1)=0$.
+
+\ejer{2. Masa en el h-BN.} \emph{Hallar $m^*$ en K.} Con $|f|=\hbar v_Fq$ y $q$ pequeño, $\varepsilon_+\approx\frac\Delta2+\frac{(\hbar v_F)^2q^2}{\Delta}$. Comparando con $\hbar^2q^2/2m^*$, resulta $m^*=\Delta/2v_F^2$. Al abrirse el gap aparece una masa proporcional a él.
+
+\ejer{3. Llenado del grafeno dopado.} \emph{Hallar $\eF$ al añadir $0.01$ electrones por celda.} La integral de $A\varepsilon$ es $A\eF^2/2=0.01$, y $\eF=\sqrt{0.02/0.101}\approx0.45\eV$.
+\end{multicols}

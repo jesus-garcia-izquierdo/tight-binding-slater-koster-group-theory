@@ -157,7 +157,7 @@ def _cs_product(base: CharacterTable, name: str, irrep_names: dict[str, str] | N
     `irrep_names` / `class_names` translate the systematic labels (Gamma',
     Gamma'', "σh·g") into the standard Mulliken / Schoenflies names of the
     product group (e.g. A1'' of C4v x Cs is A2u of D4h, σh·C2 is the
-    inversion i). The translation tables are derived in the theory guide.
+    inversion i). The translation tables follow from the product structure of the groups.
     """
     irrep_names = irrep_names or {}
     class_names = class_names or {}
@@ -275,7 +275,7 @@ def table_Td() -> CharacterTable:
                            "T2": [3, 0, -1, -1, 1]}, classify)
 
 
-# Translation C_nv x C_s labels -> standard labels (derived in the guide, Sec. "D_nh").
+# Translation C_nv x C_s labels -> standard labels (parity under the horizontal mirror decides the label).
 # For D2h the reference direction defines x'; sigma_v contains x' and z.
 _D2H_IRREPS = {"A1'": "Ag", "A1''": "B1u", "A2'": "B1g", "A2''": "Au",
                "B1'": "B3u", "B1''": "B2g", "B2'": "B2u", "B2''": "B3g"}

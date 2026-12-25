@@ -1,0 +1,173 @@
+\parte{7}{Results: graphene and h-BN}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Honeycomb lattice: two atoms per cell}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.78cm,y=.78cm]
+\clip(-2.5,-1.75)rectangle(5.4,2.35);
+\foreach \i in {-3,...,3}\foreach \j in {-3,...,3}{\pgfmathsetmacro\X{1.732*(\j-\i)/2}\pgfmathsetmacro\Y{1.5*(\i+\j)}
+\draw[gris,line width=.7pt](\X,\Y)--++(0,-1);\draw[gris,line width=.7pt](\X,\Y)--++(.866,.5);\draw[gris,line width=.7pt](\X,\Y)--++(-.866,.5);}
+\foreach \i in {-3,...,3}\foreach \j in {-3,...,3}{\pgfmathsetmacro\X{1.732*(\j-\i)/2}\pgfmathsetmacro\Y{1.5*(\i+\j)}\fill[cdem](\X,\Y)circle(3pt);\fill[cofe](\X,\Y-1)circle(3pt);}
+\draw[->,cing,line width=1.3pt](0,0)--(-.866,1.5)node[left]{$\ba_1$};\draw[->,cing,line width=1.3pt](0,0)--(.866,1.5)node[right]{$\ba_2$};
+\node[fill=white,inner sep=1pt,text=cdem] at (.32,-.12){\textbf A};\node[fill=white,inner sep=1pt,text=cofe] at (.32,-1.05){\textbf B};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Each \ocu{A} has three neighbors \vac{B}, and each \vac{B} three \ocu{A}.
+\end{blq}\vfill
+\begin{blq}{2}{Honeycomb lattice: distribution of the electrons}
+Carbon has 4 valence electrons.\\
+\textbf{3 in $\sigma$ bonds}, with $s,p_x,p_y$, within the plane. They are strong.\\
+\textbf{1 in the $p_z$ orbital}, perpendicular to the plane. It forms the $\pi$ bands, close to $\eF$.
+\end{blq}\vfill
+\begin{blq}{3}{$\pi$ bands of graphene: construction}
+\[H(\bk)=\begin{pmatrix}0&f(\bk)\\f^*(\bk)&0\end{pmatrix}\quad f=t\,(1+\e^{-\ii\bk\cdot\ba_1}+\e^{-\ii\bk\cdot\ba_2})\]
+The three terms are the three neighbors.\par\centering\fm{\varepsilon_\pm(\bk)=\pm|f(\bk)|}
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{$\pi$ bands of graphene: sum of phases}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.95cm,y=.95cm]
+\draw[->,cdem,line width=1.2pt](0,0)--(.8,0);\draw[->,cdem,line width=1.2pt](.8,0)--(1.6,0);\draw[->,cdem,line width=1.2pt](1.6,0)--(2.4,0);
+\node[below] at (1.2,-.1){$\Gamma$: $|f|=3|t|$};
+\begin{scope}[shift={(3.4,-.1)}]\draw[->,cdem,line width=1.2pt](0,0)--(.8,0);\draw[->,cdem,line width=1.2pt](.8,0)--(1.6,0);\draw[->,cofe,line width=1.2pt](1.6,.1)--(.8,.1);\node[below] at (.8,0){M: $|f|=|t|$};\end{scope}
+\begin{scope}[shift={(6.1,-.1)}]\draw[->,cdem,line width=1.2pt](0,0)--(.8,0);\draw[->,cdem,line width=1.2pt](.8,0)--++(120:.8);\draw[->,cdem,line width=1.2pt](60:.8)--(0,0);\node[below] at (.4,0){K: $f=0$};\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\grafesq[.88]{grafeno}
+At K the three phases form a closed triangle and the bands \smt{touch}. With 2 electrons per cell, $\eF$ passes exactly there.
+\end{blq}\vfill
+\begin{blq}{5}{Dirac cone: energy near K}
+\centering\fm{\varepsilon=\pm\hbar v_F|\bq|,\quad\hbar v_F=\tfrac32|t|a}\par\raggedright\vspace{2pt}
+$v_F=8.7\times10^5$ m/s, the same for all low energies. There is no effective mass, because the band is a straight line and not a parabola.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Boron nitride: appearance of the gap}
+\grafesq[.9]{hbn}
+\centering\fm{\varepsilon_\pm=\pm\sqrt{(\Delta/2)^2+|f(\bk)|^2}}\par\raggedright\vspace{1pt}
+A is boron and B is nitrogen. At K, $f=0$ and $E_g=\Delta$ remains.
+\end{blq}\vfill
+\begin{blq}{7}{Graphene and boron nitride: comparison}
+\centering\renewcommand\arraystretch{1.2}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&graphene&h-BN\\\hline
+sites A and B&equal&different\\
+group of K&$D_{3h}$&$C_{3h}$\\
+states at K&\smt{doublet $E''$}&two singles\\
+gap&0&$\Delta$\\
+type&semimetal&insulator\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{8}{$\sigma$ bands of graphene: origin of the stiffness}
+The $s,p_x,p_y$ orbitals form the bonds of the plane. Their bands lie about 3 eV or more from $\eF$ at $\Gamma$. They do not conduct, but they hold the sheet together.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{panal}{Honeycomb lattice}
+\definicion
+The \key{honeycomb lattice} is the arrangement of atoms at the vertices of hexagons that fill the plane. It is the structure of graphene, a single layer of carbon, and of hexagonal boron nitride.
+
+\elementos{Sublattices A and B}
+It is a triangular lattice with two atoms per cell, located at $\bt_A=0$ and $\bt_B=(0,-a)$. The distance between neighbors is $a=1.42\AAA$ in graphene. The primitive vectors are
+\begin{equation}\ba_1=a\left(-\tfrac{\sqrt3}2,\tfrac32\right),\qquad\ba_2=a\left(\tfrac{\sqrt3}2,\tfrac32\right).\end{equation}
+The A atoms form one sublattice and the B atoms another. The three neighbors of an atom always belong to the opposite sublattice.
+
+\propiedades{In-plane orbitals and perpendicular orbital}
+The $s$, $p_x$ and $p_y$ orbitals of carbon lie in the plane and form three $\sigma$ bonds at $120^\circ$. The $p_z$ orbital is perpendicular and forms $\pi$ bonds with its neighbors. Because of the reflection in the plane they do not mix \ver{wigner}. Of the four valence electrons, three occupy the $\sigma$ bonds and one the $p_z$.
+
+\conexiones
+It is the example of a lattice with a basis from \verc{cristal}. The states close to $\eF$ are those of $p_z$, so we start with a single orbital per atom.
+
+\preguntas
+\preg{Why can one atom per cell not be used?}{Because the vector joining A and B is not a translation of the lattice. Applied twice it does not lead to an atom, but to the center of a hexagon.}
+
+\concepto{grafeno}{Pi bands of graphene}
+\definicion
+The \key{$\pi$ bands of graphene} are the two bands formed by the $p_z$ orbitals of the A and B atoms. One combination is bonding and the other antibonding, as in a two-atom molecule, with a hopping that now depends on $\bk$.
+
+\elementos{Effective hopping}
+An A atom has three B neighbors. One is in the same cell and the others in the cells $-\ba_1$ and $-\ba_2$. Adding one term per neighbor with \eqref{eq:htb}, all three with the same hopping $t=V_{pp\pi}=-2.7\eV$, gives
+\begin{equation}f(\bk)=t\left(1+\e^{-\ii\bk\cdot\ba_1}+\e^{-\ii\bk\cdot\ba_2}\right).\end{equation}
+The atoms are equal and the on-site energy is taken as zero. The matrix is that of \eqref{eq:dos2} with $f$ instead of $t$.
+\begin{formula}{Pi bands of graphene}
+\begin{equation}\begin{aligned}&\varepsilon_\pm=\pm|f(\bk)|=\\&\pm|t|\sqrt{3+2\cos\sqrt3k_xa+4\cos\tfrac{\sqrt3k_xa}2\cos\tfrac{3k_ya}2}\end{aligned}\label{eq:grafeno}\end{equation}
+\end{formula}
+
+\propiedades{Values at the special points}
+\graf{grafeno}{$\pi$ bands of graphene. The occupied one in blue and the empty one in red.}
+At $\Gamma$ the three phases are 1 and $|f|=3|t|=8.1\eV$. At M one of them is opposite to the other two and $|f|=|t|=2.7\eV$. At K the phases are $1$, $\e^{2\pi\ii/3}$ and $\e^{-2\pi\ii/3}$, which add up to zero. The two bands have the same energy.
+
+There are two $p_z$ electrons per cell and they fill the lower band. The Fermi level is at $\varepsilon=0$, where the bands touch. Graphene is a \key{semimetal}.
+
+\conexiones
+The contact at K was required. The character calculation of \verc{grupok} gave the irrep $E''$, of dimension two, without knowing $t$. The numerical result confirms it. The shape of the bands near that point deserves its own study.
+
+\preguntas
+\preg{What happens if hoppings to second neighbors are added?}{They connect A with A and B with B equally. They add the same term to both diagonal elements and shift both bands. The energy of the contact changes, but no gap opens.}
+
+\concepto{dirac}{Dirac cone}
+\definicion
+A \key{Dirac cone} is a region where two bands touch at a point and their energy grows linearly with the distance from it. In graphene there are two different ones, at K and at K$'$.
+
+\elementos{Expansion around K}
+We write $\bk=\mathbf K+\bq$ with small $\bq$. The zeroth-order term vanishes because $f(\mathbf K)=0$. The first non-zero one is linear, and its modulus does not depend on the direction
+\begin{formula}{Energy near the Dirac point}
+\begin{equation}\varepsilon_\pm(\bq)=\pm\hbar v_F|\bq|,\qquad\hbar v_F=\frac32|t|a\label{eq:dirac}\end{equation}
+\end{formula}
+With $t=-2.7\eV$, $\hbar v_F=5.75\eV\AAA$ and $v_F=8.7\times10^5$ m/s, about 340 times smaller than the speed of light. The measured value is about $10^6$ m/s.
+
+\propiedades{Density of states and heat capacity}
+The states with energy below $|\varepsilon|$ fill a circle of radius $|\varepsilon|/\hbar v_F$. Its area grows as $\varepsilon^2$ and the density of states, which is its derivative, as $|\varepsilon|$. Per cell and with the two spins and the two cones
+\begin{equation}\rho_1(\varepsilon)=A|\varepsilon|,\qquad A=\frac{4\sqrt3}{3\pi t^2}=0.101\eV^{-2}.\end{equation}
+\graf{grafeno_dos}{Density of states. It vanishes at $\eF$ and has van Hove peaks at $\pm|t|$, coming from the M points.}
+Since $\rho_1(\eF)=0$, formula \eqref{eq:som} would give zero heat capacity. The estimate of \verc{cv} is easily adapted. The states in a range $\kB T$ take part, which are of the order of $A(\kB T)^2$, and each electron gains $\kB T$. The energy grows as $T^3$ and $c_V$ as $T^2$. The exact integral gives $c_V=9\zeta(3)A\kB^3T^2$, with $\zeta(3)=1.202$.
+\graf{grafeno_cv}{Electronic heat capacity of graphene. The cone formula and the sum over the whole band differ by less than 2\porc\ up to 1500 K.}
+
+\conexiones
+It contrasts with the parabola of \verc{metals}, where the velocity vanishes at the bottom of the band. Here it is constant. It remains to see what happens if atoms A and B are no longer equal.
+
+\preguntas
+\preg{What does it mean that the electrons ``have no mass''?}{That their energy depends on $|\bq|$ like that of a photon and not like that of a free particle, $q^2$. The mass of the electron in vacuum has not changed.}
+
+\concepto{hbn}{Hexagonal boron nitride}
+\definicion
+\key{Hexagonal boron nitride}, h-BN, is a layered crystal with the same honeycomb lattice as graphene, in which the A positions are occupied by boron and the B positions by nitrogen. It also has the same number of electrons per cell. It is the right case to isolate the effect of symmetry.
+
+\elementos{Different on-site energies}
+Nitrogen attracts the electrons more and its $p_z$ orbital has lower energy. The origin is taken at the midpoint and the difference is called $\Delta$
+\begin{equation}H(\bk)=\begin{pmatrix}\Delta/2&f(\bk)\\f^*(\bk)&-\Delta/2\end{pmatrix}.\end{equation}
+This is the matrix of two different atoms \eqref{eq:dosdist}, with solution $\varepsilon_\pm=\pm\sqrt{(\Delta/2)^2+|f|^2}$.
+
+\propiedades{Gap and charge distribution}
+\graf{hbn}{Bands of h-BN with $\Delta=4.6$ and $t=-2.7\eV$. Dashed, the same model with $\Delta=0$.}
+The square root is minimal where $f=0$, that is, at K. The gap is $E_g=\Delta=4.6\eV$. The two electrons fill the lower band and the system is an \key{insulator}.
+
+At K, where the two sites are disconnected, the occupied state is entirely on nitrogen and the empty one on boron. At $\Gamma$ the occupied one has 64\porc\ on nitrogen. The charge shifts towards nitrogen and the bond is partly ionic.
+
+\ejemplo{Symmetry argument}
+When A is distinguished from B, the operations that exchange them disappear, and the group of K goes from $D_{3h}$ to $C_{3h}$. The phases $\e^{\pm2\pi\ii/3}$ acquired by the two sublattices now correspond to two irreps of dimension one. Nothing requires them to have the same energy.
+
+\conexiones
+It is the counterpart of \verc{grafeno}, and the same mechanism as in \verc{dimerizada}, where the gap appeared when a translation was lost. The comparison with experiment is discussed in \verc{comparacion}.
+
+\preguntas
+\preg{Has the value of $4.6\eV$ been deduced?}{No. $\Delta$ is an input of the model. What is deduced is that the gap is at K and that it equals the difference between the on-site energies.}
+
+\concepto{sigmapi}{Sigma bands of graphene}
+\definicion
+The \key{$\sigma$ bands of graphene} are those formed by the $s$, $p_x$ and $p_y$ orbitals, contained in the plane. They complete the description and allow us to check that it was correct to study the $p_z$ orbitals separately.
+
+\elementos{Eight orbitals and overlap}
+There are four orbitals per atom and eight per cell. The hoppings are obtained with \eqref{eq:sk} for three bonds at $120^\circ$, and the overlap of \verc{noorto} is included. The reflection in the plane separates the matrix into a $6\times6$ $\sigma$ block and a $2\times2$ $\pi$ block.
+
+\propiedades{Occupation and asymmetry}
+\graf{sigma_pi}{Bands of graphene with $s$ and $p$ orbitals, including the overlap. The $\sigma$ and $\pi$ bands cross without mixing.}
+The eight electrons per cell occupy four bands, three $\sigma$ and one $\pi$. At $\Gamma$ the last occupied $\sigma$ band is $2.9\eV$ below the Fermi level and the first empty one $3.1\eV$ above. At low energies only the $\pi$ bands remain.
+
+The overlap breaks the symmetry between the two $\pi$ bands. At $\Gamma$ one reaches $-6.6\eV$ and the other $14.8\eV$, as \eqref{eq:nosim} indicates. The contact at K is maintained, because the symmetry has not changed.
+
+\conexiones
+The $\sigma$ bands come from the three bonds of the plane, which are described with $sp^2$ hybrid orbitals. The three-dimensional version of those bonds gives rise to the semiconductors of the next part.
+
+\preguntas
+\preg{Are the highest empty bands reliable?}{No. At those energies orbitals that are not in the basis take part. The model is useful for the occupied bands and for those close to $\eF$.}
+
+\anexo
+\ejer{1. Contact at K.} \emph{Check that $f=0$ at $\mathbf K=(\frac{4\pi}{3\sqrt3a},0)$.} We have $\mathbf K\cdot\ba_1=-\frac{2\pi}3$ and $\mathbf K\cdot\ba_2=\frac{2\pi}3$. Then $f=t(1+\e^{2\pi\ii/3}+\e^{-2\pi\ii/3})=t(1-1)=0$.
+
+\ejer{2. Mass in h-BN.} \emph{Find $m^*$ at K.} With $|f|=\hbar v_Fq$ and small $q$, $\varepsilon_+\approx\frac\Delta2+\frac{(\hbar v_F)^2q^2}{\Delta}$. Comparing with $\hbar^2q^2/2m^*$ gives $m^*=\Delta/2v_F^2$. When the gap opens, a mass proportional to it appears.
+
+\ejer{3. Filling of doped graphene.} \emph{Find $\eF$ when $0.01$ electrons per cell are added.} The integral of $A\varepsilon$ is $A\eF^2/2=0.01$, and $\eF=\sqrt{0.02/0.101}\approx0.45\eV$.
+\end{multicols}

@@ -1,0 +1,215 @@
+\parte{2}{Electron in a crystal}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Crystal: lattice and basis}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \i in {0,...,4}\foreach \j in {0,...,2}{\fill[cing](\i,\j)circle(1.6pt);}
+\draw[->,cing,line width=1pt](0,0)--(1,0)node[below,midway,inner sep=1.5pt]{$\ba_1$};\draw[->,cing,line width=1pt](0,0)--(0,1)node[left,midway,inner sep=1.5pt]{$\ba_2$};
+\node at (5,1){$+$};\fill[cdem](5.8,1)circle(3pt);\fill[cofe](6.2,1.35)circle(2.2pt);\node at (7,1){$=$};
+\foreach \i in {0,...,4}\foreach \j in {0,...,2}{\fill[cdem](7.7+\i,\j)circle(3pt);\fill[cofe](8.1+\i,\j+.35)circle(2.2pt);}
+\node[below] at (2,-.35){\cri{Bravais lattice}};\node[below] at (6,.6){basis};\node[below] at (9.8,-.35){crystal};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+The lattice vectors are $\bR=n_1\ba_1+n_2\ba_2+n_3\ba_3$, with integer $n_i$.
+\end{blq}\vfill
+\begin{blq}{2}{Periodic potential: consequence}
+\[V(\br+\bR)=V(\br)\ \Rightarrow\ [\hat h,\hat T_{\bR}]=0\]
+The Hamiltonian does not distinguish one cell from another. It therefore commutes with the \smt{translations}, and the two operators share eigenstates.
+\end{blq}\vfill
+\begin{blq}{3}{Bloch's theorem: statement}
+\centering\fm{\psi_{n\bk}(\br)=\e^{\ii\bk\cdot\br}\,u_{n\bk}(\br)}\par\vspace{2pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.62cm,y=.55cm]
+\draw[gris!60,line width=.5pt](0,0)--(12,0);
+\foreach \i in {0,...,12}\fill[cing](\i,0)circle(1.6pt);
+\draw[gris,densely dashed,line width=.7pt,domain=0:12,samples=80] plot(\x,{1.25*cos(\x*30)});
+\draw[cdem,line width=1pt,domain=0:12,samples=260] plot(\x,{1.25*cos(\x*30)*(.45+.55*cos(\x*360))});
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\textcolor{gris}{\textbf{Phase}} $\e^{\ii\bk\cdot\br}$, which varies from cell to cell, times a \ocu{periodic part} $u$, equal in all of them.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Bloch's theorem: meaning of $\bk$}
+Between one cell and another the state only changes by a phase,
+\[\psi_{\bk}(\br+\bR)=\e^{\ii\bk\cdot\bR}\,\psi_{\bk}(\br).\]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\ \ }l@{}}
+$k=0$&all cells in phase: $+\,+\,+\,+\,+\,+$\\
+$k=\pi/a$&neighboring cells opposed: $+\,-\,+\,-\,+\,-$\\
+\end{tabular}\end{adjustbox}\\
+The density $|\psi_\bk|^2$ is the same in every cell. The electron is \textbf{extended} over the whole crystal.
+\end{blq}\vfill
+\begin{blq}{5}{Brillouin zone: square and hexagonal lattices}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[pc,fill=pc!8,line width=1pt](-1,-1)rectangle(1,1);
+\fill(0,0)circle(1.4pt)node[below left,inner sep=1pt]{$\Gamma$};\fill(1,0)circle(1.4pt)node[right]{X};\fill(1,1)circle(1.4pt)node[right]{M};
+\draw[cest,line width=1.1pt](0,0)--(1,0)--(1,1)--cycle;\node[below] at (0,-1){side $2\pi/a$};
+\begin{scope}[shift={(4.3,0)}]
+\draw[pc,fill=pc!8,line width=1pt](0:1.15)\foreach \a in {60,120,...,300}{--(\a:1.15)}--cycle;
+\fill(0,0)circle(1.4pt)node[below left,inner sep=1pt]{$\Gamma$};\fill(0:1.15)circle(1.4pt)node[right]{K};\fill(60:1.15)circle(1.4pt)node[right]{K$'$};\fill(30:.996)circle(1.4pt)node[right]{M};
+\draw[cest,line width=1.1pt](0,0)--(0:1.15)--(30:.996)--cycle;
+\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+$\bk$ and $\bk+\bG$ are the same state, with $\e^{\ii\bG\cdot\bR}=1$. One cell of $\bk$ space is enough. The bands are drawn along the \smt{purple path}.
+\end{blq}\vfill
+\begin{blq}{6}{Number of states: counting}
+\centering\fm{\text{number of }\bk=\text{number of cells}}\par\raggedright\vspace{2pt}
+Each band holds \textbf{2 electrons per cell}, one per spin.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{7}{Energy band: definition}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1.15cm,y=.62cm]
+\draw[eje](-2.2,-1.5)--(2.4,-1.5)node[below]{$k$};\draw[eje](-2.2,-1.5)--(-2.2,3.5)node[left]{$\varepsilon$};
+\draw[cur,cdem,domain=-2:2,samples=60]plot(\x,{-.95*cos(\x*90)*.45-.6});
+\draw[cur,cofe,domain=-2:2,samples=60]plot(\x,{.95*cos(\x*90)*.9+2.1});
+\fill[cpre!18](-2,-.12)rectangle(2,1.2);\node[text=cpre] at (0,.54){\textbf{gap}: no states};
+\node[text=cdem,right] at (2,-.3){$n=1$};\node[text=cofe,right] at (2,1.4){$n=2$};
+\node[below] at (-2,-1.5){\scriptsize$-\pi/a$};\node[below] at (2,-1.5){\scriptsize$\pi/a$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Each $\bk$ has a list of energies $\varepsilon_1(\bk),\varepsilon_2(\bk),\dots$ As $\bk$ varies, each one traces a \key{band}.
+\end{blq}\vfill
+\begin{blq}{8}{Energy band: velocity and effective mass}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\ \ }l@{}}
+\key{Slope}&$v=\dfrac1\hbar\dfrac{\dd\varepsilon}{\dd k}$\quad electron velocity\\[6pt]
+\key{Curvature}&$\dfrac1{m^*}=\dfrac1{\hbar^2}\dfrac{\dd^2\varepsilon}{\dd k^2}$\quad inverse of the mass\\
+\end{tabular}\end{adjustbox}\\[2pt]
+Flat band: slow, heavy electron. Steep band: fast electron.
+\end{blq}\vfill
+\begin{blq}{9}{One-electron problem: reduction}
+Without periodicity $\hat h$ must be solved in the whole solid, with $10^{23}$ atoms.\\With periodicity it is enough to solve it \textbf{in one cell}, once for each $\bk$.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{cristal}{Crystal}
+\definicion
+A \key{crystal} is a solid formed by the periodic repetition of one group of atoms. The repetition is what makes the problem of an electron in the potential of $10^{23}$ ions tractable, because all cells are equivalent.
+
+\elementos{Bravais lattice and basis}
+The \cri{Bravais lattice} is the set of points
+\begin{equation}\bR=n_1\ba_1+n_2\ba_2+n_3\ba_3,\qquad n_i\ \text{integers},\end{equation}
+where the \key{primitive vectors} $\ba_i$ generate the whole lattice. The \key{basis} is the group of atoms placed at each point, at positions $\bt_i$ relative to it. Any atom is at $\bR+\bt_i$. The \key{primitive cell} is the region that, repeated by all the $\bR$, fills space without gaps and contains a single basis.
+
+\ejemplo{Honeycomb lattice}
+The atoms of graphene form hexagons, but the vertices of the honeycomb are not a Bravais lattice. One atom has a neighbor above it and the next one has it below, so their surroundings are not equal by translation. It is described with a triangular lattice and a basis of two atoms, A and B.
+
+\propiedades{Periodicity of the potential}
+The ions occupy periodic positions and the mean electron density adopts the same periodicity. The effective potential \eqref{eq:heff} then satisfies
+\begin{equation}V(\br+\bR)=V(\br)\quad\text{for all }\bR.\label{eq:vper}\end{equation}
+
+\conexiones
+This is the only information about the crystal used in this part. What matters is not the value of $V$, which comes from \verc{campomedio}, but its symmetry. To exploit it we need an operator that translates functions.
+
+\preguntas
+\preg{Do perfect crystals exist?}{No. There are surfaces, defects and vibrations. The perfect crystal is the starting point, and the rest is added as a correction.}
+
+\concepto{traslacion}{Translation operator}
+\definicion
+The \key{translation operator} $\hat T_\bR$ shifts a function by a lattice vector
+\begin{equation}\hat T_\bR f(\br)=f(\br-\bR).\end{equation}
+It allows us to express ``all cells are equal'' as a relation between operators, which is the form in which quantum mechanics uses symmetries.
+
+\elementos{Composition}
+Translating twice is equivalent to translating by the sum, $\hat T_{\bR}\hat T_{\bR'}=\hat T_{\bR+\bR'}$, and the order does not matter. All translations commute with each other. They also preserve the norm, because shifting a function does not change its integral.
+
+\propiedades{Commutation with the Hamiltonian and eigenvalues}
+The kinetic energy contains only derivatives, which do not change under a shift, and the potential is periodic by \eqref{eq:vper}. Therefore
+\begin{equation}[\hat h,\hat T_\bR]=0.\end{equation}
+Two operators that commute have a common basis of eigenstates. States of definite energy can be sought among those with definite translation.
+
+The eigenvalues of $\hat T_\bR$ are almost determined. As the norm is preserved, they are numbers of modulus one, $\e^{-\ii\theta(\bR)}$. As translations compose by adding vectors, the phases also add, $\theta(\bR+\bR')=\theta(\bR)+\theta(\bR')$. The only possibility is a linear phase, $\theta(\bR)=\bk\cdot\bR$, with $\bk$ a vector.
+
+\conexiones
+The vector $\bk$ has appeared as the label of the translation eigenvalue. Bloch's theorem is written with it.
+
+\preguntas
+\preg{Is $\hbar\bk$ the momentum of the electron?}{No. Momentum is conserved when the system is invariant under any shift. Here it is invariant only under the $\bR$. That is why $\hbar\bk$ is called \key{crystal momentum}.}
+
+\concepto{bloch}{Bloch's theorem}
+\definicion
+\key{Bloch's theorem} states that the states of an electron in a periodic potential can be chosen so that, from one cell to another, they only change by a phase.
+
+\begin{formula}{Bloch's theorem}
+\begin{equation}\psi_{n\bk}(\br+\bR)=\e^{\ii\bk\cdot\bR}\psi_{n\bk}(\br)\ \Leftrightarrow\ \psi_{n\bk}=\e^{\ii\bk\cdot\br}u_{n\bk}(\br)\label{eq:bloch}\end{equation}
+with $u_{n\bk}(\br+\bR)=u_{n\bk}(\br)$.
+\end{formula}
+
+\elementos{Phase and periodic function}
+The first form is the eigenstate condition for $\hat T_\bR$. The second is obtained by defining $u=\e^{-\ii\bk\cdot\br}\psi$. When it is translated, the phases $\e^{-\ii\bk\cdot\bR}$ and $\e^{\ii\bk\cdot\bR}$ cancel, and $u$ is periodic. The index $n$ distinguishes the different solutions with the same $\bk$.
+
+\ejemplo{Free electron}
+If $V=0$, the function $u$ is constant and $\psi$ is a plane wave. The crystal modulates that wave inside each cell.
+
+\propiedades{Extended states and equation in one cell}
+Since $|\e^{\ii\bk\cdot\bR}|=1$, the probability of finding the electron is the same in every cell. In a perfect crystal the electrons are not bound to one atom.
+
+When \eqref{eq:bloch} is inserted in the Schrödinger equation, the operator $\hat{\mathbf p}$ also acts on the phase and adds $\hbar\bk$,
+\begin{equation}\left[\frac{(\hat{\mathbf p}+\hbar\bk)^2}{2m}+V(\br)\right]u_{n\bk}=\varepsilon_n(\bk)\,u_{n\bk}.\label{eq:hk}\end{equation}
+The bracket is the \key{Bloch Hamiltonian} $\hat h(\bk)$. The unknown $u$ is periodic, so it is enough to solve the equation in one cell.
+
+\conexiones
+A problem in the whole solid has become one problem for each $\bk$. We need to know which values of $\bk$ give different states \ver{brillouin} and how many there are \ver{bvk}.
+
+\preguntas
+\preg{If the ions do not slow the electron down, why is there resistance?}{Because a real crystal is not perfect. What scatters the electrons are vibrations, impurities and defects, not the periodic lattice.}
+
+\concepto{brillouin}{Brillouin zone}
+\definicion
+The \key{first Brillouin zone} is the set of vectors $\bk$ closest to the origin that contains each state only once. It arises because different values of $\bk$ can give the same phases at all the lattice points.
+
+\elementos{Reciprocal lattice}
+If $\e^{\ii\bG\cdot\bR}=1$ for every $\bR$, the vectors $\bk$ and $\bk+\bG$ give the same translation eigenvalue and describe the same states. The $\bG$ that satisfy this form the \cri{reciprocal lattice}. They are generated by vectors $\bb_j$ defined by
+\begin{equation}\ba_i\cdot\bb_j=2\pi\,\delta_{ij},\qquad\bG=m_1\bb_1+m_2\bb_2+m_3\bb_3.\end{equation}
+The Brillouin zone contains the points closer to $\bG=0$ than to any other $\bG$.
+
+\ejemplo{Chain of atoms}
+With spacing $a$, the reciprocal vectors are multiples of $2\pi/a$ and the zone is $-\pi/a<k\leq\pi/a$. A state with $k=2\pi/a$ has the same phase on every atom and coincides with that of $k=0$.
+
+\propiedades{High-symmetry points}
+Some points remain fixed, up to a $\bG$, under rotations or reflections of the crystal. They are denoted by letters. $\Gamma$ is always $\bk=0$. In the square lattice, X is the center of a side and M the corner. In the hexagonal one, M is the center of a side and K, K$'$ are the corners. The maxima, minima and contacts between bands are usually located there, and that is why bands are drawn along the lines that join them.
+
+\conexiones
+The equivalence of $\bk$ and $\bk+\bG$ completes the theorem \ver{bloch}. The symmetry of the special points is studied in \verc{grupok}. To count states we still have to consider that the crystal is finite.
+
+\preguntas
+\preg{How is a band plot $\Gamma$, X, M, $\Gamma$ read?}{The horizontal axis is the distance traveled in $\bk$ space along that path. It is not a single direction, and that is why there are corners at the letters.}
+
+\concepto{bvk}{Born-von Kármán conditions}
+\definicion
+The \key{Born-von Kármán conditions} consist in assuming that the crystal closes on itself, so that after $N_i$ cells in the direction $\ba_i$ one returns to the starting point. They remove the edges, which affect a negligible fraction of the atoms of a macroscopic sample.
+
+\elementos{Allowed values of k}
+The condition $\psi(\br+N_i\ba_i)=\psi(\br)$ requires, by \eqref{eq:bloch}, that $\e^{\ii N_i\bk\cdot\ba_i}=1$. The allowed values are
+\begin{equation}\bk=\frac{m_1}{N_1}\bb_1+\frac{m_2}{N_2}\bb_2+\frac{m_3}{N_3}\bb_3,\qquad m_i=0,\dots,N_i-1.\end{equation}
+
+\propiedades{Counting states}
+There are $N_1N_2N_3$ values of $\bk$ in the zone, as many as cells in the crystal. With the two spins
+\begin{formula}{Capacity of a band}
+\begin{equation}\text{one full band}=2\ \text{electrons per cell}\label{eq:cap}\end{equation}
+\end{formula}
+In a macroscopic crystal the values are so close together that $\bk$ is treated as continuous, and the sums become integrals.
+
+\conexiones
+The simulations use this same mesh with a few hundred points per direction. Relation \eqref{eq:cap} later decides whether a solid conducts \ver{clasificacion}.
+
+\preguntas
+\preg{Does the result change if the crystal has edges?}{The levels of the interior do not change appreciably. States specific to the surface may appear, which this model does not describe.}
+
+\concepto{banda}{Energy band}
+\definicion
+An \key{energy band} is the function $\varepsilon_n(\bk)$ that gives the energy of state $n$ for each $\bk$ of the Brillouin zone. For each $\bk$ equation \eqref{eq:hk} has a discrete list of energies. As $\hat h(\bk)$ varies continuously, each energy of the list traces a curve.
+
+\elementos{Width, gap, velocity and mass}
+The \key{bandwidth} $W$ is the difference between its maximum and its minimum. A \fer{gap} is an energy range without any state. The gap is \key{direct} if the maximum of one band and the minimum of the next are at the same $\bk$, and \key{indirect} otherwise.
+
+\propiedades{Motion of the electron}
+A packet formed with states close to $\bk$ moves with the group velocity $\mathbf v=\frac1\hbar\nabla_\bk\varepsilon$. Near a minimum at $k_0$, the Taylor expansion has no linear term
+\begin{equation}\varepsilon(k)\approx\varepsilon(k_0)+\frac{\hbar^2(k-k_0)^2}{2m^*},\qquad\frac1{m^*}=\frac1{\hbar^2}\frac{\dd^2\varepsilon}{\dd k^2}.\label{eq:masa}\end{equation}
+This is the energy of a free particle with another mass, the \key{effective mass}. The whole influence of the ions is contained in $m^*$. At a maximum the curvature is negative and so is $m^*$.
+
+\conexiones
+The bands are the levels $\varepsilon_n$ of \verc{nointer} for a crystal. Following the same procedure, the next step is to fill them with electrons.
+
+\preguntas
+\preg{What does a narrow band indicate?}{That the energy hardly depends on $\bk$. The electron gains little energy by spreading out, moves slowly and resembles an atomic level.}
+
+\anexo
+\ejer{1. Hexagonal reciprocal lattice.} \emph{For $\ba_1=a(-\frac{\sqrt3}2,\frac32)$ and $\ba_2=a(\frac{\sqrt3}2,\frac32)$, find $\bb_1$ and $\bb_2$.} With $\bb_1=(x,y)$ we require $\ba_1\cdot\bb_1=2\pi$ and $\ba_2\cdot\bb_1=0$. The second gives $y=-x/\sqrt3$, and the first $x=-\frac{2\pi}{\sqrt3a}$. The result is $\bb_1=\frac{2\pi}{3a}(-\sqrt3,1)$ and, by symmetry, $\bb_2=\frac{2\pi}{3a}(\sqrt3,1)$.
+
+\ejer{2. Effective mass.} \emph{A band is $\varepsilon=-2|t|\cos ka$ with $|t|=1\eV$ and $a=3\AAA$. Find $m^*$ at $k=0$.} The second derivative is $2|t|a^2=18\eV\AAA^2$. As $\hbar^2/m=7.62\eV\AAA^2$, we obtain $m^*/m=7.62/18=0.42$.
+
+\ejer{3. Phase between cells.} \emph{What sign does $\psi$ have on consecutive atoms if $k=\pi/2a$?} The phase is $\e^{\ii\pi n/2}$, that is $1,\ii,-1,-\ii,1$. The period is four atoms.
+\end{multicols}

@@ -1,5 +1,5 @@
 """
-Test-suite: every analytic result quoted in the theory guide is checked
+Test-suite: every analytic result quoted in the lecture notes is checked
 against the numerical machinery. Run with
 
     python -m pytest -q          (if pytest is installed)
@@ -308,6 +308,64 @@ class TestMaterials(unittest.TestCase):
         self.assertLess(np.max(np.abs(dos_gaussian(E, eg, 0.1, weights=W)
                                       + dos_gaussian(E, eg, 0.1, weights=1 - W) - tot)), 1e-12)
         self.assertAlmostEqual(np.trapezoid(tot, eg), 4.0, places=3)
+
+
+class TestLectureNotes(unittest.TestCase):
+    """Results quoted in documents_spanish/ and documents_english/."""
+
+    @staticmethod
+    def fock_hamiltonian(h):
+        """Many-electron matrix of sum_ij h_ij c_i^+ c_j in the full Fock space (Jordan-Wigner signs)."""
+        n = len(h)
+        dim = 2 ** n                                   # one bit per one-electron state
+        H, number = np.zeros((dim, dim)), np.array([bin(s).count("1") for s in range(dim)])
+        for s in range(dim):
+            for j in range(n):
+                if not s >> j & 1:
+                    continue                           # nothing to annihilate
+                s1, sign = s ^ (1 << j), (-1) ** bin(s & ((1 << j) - 1)).count("1")
+                for i in range(n):
+                    if s1 >> i & 1:
+                        continue                       # exclusion principle
+                    H[s1 | (1 << i), s] += h[i, j] * sign * (-1) ** bin(s1 & ((1 << i) - 1)).count("1")
+        return H, number
+
+    def test_non_interacting_electrons_are_a_sum_of_levels(self):
+        # Part 1: triangle with t = 1. The exact many-electron spectrum must equal the filled levels.
+        h1 = -(np.ones((3, 3)) - np.eye(3))
+        H, number = self.fock_hamiltonian(np.kron(np.eye(2), h1))        # two spins
+        for N, E0 in [(1, -2.0), (2, -4.0), (3, -3.0)]:
+            idx = np.flatnonzero(number == N)
+            E = np.linalg.eigvalsh(H[np.ix_(idx, idx)])
+            self.assertAlmostEqual(E[0], E0, places=10)
+            if N == 2:                                                   # first excited level: -t, 8 states
+                self.assertEqual(int(np.isclose(E, -1.0).sum()), 8)
+
+    def test_h2_plus_lcao(self):
+        # Part 4: minimum of the bonding curve, and no minimum in the diagonal term alone.
+        R = np.linspace(0.9, 8, 5000)
+        S = np.exp(-R) * (1 + R + R ** 2 / 3)
+        J, K = 27.2114 * np.exp(-2 * R) * (1 + 1 / R), 27.2114 * (S / R - np.exp(-R) * (1 + R))
+        E = (J + K) / (1 + S)
+        self.assertAlmostEqual(R[E.argmin()] * 0.529177, 1.32, delta=0.01)
+        self.assertAlmostEqual(-E.min(), 1.76, delta=0.01)
+        self.assertTrue(np.all(np.diff(J) < 0))
+
+    def test_reduction_of_s_and_p_orbitals_in_C4v(self):
+        # Part 5: characters (4, 2, 0, 2, 2) reduce to 2 A1 + E.
+        size, chi = np.array([1, 2, 1, 2, 2]), np.array([4, 2, 0, 2, 2])
+        irreps = {"A1": [1, 1, 1, 1, 1], "A2": [1, 1, 1, -1, -1], "B1": [1, -1, 1, 1, -1],
+                  "B2": [1, -1, 1, -1, 1], "E": [2, 0, -2, 0, 0]}
+        n = {k: int(size @ (np.array(v) * chi)) / 8 for k, v in irreps.items()}
+        self.assertEqual(n, {"A1": 2, "A2": 0, "B1": 0, "B2": 0, "E": 1})
+
+    def test_peierls_balance(self):
+        # Part 6: the electrons always gain by dimerising; K = 0.303 1/eV puts the minimum at 0.7 eV.
+        q = (np.arange(20000) + 0.5) / 20000 * np.pi
+        d = np.linspace(0, 1.2, 241)
+        Eel = np.array([-np.abs((-2.5 - x / 2) + (-2.5 + x / 2) * np.exp(1j * q)).mean() for x in d])
+        self.assertTrue(np.all(np.diff(Eel) < 0))
+        self.assertAlmostEqual(d[np.argmin(Eel + 0.303 * d ** 2 / 2)], 0.7, delta=0.011)
 
 
 if __name__ == "__main__":

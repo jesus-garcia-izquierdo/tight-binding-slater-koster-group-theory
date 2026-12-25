@@ -1,0 +1,29 @@
+% Compilar con XeLaTeX (en Overleaf: Menu > Compiler > XeLaTeX)
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=8mm,right=11mm,top=7mm,bottom=10mm,footskip=5mm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{Inter}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\semib{Inter-SemiBold}[Path=fonts/,Extension=.otf]
+\usepackage[spanish,es-noshorthands,es-noindentfirst,es-tabla]{babel}
+\decimalcomma
+\usepackage{multicol,xcolor,tikz,needspace,array,booktabs,fancyhdr,microtype,enumitem,eso-pic,colortbl,adjustbox,fancyvrb}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jesús García Izquierdo},pdftitle={Estructura electrónica de sólidos: de N electrones a los materiales}}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathmorphing,decorations.pathreplacing,calc,patterns,fit,shapes.geometric}
+\newcommand\asignatura{Estructura electrónica de sólidos}
+\input{estilo}
+\begin{document}
+\input{partes/p0_indice}
+\input{partes/p1_electrones}
+\input{partes/p2_cristal}
+\input{partes/p3_ocupacion}
+\input{partes/p4_tightbinding}
+\input{partes/p5_simetria}
+\input{partes/p6_cadenas_metales}
+\input{partes/p7_grafeno}
+\input{partes/p8_semiconductores_perovskitas}
+\end{document}

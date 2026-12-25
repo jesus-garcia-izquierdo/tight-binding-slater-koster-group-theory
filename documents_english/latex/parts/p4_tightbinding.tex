@@ -1,0 +1,217 @@
+\parte{4}{Tight-binding method}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-2.75);
+\begin{scope}[every node/.style={caja=pc,fill=pc!6,text width=5.55cm,minimum height=1.9cm,anchor=north west}]
+\node (a) at (0,-.4) {\key{1.} \key{Choose orbitals}\\the valence ones of each atom\\[2pt]$\phi_\alpha(\br-\bR-\bt_i)$};
+\node (b) at (7.2,-.4) {\key{2.} \key{Give energies and hoppings}\\computed or fitted\\[2pt]$\varepsilon_\alpha,\quad t_{ij}(\bR)$};
+\node (c) at (14.4,-.4) {\key{3.} \key{Add with phases}\\one small matrix for each $\bk$\\[2pt]$H_{ij}(\bk)=\sum_\bR\e^{\ii\bk\cdot\bR}t_{ij}(\bR)$};
+\node (d) at (21.6,-.4) {\key{4.} \key{Diagonalize and fill}\\bands and Fermi level\\[2pt]$H(\bk)\,C=\varepsilon(\bk)\,C$};
+\end{scope}
+\draw[fl=pc](a)--(b);\draw[fl=pc](b)--(c);\draw[fl=pc](c)--(d);
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{1}{Linear combination of atomic orbitals: idea}
+Close to each nucleus the electron behaves as in the isolated atom. The solution is sought as a sum of atomic orbitals, $\psi=\sum_ic_i\phi_i$.\\
+Solving a differential equation becomes \key{diagonalizing a matrix}.
+\end{blq}\vfill
+\begin{blq}{2}{Two-atom bond: levels}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[line width=1.2pt](0,0)--(1.2,0);\draw[line width=1.2pt](5.6,0)--(6.8,0);
+\draw[cdem,line width=1.4pt](2.8,-1.2)--(4,-1.2);\draw[cofe,line width=1.4pt](2.8,1.2)--(4,1.2);
+\foreach \y in {-1.2,1.2}{\draw[gui](1.2,0)--(2.8,\y);\draw[gui](5.6,0)--(4,\y);}
+\node[above] at (.6,0){atom A};\node[above] at (6.2,0){atom B};
+\node[text=cdem,below] at (3.4,-1.85){bonding, $\varepsilon_0-|t|$};\node[text=cofe,above] at (3.4,1.2){antibonding, $\varepsilon_0+|t|$};
+\draw[->,cdem,line width=1pt](3.2,-1.7)--(3.2,-.65);\draw[<-,cdem,line width=1pt](3.6,-1.75)--(3.6,-.7);
+\end{tikzpicture}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{3}{Hopping: definition}
+$t=\mel{\phi_A}{\hat h}{\phi_B}$ measures how easily an electron passes from one atom to another. It decays very quickly with distance. That is why it is enough to count the \cri{nearest neighbors}.
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.335}{%
+\begin{blq}{4}{Bloch sum: construction}
+\[\chi_{i\alpha,\bk}(\br)=\frac1{\sqrt{N_c}}\sum_\bR\e^{\ii\bk\cdot\bR}\,\phi_\alpha(\br-\bR-\bt_i)\]
+Each orbital is repeated in every cell with the Bloch phase. By construction it satisfies Bloch's theorem. There is \textbf{one per orbital in the cell}.
+\end{blq}\vfill
+\begin{blq}{5}{Tight-binding Hamiltonian: size}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+material&orbitals per cell&matrix\\\hline
+chain, sodium&1&$1\times1$\\
+graphene, h-BN ($p_z$)&2&$2\times2$\\
+square lattice $s,p$&4&$4\times4$\\
+perovskite ($d$)&5&$5\times5$\\
+silicon ($sp^3s^*$)&10&$10\times10$\\
+\end{tabular}\end{adjustbox}\par\raggedright
+Number of bands = number of orbitals per cell.
+\end{blq}\vfill
+\begin{blq}{6}{Tight-binding Hamiltonian: simplest case}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\foreach \i in {0,...,5}{\fill[cdem!30](\i,0)circle(2.4mm);\draw[cdem](\i,0)circle(2.4mm);}
+\foreach \i in {0,...,4}\draw[<->,tinta,line width=.7pt](\i+.27,0)--(\i+.73,0)node[midway,above,inner sep=1pt]{$t$};
+\end{tikzpicture}\end{adjustbox}\\[2pt]
+$H(k)=\varepsilon_0+t\,\e^{\ii ka}+t\,\e^{-\ii ka}$\quad\fm{\varepsilon(k)=\varepsilon_0+2t\cos ka}
+\end{blq}}\hfill
+\colesq[130]{\altoesq}{.325}{%
+\begin{blq}{7}{Slater-Koster integrals: types of bond}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,o/.style={fill=cdem!45,draw=cdem},v/.style={fill=cofe!40,draw=cofe}]
+\path[o](0,0)circle(.26);\path[o](1.1,0)circle(.26);\node at (.55,-.75){$V_{ss\sigma}$};
+\begin{scope}[shift={(2.2,0)}]\path[o](0,0)circle(.26);\path[v](.87,0)ellipse(.23 and .15);\path[o](1.33,0)ellipse(.23 and .15);\node at (.55,-.75){$V_{sp\sigma}$};\end{scope}
+\begin{scope}[shift={(4.6,0)}]\path[v](-.23,0)ellipse(.23 and .15);\path[o](.23,0)ellipse(.23 and .15);\path[v](.87,0)ellipse(.23 and .15);\path[o](1.33,0)ellipse(.23 and .15);\node at (.55,-.75){$V_{pp\sigma}$};\end{scope}
+\begin{scope}[shift={(6.9,0)}]\foreach \x in {0,.9}{\path[o](\x,.23)ellipse(.15 and .23);\path[v](\x,-.23)ellipse(.15 and .23);}\node at (.45,-.75){$V_{pp\pi}$};\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\ocu{Blue} and \vac{red}: opposite signs of the function. \key{$\sigma$}: lobes along the bond, large hopping. \key{$\pi$}: perpendicular lobes, smaller hopping.
+\end{blq}\vfill
+\begin{blq}{8}{Slater-Koster integrals: orientation}
+With direction cosines $(l,m,n)$ of the bond,
+\[\begin{aligned}\langle s|\hat h|p_x\rangle&=l\,V_{sp\sigma}\\\langle p_x|\hat h|p_x\rangle&=l^2V_{pp\sigma}+(1-l^2)V_{pp\pi}\\\langle p_x|\hat h|p_y\rangle&=lm\,(V_{pp\sigma}-V_{pp\pi})\end{aligned}\]
+Four numbers are enough for any geometry with $s$ and $p$ orbitals.
+\end{blq}\vfill
+\begin{blq}{9}{Non-orthogonal basis: effect}
+If $S=\braket{\phi_A}{\phi_B}\neq0$, the two levels do not separate equally.
+\[\varepsilon_\pm=\frac{\varepsilon_0\pm t}{1\pm S}\]
+The antibonding one goes up \textbf{more} than the bonding one goes down.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{lcao}{Linear combination of atomic orbitals}
+\definicion
+The \key{linear combination of atomic orbitals} is an approximation that writes the state of an electron in a molecule or in a solid as a sum of orbitals of the atoms that form it. It is justified because, close to a nucleus, the potential is very similar to that of the isolated atom.
+
+\elementos{Basis, Hamiltonian matrix and overlap}
+We choose $M$ orbitals $\phi_1,\dots,\phi_M$ and propose $\psi=\sum_jc_j\phi_j$. The coefficients $c_j$ are the new unknown. Inserting $\psi$ in $\hat h\psi=\varepsilon\psi$, multiplying by each $\phi_i^*$ and integrating gives
+\begin{equation}\sum_jH_{ij}c_j=\varepsilon\sum_jS_{ij}c_j,\label{eq:gen}\end{equation}
+with $H_{ij}=\mel{\phi_i}{\hat h}{\phi_j}$ and $S_{ij}=\braket{\phi_i}{\phi_j}$. The $H_{ii}$ are the \key{on-site energies}. The $H_{ij}$ between different atoms are the \key{hoppings}, denoted by $t$. The matrix $S$ is the \key{overlap}.
+
+If the orbitals are orthonormal, $S$ is the identity and \eqref{eq:gen} is an ordinary eigenvalue problem. This is assumed unless stated otherwise.
+
+\propiedades{Variational principle}
+The eigenvalues obtained are upper bounds of the exact ones, because a sum of a few orbitals cannot have less energy than the true ground state. Adding orbitals to the basis improves the result or leaves it unchanged.
+
+\conexiones
+This is the method to solve $\hat h\psi=\varepsilon\psi$, the equation to which \verc{nointer} led. The first example is the smallest possible one, with two orbitals.
+
+\preguntas
+\preg{How many levels are obtained?}{As many as orbitals are included. With few orbitals, only the levels close in energy to the chosen ones are described.}
+
+\concepto{enlace}{Two-atom bond}
+\definicion
+The \key{two-atom bond} is the lowering of energy that occurs when an electron can occupy two neighboring orbitals. It already contains the mechanism that forms the bands of a solid.
+
+\elementos{Two-by-two matrix}
+Two equal atoms contribute one orbital each, with energy $\varepsilon_0$ and hopping $t<0$. The solutions are the sum and the difference
+\begin{equation}\begin{pmatrix}\varepsilon_0&t\\t&\varepsilon_0\end{pmatrix}:\quad\varepsilon_{\pm}=\varepsilon_0\pm t,\quad\psi_\pm=\frac{\phi_A\pm\phi_B}{\sqrt2}.\label{eq:dos2}\end{equation}
+The sum, with energy $\varepsilon_0-|t|$, is the \ocu{bonding} orbital and accumulates density between the nuclei. The difference, with $\varepsilon_0+|t|$, is the \vac{antibonding} one and vanishes at the midpoint.
+
+\ejemplo{Different atoms}
+If the on-site energies are $\pm\Delta/2$, the levels are
+\begin{equation}\varepsilon_\pm=\pm\sqrt{(\Delta/2)^2+t^2}.\label{eq:dosdist}\end{equation}
+The lower state is concentrated on the atom of lower energy. If $\Delta\gg|t|$, the electron stays almost entirely on it and the bond is \key{ionic}. If $\Delta=0$, it is shared equally and the bond is \key{covalent}.
+
+\propiedades{Ionized hydrogen molecule}
+In H$_2^+$ the integrals are computed exactly. The diagonal term alone has no minimum. The energy is lowered by the hopping.
+\graf{h2plus}{Energy of H$_2^+$ with one $1s$ orbital on each proton, measured from the separated atoms. The minimum is at $1.32\,$Å with a binding energy of $1.76\eV$. The experiment gives $1.06\,$Å and $2.79\eV$.}
+The description is correct and the numbers fall short, because two orbitals are a very small basis.
+
+\conexiones
+The energy of the curve acts as the potential for the nuclei, as seen in \verc{bo}. Equation \eqref{eq:dosdist} reappears almost unchanged in graphene and in h-BN \ver{hbn}. To go from two atoms to a crystal we need a basis adapted to the periodicity.
+
+\preguntas
+\preg{Why is $t$ negative?}{Between the two nuclei the electron feels the attraction of both. If the orbitals have the same sign in that region, the integral of $\hat h$ is negative. Between $p$ orbitals the sign depends on how they are oriented.}
+
+\concepto{sumabloch}{Bloch sum}
+\definicion
+A \key{Bloch sum} is the combination of one orbital repeated in all the cells of the crystal, with the phases required by Bloch's theorem
+\begin{equation}\chi_{i\alpha,\bk}(\br)=\frac1{\sqrt{N_c}}\sum_{\bR}\e^{\ii\bk\cdot\bR}\phi_\alpha(\br-\bR-\bt_i).\label{eq:sumabloch}\end{equation}
+
+\elementos{Indices}
+The index $i$ denotes the atom of the basis, $\alpha$ the orbital ($s$, $p_x$\dots) and $\bk$ the wave vector. $N_c$ is the number of cells. From here on, $i$ and $\alpha$ are grouped in a single index that numbers the orbitals of the cell.
+
+\propiedades{Separation by k}
+Translating \eqref{eq:sumabloch} by a lattice vector produces the factor $\e^{\ii\bk\cdot\bR}$, so it satisfies \eqref{eq:bloch}. Two sums with different $\bk$ have different translation eigenvalues. As $\hat h$ commutes with the translations, it cannot mix them.
+
+A crystal with $N_c$ cells and $M$ orbitals per cell would have an $N_cM\times N_cM$ matrix. In this basis it separates into $N_c$ matrices of $M\times M$, one for each $\bk$.
+
+\conexiones
+It joins the theorem \ver{bloch} with \verc{lcao}. The next step is to compute the elements of those small matrices.
+
+\preguntas
+\preg{Can the phase $\e^{\ii\bk\cdot(\bR+\bt_i)}$ be used?}{Yes, and it is another common convention, called the atom gauge. That of \eqref{eq:sumabloch} is the lattice gauge. The coefficients change, but not the energies nor any measurable quantity.}
+
+\concepto{htb}{Tight-binding Hamiltonian}
+\definicion
+The \key{tight-binding Hamiltonian} is the matrix $H(\bk)$ of the one-electron Hamiltonian in the basis of Bloch sums. The name indicates that the starting point is electrons bound to the atoms.
+
+\elementos{Sum of hoppings with their phases}
+We insert \eqref{eq:sumabloch} in $\mel{\chi_i}{\hat h}{\chi_j}$. Two sums over cells appear, but by periodicity the result only depends on the distance between them. One of the sums gives $N_c$, which cancels the normalization, and we are left with
+\begin{formula}{Tight-binding Hamiltonian}
+\begin{equation}H_{ij}(\bk)=\sum_\bR\e^{\ii\bk\cdot\bR}\,t_{ij}(\bR)\label{eq:htb}\end{equation}
+$t_{ij}(\bR)$ is the hopping between orbital $i$ of the origin cell and orbital $j$ of the cell $\bR$. The term $i=j$, $\bR=0$ is the on-site energy.
+\end{formula}
+The practical rule is to draw the cell, locate the neighbors of each atom, note in which cell each one lies and add one term per neighbor.
+
+\ejemplo{Chain with two atoms per cell}
+Atoms A and B are joined by $t_1$ inside the cell. The next atom A is joined to B by $t_2$ and belongs to the adjacent cell. With lattice parameter $L$
+\[H(k)=\begin{pmatrix}\varepsilon_A&t_1+t_2\,\e^{-\ii kL}\\t_1+t_2\,\e^{\ii kL}&\varepsilon_B\end{pmatrix}.\]
+
+\propiedades{Approximations of the method}
+The matrix is Hermitian and periodic in the reciprocal lattice. Three simplifications are made. The basis contains only the valence orbitals. Only hoppings to close neighbors are included, because the integrals decay exponentially with distance. The values of $\varepsilon_\alpha$ and $t$ are fitted to experiments or to more complete calculations.
+
+The mean-field potential $V(\br)$ is never computed explicitly. It is incorporated in the parameters.
+
+\conexiones
+This is the discrete version of the Bloch Hamiltonian \eqref{eq:hk}. For crystals with $p$ or $d$ orbitals many different hoppings would be needed. The following method reduces them to a few.
+
+\preguntas
+\preg{What is the relation between bandwidth and hopping?}{They are proportional. With $z$ neighbors and one orbital per atom, the width is of the order of $2z|t|$. If the atoms move apart, $t\to0$ and the band reduces to the atomic level.}
+
+\concepto{sk}{Slater-Koster integrals}
+\definicion
+The \key{Slater-Koster integrals} are the few independent numbers with which all the hoppings between $s$, $p$ and $d$ orbitals are expressed, for any direction of the bond.
+
+\elementos{Sigma, pi and delta bonds}
+The line that joins the two atoms is taken as the axis, and the orbitals are classified by their angular momentum around it, $0$ for $\sigma$, $\pm1$ for $\pi$ and $\pm2$ for $\delta$. If the potential is symmetric around that line, there is hopping only between orbitals of the same type. With $s$ and $p$ four integrals remain, $V_{ss\sigma}$, $V_{sp\sigma}$, $V_{pp\sigma}$ and $V_{pp\pi}$. With $d$ orbitals, $V_{dd\sigma}$, $V_{dd\pi}$ and $V_{dd\delta}$ are added between them.
+
+\ejemplo{Zero hopping}
+An $s$ orbital and a $p$ orbital perpendicular to the bond are not connected. The contribution of the positive lobe cancels that of the negative one.
+
+\propiedades{Dependence on the direction}
+A $p$ orbital transforms as a vector. If the bond has direction $\hat{\bd}=(l,m,n)$, the $p_x$ orbital splits into a part of weight $l$ along the bond and another perpendicular to it. Each part contributes its integral
+\begin{formula}{Slater-Koster rules for s and p}
+\begin{equation}\begin{aligned}E_{s,s}&=V_{ss\sigma},\qquad E_{s,x}=l\,V_{sp\sigma}\\E_{x,x}&=l^2V_{pp\sigma}+(1-l^2)V_{pp\pi}\\E_{x,y}&=lm\,(V_{pp\sigma}-V_{pp\pi})\end{aligned}\label{eq:sk}\end{equation}
+The others are obtained by permuting $x,y,z$ and $l,m,n$.
+\end{formula}
+
+\ejemplo{Bond at 45 degrees}
+With $l=m=1/\sqrt2$ and $n=0$, we have $E_{x,x}=\frac12(V_{pp\sigma}+V_{pp\pi})$ and $E_{x,y}=\frac12(V_{pp\sigma}-V_{pp\pi})$. In contrast $E_{z,z}=V_{pp\pi}$, because $p_z$ is perpendicular to the bond.
+
+\conexiones
+They provide the $t_{ij}(\bR)$ of \eqref{eq:htb}. The hoppings that vanish by orientation are a first case of a symmetry rule, generalized in \verc{wigner}.
+
+\preguntas
+\preg{What is neglected?}{Three-center integrals, in which two orbitals located on different atoms feel the potential of a third one.}
+
+\concepto{noorto}{Non-orthogonal basis}
+\definicion
+A \key{non-orthogonal basis} is one in which the orbitals of neighboring atoms have a non-zero overlap. This is what happens with real atomic orbitals.
+
+\elementos{Generalized problem}
+The overlap matrix is built like that of the Hamiltonian, adding terms with phases, and one solves
+\begin{equation}H(\bk)\,C=\varepsilon(\bk)\,S(\bk)\,C.\end{equation}
+
+\propiedades{Asymmetry between bands}
+With two equal orbitals of overlap $S$ the levels are
+\begin{equation}\varepsilon_\pm=\frac{\varepsilon_0\pm t}{1\pm S}.\label{eq:nosim}\end{equation}
+With $\varepsilon_0=0$ and $t<0$, the bonding one goes down by $|t|/(1+S)$ and the antibonding one goes up by $|t|/(1-S)$. The empty bands are wider than the occupied ones.
+
+\conexiones
+It is used in the complete bands of graphene \ver{sigmapi}. For the other materials an orthogonal basis is used \ver{lcao}, and the effect of the overlap is absorbed in the fitted parameters. The next part shows what is known about $H(\bk)$ before diagonalizing it.
+
+\preguntas
+\preg{Is the orthogonal basis less correct?}{Not necessarily. It is always possible to change to orthogonal orbitals by combining the original ones. They are somewhat more extended, and hoppings to second neighbors become more important.}
+
+\anexo
+\ejer{1. Two unequal sites.} \emph{Derive \eqref{eq:dosdist}.} The determinant $\begin{vmatrix}\Delta/2-\varepsilon&t\\t&-\Delta/2-\varepsilon\end{vmatrix}=\varepsilon^2-(\Delta/2)^2-t^2$ vanishes at $\varepsilon=\pm\sqrt{(\Delta/2)^2+t^2}$.
+
+\ejer{2. Square lattice with one s orbital.} \emph{Write $\varepsilon(\bk)$ with nearest-neighbor hoppings $t$.} The four neighbors are at $\bR=\pm a\hat x,\pm a\hat y$. From \eqref{eq:htb}, $\varepsilon=\varepsilon_0+2t(\cos k_xa+\cos k_ya)$, with width $8|t|$.
+
+\ejer{3. $p_x$ orbitals along $x$ and along $y$.} \emph{Find $\varepsilon_{p_x}(\bk)$ in the square lattice, without mixing with $s$.} In the $x$ direction the bond is $\sigma$ and in the $y$ direction it is $\pi$. The result is $\varepsilon=\varepsilon_p+2V_{pp\sigma}\cos k_xa+2V_{pp\pi}\cos k_ya$.
+\end{multicols}

@@ -1,0 +1,179 @@
+\parte{6}{Resultados: cadenas y metales}
+\fijaalto{345}\noindent\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{1}{Molécula lineal: de niveles a banda}
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\fill[black!5](-.6,-2)rectangle(7.9,2);
+\foreach \p/\n/\N in {0/1/1,1.8/2/2,3.6/4/4,5.4/8/8}{\foreach \m in {1,...,\N}{\pgfmathsetmacro\y{2*cos(180*\m/(\N+1))}\ifdim\y pt<-.01pt\draw[cdem,line width=1pt](\p-.4,\y)--++(.8,0);\else\ifdim\y pt>.01pt\draw[cofe,line width=1pt](\p-.4,\y)--++(.8,0);\else\draw[cpre,line width=1pt](\p-.4,0)--++(.8,0);\fi\fi}\node[below] at (\p,-2){$N=\n$};}
+\fill[cdem!50](6.8,-2)rectangle(7.6,0);\fill[cofe!45](6.8,0)rectangle(7.6,2);\node[below] at (7.2,-2){$N\to\infty$};
+\draw[<->](8.1,-2)--(8.1,2)node[midway,right]{$4|t|$};
+\end{tikzpicture}\end{adjustbox}
+Con $N$ átomos hay $N$ niveles, siempre dentro de una franja de anchura $4|t|$. Al crecer $N$ la llenan: ha aparecido una \key{banda}.
+\end{blq}\vfill
+\begin{blq}{2}{Cadena uniforme: metal}
+\centering\fm{\varepsilon(k)=2t\cos ka}\par\raggedright\vspace{1pt}
+Un electrón por átomo llena \ocu{media banda}. El nivel de Fermi corta la banda y la cadena es metálica.
+\end{blq}\vfill
+\begin{blq}{3}{Cadena uniforme: signos de la función de onda}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.75cm,y=.62cm]
+\foreach \r/\l/\s in {0/{$k=0$, $\varepsilon=-2|t|$}/{1,1,1,1,1,1},-1/{$k=\pi/a$, $\varepsilon=+2|t|$}/{1,-1,1,-1,1,-1}}{
+\foreach \v [count=\i] in \s{\ifnum\v=1\fill[cdem!55](\i,\r)circle(1.5mm);\else\fill[cofe!50](\i,\r)circle(1.5mm);\fi}
+\node[right] at (6.4,\r){\l};}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Todos los enlaces favorables abajo y todos desfavorables arriba.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.335}{%
+\begin{blq}{4}{Cadena dimerizada: aislante}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.78cm,y=.62cm]
+\foreach \i in {0,...,3}{\fill[cdem](2.4*\i,0)circle(2.6pt);\fill[cdem](2.4*\i+1,0)circle(2.6pt);\draw[line width=1.5pt](2.4*\i+.12,0.05)--(2.4*\i+.88,0.05);\draw[line width=.6pt](2.4*\i+.12,-.08)--(2.4*\i+.88,-.08);}
+\foreach \i in {0,...,2}\draw[line width=.8pt](2.4*\i+1.12,0)--(2.4*\i+2.28,0);
+\node[above] at (.5,.05){$t_1$};\node[above] at (1.7,.05){$t_2$};\draw[<->,cing](0,-.45)--(2.4,-.45)node[midway,below,inner sep=1pt]{$2a$};
+\end{tikzpicture}\end{adjustbox}
+\grafesq[.86]{dimero}
+\centering\fm{E_g=2|t_1-t_2|}\par\raggedright
+Enlaces alternos, celda doble y un \fer{gap} en el nivel de Fermi.
+\end{blq}\vfill
+\begin{blq}{5}{Inestabilidad de Peierls: balance}
+La alternancia baja los \ocu{estados ocupados} y sube los \vac{vacíos}. Los electrones ganan más energía de la que cuesta deformar la red, si la deformación es pequeña. La cadena metálica se distorsiona sola.
+\end{blq}}\hfill
+\colesq[116]{\altoesq}{.325}{%
+\begin{blq}{6}{Red cuadrada con orbitales $s$ y $p$: cuatro bandas}
+\grafesq[.95]{cuadrada}
+En $\Gamma$ la simetría predice $A_{1g}\oplus A_{2u}\oplus E_u$. Se obtienen dos niveles simples y uno \smt{doble}, $p_x$ con $p_y$.
+\end{blq}\vfill
+\begin{blq}{7}{Metal de banda $s$: tres redes}
+\centering\renewcommand\arraystretch{1.2}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c|c}
+&vecinos $z$&anchura&$\eF$\\\hline
+cúbica simple&6&$12|t|$&0\\
+BCC&8&$16|t|$&0\\
+FCC&12&$16|t|$&$0.92|t|$\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1pt}
+Cerca de $\Gamma$, \fm{m^*=\frac{3\hbar^2}{z|t|d^2}}: el electrón se comporta como libre, con otra masa.
+\end{blq}}
+\trasesquema\begin{multicols}{3}
+\concepto{molecula}{Molécula lineal}
+\definicion
+Una \key{molécula lineal} es, en este modelo, una fila de $N$ átomos iguales con un orbital cada uno y salto $t$ entre vecinos. Es la extensión inmediata del enlace de dos átomos y permite observar cómo se forma una banda.
+
+\elementos{Matriz y solución}
+La matriz de $N\times N$ tiene $t$ a los lados de la diagonal y ceros en el resto. En los extremos falta un vecino, lo que equivale a exigir que la función se anule en las posiciones $0$ y $N+1$. Cumplen esa condición las funciones $c_n\propto\sen(n\theta)$ con $\theta=m\pi/(N+1)$. Al sustituirlas,
+\begin{equation}\varepsilon_m=2t\cos\frac{m\pi}{N+1},\qquad m=1,\dots,N.\label{eq:mol}\end{equation}
+
+\propiedades{Aparición de la banda}
+Para $N=2$ recuperamos $\pm|t|$, y para $N=3$ aparecen $0$ y $\pm\sqrt2|t|$. Todos los niveles caen entre $-2|t|$ y $2|t|$.
+\graf{molecula}{Niveles de una fila de $N$ átomos con $t=-2.5\eV$. En azul los enlazantes, en rojo los antienlazantes y en dorado los de energía nula. La franja gris es el límite de anchura $4|t|=10\eV$.}
+Añadir átomos no ensancha indefinidamente la franja. Aumenta el número de niveles y disminuye su separación. Con $10^{23}$ átomos la separación es inapreciable.
+
+\conexiones
+Parte de \verc{enlace} y conduce a la cadena infinita. Los valores de \eqref{eq:mol} son los de una banda calculada en unos cuantos valores de $k$.
+
+\preguntas
+\preg{¿Por qué la anchura es $4|t|$?}{Cada átomo interior tiene dos vecinos. En el estado más bajo ambos enlaces aportan $-|t|$ y en el más alto $+|t|$. La energía va de $-2|t|$ a $2|t|$.}
+
+\concepto{cadena}{Cadena uniforme}
+\definicion
+La \key{cadena uniforme} es una fila infinita de átomos equidistantes con un orbital y un electrón por átomo. Es el cristal más sencillo y el modelo de una cadena de hidrógeno con distancias iguales.
+
+\elementos{Banda y llenado}
+Hay un orbital por celda y la matriz $H(k)$ es un número. Con vecinos en $\pm a$ \eqref{eq:htb} da
+\begin{equation}\varepsilon(k)=t\,\e^{\ii ka}+t\,\e^{-\ii ka}=2t\cos ka.\label{eq:cadena}\end{equation}
+La banda admite dos electrones por celda y solo hay uno. Se llena la mitad, los estados con $|k|<\pi/2a$.
+\graf{cadena}{Banda de la cadena con $t=-2.5\eV$. La parte azul está ocupada. El nivel de Fermi la corta en $k_F=\pm\pi/2a$.}
+
+\propiedades{Lectura del resultado}
+En $k=0$ todos los orbitales tienen el mismo signo, todos los enlaces son favorables y la energía es mínima. En $k=\pi/a$ el signo alterna y es máxima.
+
+El nivel de Fermi atraviesa la banda, de modo que el modelo predice un \ocu{metal}. La velocidad en $k_F$ es $2|t|a/\hbar$, la mayor de toda la banda. Con $a=1.4\AAA$ resulta $1.1\times10^6$ m/s.
+
+\conexiones
+Coincide con la ecuación \eqref{eq:mol} al identificar $ka$ con $m\pi/(N+1)$. El metal corresponde al número impar de electrones de \verc{clasificacion}. Sin embargo, las cadenas reales de este tipo no suelen ser metálicas, y el motivo es el concepto siguiente.
+
+\preguntas
+\preg{¿Qué cambia si $t$ es positivo?}{El mínimo pasa a $k=\pi/a$ y el máximo a $k=0$. Ocurre con orbitales $p$ orientados a lo largo de la cadena. La anchura y el carácter metálico son los mismos.}
+
+\concepto{dimerizada}{Cadena dimerizada}
+\definicion
+Una \key{cadena dimerizada} es aquella en la que los enlaces se alternan, uno corto y otro largo. El ejemplo real es el poliacetileno, una cadena de carbonos con enlaces dobles y simples alternos, en la que cada carbono aporta un electrón $p_z$.
+
+\elementos{Dos saltos y celda doble}
+El enlace corto tiene un salto $t_1$ mayor en módulo que el del largo, $t_2$. La celda contiene ahora dos átomos y mide $2a$, y la zona de Brillouin se reduce a la mitad. La matriz es la de dos sitios por celda \ver{htb}, con energías de sitio nulas
+\begin{equation}\varepsilon_\pm(k)=\pm\big|t_1+t_2\,\e^{-2\ii ka}\big|=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos2ka}.\end{equation}
+
+\propiedades{Gap}
+El mínimo de la raíz está en $k=\pi/2a$, donde vale $|t_1-t_2|$. El gap es
+\begin{formula}{Gap de la cadena dimerizada}
+\begin{equation}E_g=2\,|t_1-t_2|\end{equation}
+\end{formula}
+\graf{dimero}{Bandas con $t_1=-2.85$ y $t_2=-2.15\eV$. A trazos, la cadena uniforme descrita con celda doble. Es la misma banda plegada, y sus dos ramas se tocan en el borde.}
+Hay dos electrones por celda, que llenan justo la banda inferior. El sistema es un semiconductor. Con los saltos elegidos el gap es de $1.4\eV$, y el medido en el poliacetileno es de unos $1.5\eV$.
+
+\ejemplo{Inestabilidad de Peierls}
+Sea $\delta=|t_1-t_2|$. Los estados ocupados cercanos al borde bajan de energía y los vacíos suben, así que los electrones siempre ganan al alternar los enlaces. Deformar la red cuesta una energía elástica $\frac12K\delta^2$. Para $\delta$ pequeña la ganancia crece como $\delta^2\ln(1/\delta)$, más deprisa que el coste, y la distorsión aparece por sí sola.
+\graf{peierls}{Balance de energía por átomo. Hemos tomado $K=0.30\eV^{-1}$ para que el equilibrio esté en $\delta=0.7\eV$. Los electrones ganan $90$ meV, la red cuesta $74$ y el total baja $15$ meV.}
+
+\conexiones
+El gap aparece al perder una simetría, la traslación por $a$. Es la idea de \verc{grupok} en una dimensión. La red deformada es el mínimo de la energía electrónica en el sentido de \verc{bo}.
+
+\preguntas
+\preg{¿Hay gap si se dobla la celda sin cambiar los enlaces?}{No. La descripción cambia, pero el sistema es el mismo. Las bandas se pliegan y se tocan. Solo hay gap si $t_1\neq t_2$.}
+
+\concepto{cuadrada}{Red cuadrada con orbitales s y p}
+\definicion
+La \key{red cuadrada con orbitales $s$ y $p$} es un cristal modelo con un átomo por celda y cuatro orbitales, $s$, $p_x$, $p_y$ y $p_z$. Es el caso más sencillo en que intervienen a la vez las reglas de Slater-Koster y la teoría de grupos.
+
+\elementos{Matriz de cuatro por cuatro}
+Abreviamos $c_x=\cos k_xa$, $s_x=\sen k_xa$. Al sumar los cuatro vecinos con \eqref{eq:sk}
+\begin{equation*}\begin{aligned}H_{ss}&=\varepsilon_s+2V_{ss\sigma}(c_x+c_y),\quad H_{s,x}=2\ii V_{sp\sigma}s_x\\H_{xx}&=\varepsilon_p+2V_{pp\sigma}c_x+2V_{pp\pi}c_y\\H_{zz}&=\varepsilon_p+2V_{pp\pi}(c_x+c_y),\quad H_{xy}=H_{xz}=0\end{aligned}\end{equation*}
+y lo análogo para $y$. El término $s$-$p$ lleva un seno porque los vecinos de la derecha y de la izquierda contribuyen con signo opuesto.
+
+\propiedades{Bandas e irreps}
+\graf{cuadrada}{Bandas con $\varepsilon_s=-4$, $\varepsilon_p=2$, $V_{ss\sigma}=-1$, $V_{sp\sigma}=1.2$, $V_{pp\sigma}=1.5$ y $V_{pp\pi}=-0.4\eV$. El color indica el orbital dominante. En morado, las irreps.}
+En $\Gamma$ el seno se anula y no hay mezcla entre $s$ y $p$. Los niveles son $\varepsilon_s+4V_{ss\sigma}=-8$, $\varepsilon_p+4V_{pp\pi}=0.4$ y $\varepsilon_p+2V_{pp\sigma}+2V_{pp\pi}=4.2\eV$, este último doble.
+
+Es lo que predecía la reducción $2A_1\oplus E$ \ver{irrep}. Al incluir la reflexión en el plano, los dos $A_1$ se distinguen y pasan a llamarse $A_{1g}$ y $A_{2u}$, y $E$ se llama $E_u$. En X los ejes $x$ e $y$ dejan de ser equivalentes y el doblete se separa. En M vuelven a serlo y reaparece.
+
+La banda de $p_z$ cruza a las demás sin mezclarse, porque es impar bajo la reflexión en el plano.
+
+\conexiones
+Comprueba las predicciones de \verc{wigner} con números. Con varios orbitales las bandas dejan de ser un simple coseno. Para comparar con metales reales volvemos a un orbital, ahora en tres dimensiones.
+
+\preguntas
+\preg{¿Cambian las degeneraciones al modificar los parámetros?}{No. Cambian las energías y el orden, pero el nivel doble en $\Gamma$ y en M permanece, porque depende solo de la simetría.}
+
+\concepto{metals}{Metal de banda s}
+\definicion
+Un \key{metal de banda $s$} es un metal cuyos electrones de conducción proceden de un orbital $s$ por átomo. Los alcalinos, como el sodio, son los más próximos a este caso. Tienen un átomo por celda y un electrón de valencia.
+
+\elementos{Vecinos en las redes cúbicas}
+Con $z$ vecinos en posiciones $\bd_j$, y tomando $\varepsilon_s=0$
+\begin{equation}\varepsilon(\bk)=t\sum_{j=1}^z\cos(\bk\cdot\bd_j).\label{eq:cubica}\end{equation}
+En la red cúbica simple $z=6$, en la BCC $z=8$ y en la FCC $z=12$.
+
+\propiedades{Masa efectiva y anchura}
+Para $\bk$ pequeño, $\cos x\approx1-x^2/2$. En una red cúbica la suma de $(\bk\cdot\bd_j)^2$ vale $zk^2d^2/3$, con $d$ la distancia entre vecinos. Queda
+\begin{equation}\varepsilon\approx-z|t|+\frac{z|t|d^2}6k^2\ \Rightarrow\ m^*=\frac{3\hbar^2}{z|t|d^2}.\label{eq:mstar}\end{equation}
+\graf{sodio}{Banda $s$ en la red BCC del sodio. Cerca de $\Gamma$ se confunde con la parábola de un electrón libre de masa $m^*$. Más lejos se aparta de ella.}
+
+\ejemplo{Sodio}
+Con $d=3.66\AAA$, la masa efectiva coincide con la del electrón libre si $|t|=0.21\eV$. El modelo da entonces una anchura ocupada de $8|t|=1.7\eV$, frente a los $3.2\eV$ del gas de electrones libres con la densidad del sodio. La parte alta de la banda real contiene también orbitales $p$, que este modelo no incluye.
+
+\ejemplo{Comparación de redes}
+El mismo orbital, con el mismo salto, da densidades de estados distintas en cada red.
+\graf{dos_cubicas}{Densidad de estados del mismo orbital en tres redes. Con un electrón por átomo se ocupa la zona azul. La red FCC da una banda asimétrica.}
+En las dos primeras redes el estado más alto tiene signos opuestos en todos los vecinos. En la FCC hay triángulos de átomos vecinos y eso es imposible, porque tres átomos no pueden tener signos opuestos dos a dos. El máximo se queda en $4|t|$ en lugar de $12|t|$.
+
+\conexiones
+La forma de la banda depende de la red, como se anticipó en \verc{dos}. En todos estos casos hay un átomo por celda. Con dos aparecen comportamientos nuevos, y el ejemplo principal es el grafeno.
+
+\preguntas
+\preg{¿Por qué el modelo funciona si los electrones del sodio están casi libres?}{Porque ambas descripciones coinciden en la parte baja de la banda. Tight-binding es más natural cuando los orbitales están localizados, y la de electrones casi libres cuando el potencial es débil.}
+
+\anexo
+\ejer{1. Cadena con segundos vecinos.} \emph{Añadir un salto $t'$ a distancia $2a$.} Hay dos vecinos más y $\varepsilon=2t\cos ka+2t'\cos2ka$. En $k=0$ la energía es $2t+2t'$ y en $\pi/a$ es $-2t+2t'$. Se pierde la simetría entre la mitad inferior y la superior.
+
+\ejer{2. Masa en la red cúbica simple.} \emph{Particularizar \eqref{eq:mstar}.} Con $z=6$ y $d=a$, $m^*=\hbar^2/(2|t|a^2)$, la misma que en la cadena, ya que en cada dirección hay dos vecinos.
+
+\ejer{3. Gap de Peierls.} \emph{Si el gap medido es $1.5\eV$ y la media de los saltos $-2.5\eV$, hallar $t_1$ y $t_2$.} Se cumple $|t_1-t_2|=0.75$, de donde obtenemos $t_1=-2.875$ y $t_2=-2.125\eV$.
+
+\ejer{4. Cálculo completo en Python.} \emph{Obtener el gap de la cadena dimerizada con el procedimiento de la parte 4.} El programa tiene cuatro pasos: valores de $k$ permitidos \ver{bvk}, una matriz por cada $k$ con \eqref{eq:htb}, diagonalización y llenado \ver{fermi}. Las matrices se guardan en un único arreglo de $N_k\times2\times2$ porque \texttt{eigvalsh} diagonaliza todas a la vez y devuelve energías reales y ordenadas. Para otro material solo cambia el paso 2.
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\VerbatimInput[fontsize=\fontsize{6.9}{8.4}\selectfont,frame=leftline,rulecolor=\color{pc!55},framerule=.8pt,framesep=2mm]{chain_minimal.py}\end{minipage}
+\end{multicols}

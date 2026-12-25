@@ -1,5 +1,5 @@
 """
-00_concept_figures.py -- Pictures used in the theory guide (no band
+00_concept_figures.py -- Concept pictures (no band
 calculation): crystal lattices with their unit cells, Brillouin zones with the
 high-symmetry points, and cartoons of the Slater-Koster two-centre bonds.
 
